@@ -9,18 +9,19 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Database, FilePlus2, Lock, Loader2 } from "lucide-react";
+import { ArrowLeft, Database, FilePlus2, ListChecks, Lock, Loader2 } from "lucide-react";
 import AppSidebar from "@/app/components/AppSidebar";
 import { PageHeader, useAuthGuard } from "../_components/live";
 import AdminUpdatePanel from "../_components/admin-update-panel";
 import AdminMetadataPanel from "../_components/admin-metadata-panel";
+import AdminSyncQueuePanel from "../_components/admin-sync-queue-panel";
 import {
   getLegalUpdateAccess,
   type LegalCoreLawOption,
   type LegalUpdateJob,
 } from "@/lib/api";
 
-type Tab = "update" | "metadata";
+type Tab = "update" | "queue" | "metadata";
 type AccessState = "loading" | "denied" | "granted";
 
 export default function LegalAdminPage() {
@@ -86,6 +87,15 @@ export default function LegalAdminPage() {
                 </button>
                 <button
                   type="button"
+                  onClick={() => setTab("queue")}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition ${
+                    tab === "queue" ? "bg-[#1A2340] text-white" : "text-[#5B6472] hover:text-[#1C2333]"
+                  }`}
+                >
+                  <ListChecks size={13} /> Hàng đợi Tự động (S4)
+                </button>
+                <button
+                  type="button"
                   onClick={() => setTab("metadata")}
                   className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition ${
                     tab === "metadata" ? "bg-[#1A2340] text-white" : "text-[#5B6472] hover:text-[#1C2333]"
@@ -119,6 +129,8 @@ export default function LegalAdminPage() {
           {access === "granted" && tab === "update" && (
             <AdminUpdatePanel coreLaws={coreLaws} initialJobs={jobs} />
           )}
+
+          {access === "granted" && tab === "queue" && <AdminSyncQueuePanel />}
 
           {access === "granted" && tab === "metadata" && <AdminMetadataPanel />}
         </main>

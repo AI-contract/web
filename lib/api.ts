@@ -1798,4 +1798,73 @@ export function verifyLegalMetadata() {
   return request<Record<string, LegalMetadataVerifyKind>>("/legal/admin/metadata/verify");
 }
 
+// =====================================================================
+// Admin Legal Sync Queue (S4)
+// =====================================================================
+
+export interface LegalSyncQueueItem {
+  id: number;
+  created_at: string;
+  updated_at: string;
+  number: string;
+  number_key: string;
+  title: string;
+  kind: string;
+  issue_date: string | null;
+  effective_date: string | null;
+  discovery_source: string;
+  discovery_url: string | null;
+  official_url: string | null;
+  source_tier: string;
+  verdict: string;
+  reasons: string[] | null;
+  queue_status: string;
+  resolved_by: string | null;
+  resolved_at: string | null;
+  document_id: number | null;
+  note: string | null;
+}
+
+export interface LegalSyncDiscoverReport {
+  discovered_total: number;
+  to_process: number;
+  auto_approved: number;
+  queued_review: number;
+  queued_tier2: number;
+  skipped_known: number;
+  errors: string[];
+}
+
+export function listLegalSyncQueue(status = "pending,waiting_official", limit = 50) {
+  const qs = new URLSearchParams({ status, limit: String(limit) });
+  return request<LegalSyncQueueItem[]>(`/legal/admin/sync-queue?${qs.toString()}`);
+}
+
+export function attachOfficialUrlToSyncItem(itemId: number, officialUrl: string) {
+  return request<LegalSyncQueueItem>(`/legal/admin/sync-queue/${itemId}/attach-url`, {
+    method: "POST",
+    body: JSON.stringify({ official_url: officialUrl }),
+  });
+}
+
+export function approveLegalSyncItem(itemId: number) {
+  return request<LegalSyncQueueItem>(`/legal/admin/sync-queue/${itemId}/approve`, {
+    method: "POST",
+  });
+}
+
+export function rejectLegalSyncItem(itemId: number, note?: string) {
+  return request<LegalSyncQueueItem>(`/legal/admin/sync-queue/${itemId}/reject`, {
+    method: "POST",
+    body: JSON.stringify({ note: note || null }),
+  });
+}
+
+export function triggerLegalSyncDiscovery(lookbackDays = 14, apply = false) {
+  return request<LegalSyncDiscoverReport>("/legal/admin/sync-queue/discover", {
+    method: "POST",
+    body: JSON.stringify({ lookback_days: lookbackDays, apply }),
+  });
+}
+
 export { ApiError };
