@@ -13,7 +13,8 @@
 
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { ChevronDown, ChevronUp, FilePlus2, Loader2, ShieldAlert } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, ChevronDown, ChevronUp, FilePlus2, Loader2, ShieldAlert } from "lucide-react";
 import { ApiError, getLegalIngestAccess, getLegalIngestJob, previewLegalIngest, startLegalIngest } from "@/lib/api";
 import type { LegalIngestJob, LegalIngestPreview } from "@/lib/api";
 
@@ -153,6 +154,17 @@ export default function AdminIngestPanel() {
 
       {open && (
         <div className="border-t border-[#DCD7C9] px-5 py-4 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DCD7C9] bg-[#FAF8F3] px-3 py-2 text-xs">
+            <span className="text-[#5B6472]">
+              Cần kéo thả PDF/DOCX, xem bảng so sánh từng Điều hoặc quản lý Metadata DB?
+            </span>
+            <Link
+              href="/legal-lookup/admin"
+              className="inline-flex items-center gap-1 font-medium text-[#9C7A3C] hover:underline"
+            >
+              Mở trang Quản trị cập nhật <ArrowUpRight size={13} />
+            </Link>
+          </div>
           <p className="text-xs text-[#5B6472] leading-relaxed">
             Dán đường dẫn trang văn bản trên vbpl.vn (dạng <code>https://vbpl.vn/van-ban/chi-tiet/…</code>). Hệ thống tải nguyên văn từ
             nguồn chính thống, cắt từng Điều, ghi tình trạng hiệu lực theo trang nguồn rồi tạo embedding để Tư vấn pháp lý AI trích dẫn.

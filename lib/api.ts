@@ -1479,4 +1479,323 @@ export function getLegalIngestJob(jobId: string) {
   return request<LegalIngestJob>(`/legal/admin/ingest/jobs/${encodeURIComponent(jobId)}`);
 }
 
+// ---------------------------------------------------------------
+// U-C: Cập nhật văn bản pháp luật trên production (/legal/admin/update/*) — CHỈ quản trị viên
+// ---------------------------------------------------------------
+export interface LegalCoreLawOption {
+  key: string;
+  name: string;
+  number: string;
+  ingest: boolean;
+}
+
+export interface LegalUpdateDiff {
+  added: string[];
+  removed: string[];
+  modified: string[];
+  format_only: string[];
+  unchanged: number;
+}
+
+export interface LegalUpdatePreview {
+  kind: "core" | "vbpl";
+  key: string;
+  external_id: string;
+  number: string | null;
+  title: string;
+  filename: string | null;
+  pages: number | null;
+  chars: number | null;
+  source_url: string | null;
+  stored_source_url: string | null;
+  exists: boolean;
+  stored_document_id: number | null;
+  stored_status: string | null;
+  stored_status_label: string;
+  new_status: string | null;
+  new_status_label: string;
+  final_status: string | null;
+  final_status_label: string;
+  status_kept: boolean;
+  stored_articles: number;
+  new_articles: number;
+  diff: LegalUpdateDiff;
+  source_tier?: string;
+  source_tier_label?: string;
+  verdict: "auto_ok" | "needs_review" | "blocked";
+  verdict_label: string;
+  reasons: string[];
+  notes: string[];
+  fingerprint: string;
+  will_write: boolean;
+  usable_by_research: boolean;
+  can_apply: boolean;
+  needs_acknowledge: boolean;
+  needs_key_selection: boolean;
+  detected_keys: string[];
+}
+
+export interface LegalUpdateJob {
+  job_id: string;
+  kind: "core" | "vbpl";
+  target: string;
+  state: "running" | "done" | "failed";
+  stage: string;
+  message: string;
+  number: string | null;
+  title: string | null;
+  final_status: string | null;
+  articles: number | null;
+  document_id: number | null;
+  created: boolean | null;
+  embed_done: number;
+  embed_total: number;
+  started_at: string;
+  finished_at: string | null;
+}
+
+export interface LegalUpdateAuditItem {
+  id: number;
+  at: string | null;
+  actor: string;
+  admin_id: number | null;
+  kind: string;
+  key: string;
+  external_id: string;
+  number: string | null;
+  title: string | null;
+  source_url: string | null;
+  filename: string | null;
+  state: string;
+  verdict: string;
+  acknowledged: boolean;
+  status_from: string | null;
+  status_to: string | null;
+  status_kept: boolean;
+  articles_before: number;
+  articles_after: number;
+  diff: Record<string, number> | null;
+  added: string[] | null;
+  removed: string[] | null;
+  modified: string[] | null;
+  reasons: string[] | null;
+  document_id: number | null;
+  embedded: number;
+  embed_total: number;
+  embed_error: string | null;
+  fingerprint: string | null;
+  message: string;
+}
+
+export interface LegalUpdateAccess {
+  admin: boolean;
+  core_laws: LegalCoreLawOption[];
+  jobs: LegalUpdateJob[];
+}
+
+export function getLegalUpdateAccess() {
+  return request<LegalUpdateAccess>("/legal/admin/update/access");
+}
+
+export function previewLegalUpdateUrl(url: string) {
+  return request<LegalUpdatePreview>("/legal/admin/update/preview-url", {
+    method: "POST",
+    body: JSON.stringify({ url }),
+  });
+}
+
+export function previewLegalUpdateFile(
+  file: File,
+  opts?: { coreKey?: string; sourceUrl?: string; skipNumberCheck?: boolean }
+) {
+  const form = new FormData();
+  form.append("file", file);
+  if (opts?.coreKey) form.append("core_key", opts.coreKey);
+  if (opts?.sourceUrl) form.append("source_url", opts.sourceUrl);
+  form.append("skip_number_check", opts?.skipNumberCheck ? "true" : "false");
+  return request<LegalUpdatePreview>("/legal/admin/update/preview-file", {
+    method: "POST",
+    body: form,
+  });
+}
+
+export function applyLegalUpdateUrl(
+  url: string,
+  expectedFingerprint: string,
+  acknowledgeWarnings: boolean
+) {
+  return request<LegalUpdateJob>("/legal/admin/update/apply-url", {
+    method: "POST",
+    body: JSON.stringify({
+      url,
+      expected_fingerprint: expectedFingerprint,
+      acknowledge_warnings: acknowledgeWarnings,
+    }),
+  });
+}
+
+export function applyLegalUpdateFile(
+  file: File,
+  coreKey: string,
+  expectedFingerprint: string,
+  opts?: { sourceUrl?: string; acknowledgeWarnings?: boolean; skipNumberCheck?: boolean }
+) {
+  const form = new FormData();
+  form.append("file", file);
+  form.append("core_key", coreKey);
+  form.append("expected_fingerprint", expectedFingerprint);
+  if (opts?.sourceUrl) form.append("source_url", opts.sourceUrl);
+  form.append("acknowledge_warnings", opts?.acknowledgeWarnings ? "true" : "false");
+  form.append("skip_number_check", opts?.skipNumberCheck ? "true" : "false");
+  return request<LegalUpdateJob>("/legal/admin/update/apply-file", {
+    method: "POST",
+    body: form,
+  });
+}
+
+export function getLegalUpdateJob(jobId: string) {
+  return request<LegalUpdateJob>(`/legal/admin/update/jobs/${encodeURIComponent(jobId)}`);
+}
+
+export function getLegalUpdateHistory(limit = 30, key?: string) {
+  const qs = new URLSearchParams({ limit: String(limit) });
+  if (key) qs.set("key", key);
+  return request<LegalUpdateAuditItem[]>(`/legal/admin/update/history?${qs.toString()}`);
+}
+
+// ---------------------------------------------------------------
+// U-B: Quản lý metadata pháp lý trong DB (/legal/admin/metadata/*) — CHỈ quản trị viên
+// ---------------------------------------------------------------
+export interface LegalMetadataKind {
+  kind: string;
+  label: string;
+  example: Record<string, unknown> | null;
+}
+
+export interface LegalMetadataAccess {
+  admin: boolean;
+  kinds: LegalMetadataKind[];
+  pending: number;
+}
+
+export interface LegalMetadataEntry {
+  id: number;
+  kind: string;
+  key: string;
+  payload: Record<string, unknown> | null;
+  active: boolean;
+  position: number;
+  pending_payload: Record<string, unknown> | null;
+  pending_action: "upsert" | "retire" | null;
+  pending_by: string | null;
+  pending_at: string | null;
+  pending_note: string | null;
+  version: number;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface LegalMetadataAuditItem {
+  id: number;
+  at: string | null;
+  actor: string;
+  action: string;
+  kind: string;
+  key: string;
+  before: Record<string, unknown> | null;
+  after: Record<string, unknown> | null;
+  note: string | null;
+}
+
+export interface LegalMetadataSeedReport {
+  applied: boolean;
+  total_inserted: number;
+  inserted: Record<string, string[]>;
+  unchanged: Record<string, number>;
+  differs: Record<string, string[]>;
+  db_only: Record<string, string[]>;
+}
+
+export interface LegalMetadataVerifyKind {
+  missing: string[];
+  differs: string[];
+  extra: string[];
+}
+
+export function getLegalMetadataAccess() {
+  return request<LegalMetadataAccess>("/legal/admin/metadata/access");
+}
+
+export function getLegalMetadataKinds() {
+  return request<LegalMetadataKind[]>("/legal/admin/metadata/kinds");
+}
+
+export function getLegalMetadataEntries(params?: { kind?: string; key?: string; pendingOnly?: boolean }) {
+  const qs = new URLSearchParams();
+  if (params?.kind) qs.set("kind", params.kind);
+  if (params?.key) qs.set("key", params.key);
+  if (params?.pendingOnly) qs.set("pending_only", "true");
+  const suffix = qs.toString() ? `?${qs.toString()}` : "";
+  return request<LegalMetadataEntry[]>(`/legal/admin/metadata/entries${suffix}`);
+}
+
+export function getLegalMetadataAudit(params?: { kind?: string; key?: string; limit?: number }) {
+  const qs = new URLSearchParams();
+  if (params?.kind) qs.set("kind", params.kind);
+  if (params?.key) qs.set("key", params.key);
+  if (params?.limit) qs.set("limit", String(params.limit));
+  const suffix = qs.toString() ? `?${qs.toString()}` : "";
+  return request<LegalMetadataAuditItem[]>(`/legal/admin/metadata/audit${suffix}`);
+}
+
+export function proposeLegalMetadata(
+  kind: string,
+  payload: Record<string, unknown>,
+  note?: string,
+  expectedKey?: string
+) {
+  return request<LegalMetadataEntry>("/legal/admin/metadata/entries/propose", {
+    method: "POST",
+    body: JSON.stringify({
+      kind,
+      payload,
+      note: note || null,
+      expected_key: expectedKey || null,
+    }),
+  });
+}
+
+export function retireLegalMetadata(kind: string, key: string, note?: string) {
+  return request<LegalMetadataEntry>("/legal/admin/metadata/entries/retire", {
+    method: "POST",
+    body: JSON.stringify({ kind, key, note: note || null }),
+  });
+}
+
+export function approveLegalMetadata(kind: string, key: string, expectedVersion?: number) {
+  return request<LegalMetadataEntry>("/legal/admin/metadata/entries/approve", {
+    method: "POST",
+    body: JSON.stringify({ kind, key, expected_version: expectedVersion ?? null }),
+  });
+}
+
+export function rejectLegalMetadata(kind: string, key: string, note?: string) {
+  return request<LegalMetadataEntry>("/legal/admin/metadata/entries/reject", {
+    method: "POST",
+    body: JSON.stringify({ kind, key, note: note || null }),
+  });
+}
+
+export function seedLegalMetadata(apply = false) {
+  return request<LegalMetadataSeedReport>(`/legal/admin/metadata/seed?apply=${apply ? "true" : "false"}`, {
+    method: "POST",
+  });
+}
+
+export function verifyLegalMetadata() {
+  return request<Record<string, LegalMetadataVerifyKind>>("/legal/admin/metadata/verify");
+}
+
 export { ApiError };
