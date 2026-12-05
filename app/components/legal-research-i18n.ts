@@ -47,7 +47,7 @@ export const RS: Record<Lang, ResearchText> = {
   vi: {
     pageTitle: "Tra cứu pháp lý AI",
     intro:
-      "Mô tả tình huống pháp lý của bạn — Legal AI phân tích theo cấu trúc IRAC, chỉ dựa trên điều luật còn hiệu lực trong cơ sở dữ liệu và dẫn nguồn để bạn đối chiếu từng luận điểm.",
+      "Mô tả tình huống pháp lý của bạn — Legal AI phân tích dựa trên vbpl đang có hiệu lực và dẫn nguồn để bạn đối chiếu.",
     placeholder: "Mô tả tình huống hoặc đặt câu hỏi cần tra cứu pháp lý",
     submit: "Tra cứu",
     loading: "Đang tìm điều luật còn hiệu lực và soạn kết quả tra cứu… (có thể mất vài chục giây)",
