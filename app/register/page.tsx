@@ -136,7 +136,7 @@ export default function RegisterPage() {
       await register(email, password);
       // Đăng ký xong thì đăng nhập luôn cho tiện.
       await login(email, password);
-      router.push("/dashboard");
+      router.push("/legal-lookup");
     } catch (err) {
       const message = err instanceof ApiError ? err.message : t.errConnect;
       setError(message);

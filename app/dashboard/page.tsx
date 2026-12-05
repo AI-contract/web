@@ -44,6 +44,7 @@ import {
 } from "@/lib/api";
 import DiffView from "@/app/components/DiffView";
 import ReviewChat from "@/app/components/ReviewChat";
+import { EXTRA_FEATURE_GUIDES, type FeatureGuide } from "@/app/components/feature-guides";
 import { useLang, type Lang } from "@/lib/lang";
 import { PRIVACY } from "@/lib/privacy";
 
@@ -836,13 +837,14 @@ const UI_TEXT: Record<Lang, {
       "Tra cứu pháp lý theo tình huống/từ khóa, lĩnh vực; Tạo nhanh các loại hợp đồng phổ biến từ thư viện điều khoản chuẩn; Rà soát rủi ro pháp lý và kèm bản chỉnh sửa — chỉ trong vài phút.",
     featuresTitle: "Tính năng nổi bật của Legal AI",
     featuresList: [
-      "Tra cứu pháp lý theo tình huống/từ khóa, lĩnh vực.",
+      "Tra cứu pháp lý theo tình huống/từ khóa theo cấu trúc IRAC, trích dẫn nguyên văn điều luật còn hiệu lực và xuất DOCX/PDF.",
       "Tạo hợp đồng từ thư viện điều khoản chuẩn, đủ 14 loại hợp đồng phổ biến (Dịch vụ, Lao động, Mua bán, NDA, Thử việc, Thuê nhà, Đặt cọc, Góp vốn...).",
-      "Rà soát rủi ro pháp lý của hợp đồng và tự soạn lại bản đã chỉnh sửa.",
-      "Tùy chọn yêu cầu review theo mục tiêu bảo vệ quyền lợi và căn cứ pháp luật riêng.",
+      "Rà soát rủi ro pháp lý của hợp đồng, chat hỏi đáp trên hợp đồng và tự soạn lại bản đã chỉnh sửa.",
+      "Thư viện điều khoản chuẩn phân loại theo từng loại hợp đồng để tra cứu và tái sử dụng nhanh.",
+      "Nhắc hạn hợp đồng theo dõi các mốc gia hạn, nghiệm thu, thanh toán, chấm dứt theo ngày đến hạn.",
+      "Workspace (Enterprise) cho phép mời thành viên, phân quyền và dùng chung kho hợp đồng, kết quả review.",
       "Lưu hồ sơ Bên A/Bên B, tự động điền sẵn cho các lần tạo hợp đồng sau.",
       "Trợ lý AI hỗ trợ giải đáp thắc mắc ngay trong quá trình sử dụng.",
-      "Tải hợp đồng dưới định dạng DOCX hoặc PDF, đúng chuẩn văn bản pháp lý.",
     ],
     generateSectionTitle: "Tạo hợp đồng",
     generateSectionDesc:
@@ -3532,6 +3534,40 @@ export default function Home() {
                 </div>
               </div>
 
+              {/* Hướng dẫn Tra cứu pháp lý */}
+              {EXTRA_FEATURE_GUIDES[lang]
+                .filter((g) => g.id === "legalLookup")
+                .map((guide) => (
+                  <div key={guide.id} className="bg-white rounded-lg border border-[#DCD7C9] shadow-sm p-8 mb-8">
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                      <h3 className="text-2xl font-semibold text-[#1C2333] flex items-center gap-2.5">
+                        <Scale size={22} className="text-[#9C7A3C]" strokeWidth={1.75} />
+                        {guide.title}
+                      </h3>
+                      <Link
+                        href={guide.href}
+                        className="text-sm font-medium text-[#9C7A3C] hover:underline"
+                      >
+                        {guide.title} →
+                      </Link>
+                    </div>
+                    <p className="text-[#5B6472] mb-6">{guide.desc}</p>
+                    <ol className="space-y-5">
+                      {guide.steps.map((step, i) => (
+                        <li key={i} className="flex gap-4">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#9C7A3C]/50 text-[#9C7A3C] text-sm font-serif font-semibold">
+                            {i + 1}
+                          </span>
+                          <div>
+                            <p className="font-medium text-[#1C2333]">{step.title}</p>
+                            <p className="text-sm text-[#5B6472] mt-0.5">{step.desc}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+
               <div className="bg-white rounded-lg border border-[#DCD7C9] shadow-sm p-8 mb-8">
                 <h3 className="text-2xl font-semibold mb-2 text-[#1C2333] flex items-center gap-2.5">
                   <BookOpen size={22} className="text-[#9C7A3C]" strokeWidth={1.75} />
@@ -3553,7 +3589,7 @@ export default function Home() {
                 </ol>
               </div>
 
-              <div className="bg-white rounded-lg border border-[#DCD7C9] shadow-sm p-8 mb-10">
+              <div className="bg-white rounded-lg border border-[#DCD7C9] shadow-sm p-8 mb-8">
                 <h3 className="text-2xl font-semibold mb-2 text-[#1C2333] flex items-center gap-2.5">
                   <Scale size={22} className="text-[#9C7A3C]" strokeWidth={1.75} />
                   {ui.reviewSectionTitle}
@@ -3573,6 +3609,48 @@ export default function Home() {
                   ))}
                 </ol>
               </div>
+
+              {/* Hướng dẫn Thư viện điều khoản, Nhắc hạn hợp đồng, Workspace */}
+              {EXTRA_FEATURE_GUIDES[lang]
+                .filter((g) => g.id !== "legalLookup")
+                .map((guide: FeatureGuide) => {
+                  const GuideIcon =
+                    guide.id === "clauseLibrary"
+                      ? BookOpen
+                      : guide.id === "deadlines"
+                        ? Calendar
+                        : Building2;
+                  return (
+                    <div key={guide.id} className="bg-white rounded-lg border border-[#DCD7C9] shadow-sm p-8 mb-8">
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                        <h3 className="text-2xl font-semibold text-[#1C2333] flex items-center gap-2.5">
+                          <GuideIcon size={22} className="text-[#9C7A3C]" strokeWidth={1.75} />
+                          {guide.title}
+                        </h3>
+                        <Link
+                          href={guide.href}
+                          className="text-sm font-medium text-[#9C7A3C] hover:underline"
+                        >
+                          {guide.title} →
+                        </Link>
+                      </div>
+                      <p className="text-[#5B6472] mb-6">{guide.desc}</p>
+                      <ol className="space-y-5">
+                        {guide.steps.map((step, i) => (
+                          <li key={i} className="flex gap-4">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#9C7A3C]/50 text-[#9C7A3C] text-sm font-serif font-semibold">
+                              {i + 1}
+                            </span>
+                            <div>
+                              <p className="font-medium text-[#1C2333]">{step.title}</p>
+                              <p className="text-sm text-[#5B6472] mt-0.5">{step.desc}</p>
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  );
+                })}
 
               {/* Bảng giá tạm ẩn vì bản này đang chạy demo — bọc trong
                   {false && (...)} thay vì xoá hẳn để dễ bật lại khi mở bán

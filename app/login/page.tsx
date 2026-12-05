@@ -106,7 +106,7 @@ export default function LoginPage() {
 
     try {
       await login(email, password);
-      router.push("/dashboard");
+      router.push("/legal-lookup");
     } catch (err) {
       const message = err instanceof ApiError ? err.message : t.errConnect;
       setError(message);

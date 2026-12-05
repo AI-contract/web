@@ -12,7 +12,11 @@ import {
   FileSignature,
   Phone,
   Languages,
+  BookOpen,
+  Calendar,
+  Building2,
 } from "lucide-react";
+import { EXTRA_FEATURE_GUIDES } from "@/app/components/feature-guides";
 
 const HOTLINE = "0972.44.15.66";
 const HOTLINE_TEL = "tel:+84972441566";
@@ -819,6 +823,47 @@ export default function LandingPage() {
                   </h3>
                   <p className="text-sm text-[#5B6472]">{f.desc}</p>
                 </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Hướng dẫn sử dụng đầy đủ các tính năng */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {EXTRA_FEATURE_GUIDES[lang].map((guide) => {
+            const GuideIcon =
+              guide.id === "legalLookup"
+                ? Scale
+                : guide.id === "clauseLibrary"
+                  ? BookOpen
+                  : guide.id === "deadlines"
+                    ? Calendar
+                    : Building2;
+            return (
+              <div
+                key={guide.id}
+                className="bg-white rounded-lg border border-[#DCD7C9] p-6"
+              >
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#9C7A3C]/10 border border-[#9C7A3C]/30">
+                    <GuideIcon size={18} className="text-[#9C7A3C]" />
+                  </span>
+                  <h3 className="font-semibold text-[#1C2333]">{guide.title}</h3>
+                </div>
+                <p className="text-sm text-[#5B6472] mb-4">{guide.desc}</p>
+                <ol className="space-y-2.5">
+                  {guide.steps.map((step, idx) => (
+                    <li key={idx} className="flex gap-2.5 text-sm">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#9C7A3C]/50 text-[#9C7A3C] text-xs font-semibold mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <div>
+                        <span className="font-medium text-[#1C2333]">{step.title}: </span>
+                        <span className="text-[#5B6472]">{step.desc}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
               </div>
             );
           })}
