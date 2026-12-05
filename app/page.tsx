@@ -173,7 +173,7 @@ const FEATURES: Record<
     {
       icon: Search,
       title: "Tra cứu pháp lý theo từ khóa/tình huống",
-      desc: "Mô tả tình huống, AI tư vấn theo cấu trúc IRAC, trích dẫn nguyên văn điều luật, loại bỏ văn bản hết hiệu lực — hỗ trợ 5 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật.",
+      desc: "Mô tả tình huống, AI tra cứu theo cấu trúc IRAC, trích dẫn nguyên văn điều luật, loại bỏ văn bản hết hiệu lực — hỗ trợ 5 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật.",
     },
     {
       icon: FileSignature,

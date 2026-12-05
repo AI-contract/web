@@ -145,7 +145,7 @@ export default function AdminIngestPanel() {
         className="w-full flex items-center gap-2 px-5 py-4 text-left text-sm font-medium text-[#1E1E1E] hover:bg-[#FAF8F3]"
       >
         <FilePlus2 size={16} className="text-[#9C7A3C]" />
-        <span className="flex-1">Nạp văn bản vào Tư vấn AI (IRAC)</span>
+        <span className="flex-1">Nạp văn bản vào Tra cứu AI (IRAC)</span>
         <span className="rounded-full bg-[#FAF8F3] border border-[#DCD7C9] px-2 py-0.5 text-[11px] font-normal text-[#5B6472]">
           Quản trị viên
         </span>
@@ -167,7 +167,7 @@ export default function AdminIngestPanel() {
           </div>
           <p className="text-xs text-[#5B6472] leading-relaxed">
             Dán đường dẫn trang văn bản trên vbpl.vn (dạng <code>https://vbpl.vn/van-ban/chi-tiet/…</code>). Hệ thống tải nguyên văn từ
-            nguồn chính thống, cắt từng Điều, ghi tình trạng hiệu lực theo trang nguồn rồi tạo embedding để Tư vấn pháp lý AI trích dẫn.
+            nguồn chính thống, cắt từng Điều, ghi tình trạng hiệu lực theo trang nguồn rồi tạo embedding để Tra cứu pháp lý AI trích dẫn.
             Chỉ nhận vbpl.vn; không nhận văn bản dán tay.
           </p>
 
@@ -207,7 +207,7 @@ export default function AdminIngestPanel() {
                     <dd className="font-medium text-[#1E1E1E]">{preview.status_label}</dd>
                     <dt>Số Điều tách được</dt>
                     <dd className="font-medium text-[#1E1E1E]">{preview.articles}</dd>
-                    <dt>Tư vấn AI sẽ dùng văn bản này</dt>
+                    <dt>Tra cứu AI sẽ dùng văn bản này</dt>
                     <dd className="font-medium text-[#1E1E1E]">{preview.usable_by_research ? "Có" : "Không"}</dd>
                     {preview.amended_registry_articles !== null && (
                       <>

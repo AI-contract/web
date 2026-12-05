@@ -45,13 +45,13 @@ export interface ResearchText {
 
 export const RS: Record<Lang, ResearchText> = {
   vi: {
-    pageTitle: "Tư vấn pháp lý AI",
+    pageTitle: "Tra cứu pháp lý AI",
     intro:
       "Mô tả tình huống pháp lý của bạn — Legal AI phân tích theo cấu trúc IRAC, chỉ dựa trên điều luật còn hiệu lực trong cơ sở dữ liệu và dẫn nguồn để bạn đối chiếu từng luận điểm.",
     placeholder: "Mô tả tình huống hoặc đặt câu hỏi cần tra cứu pháp lý",
     submit: "Tra cứu",
-    loading: "Đang tìm điều luật còn hiệu lực và soạn tư vấn… (có thể mất vài chục giây)",
-    unavailable: "Tính năng Tư vấn pháp lý AI chưa sẵn sàng. Vui lòng thử lại sau.",
+    loading: "Đang tìm điều luật còn hiệu lực và soạn kết quả tra cứu… (có thể mất vài chục giây)",
+    unavailable: "Tính năng Tra cứu pháp lý AI chưa sẵn sàng. Vui lòng thử lại sau.",
     timeout: "Yêu cầu mất quá nhiều thời gian. Vui lòng thử lại.",
     quotaTitle: "Đã hết lượt Tra cứu pháp lý AI",
     quotaBody:
@@ -60,8 +60,8 @@ export const RS: Record<Lang, ResearchText> = {
     clearHistory: "Xóa lịch sử",
     removeFromHistory: "Xóa khỏi lịch sử",
     upgrade: "Nâng cấp gói",
-    entryLink: "Thử Tư vấn pháp lý AI (phân tích IRAC, dẫn nguồn đối chiếu) →",
-    answerTitle: "Tư vấn của Legal AI",
+    entryLink: "Thử Tra cứu pháp lý AI (phân tích IRAC, dẫn nguồn đối chiếu) →",
+    answerTitle: "Tra cứu của Legal AI",
     detectedLang: "Ngôn ngữ nhận diện",
     sourcesTitle: "Đối chiếu nguồn",
     sourcesHint: "Nguyên văn điều luật được trích dẫn",
@@ -75,7 +75,7 @@ export const RS: Record<Lang, ResearchText> = {
     exporting: "Đang xuất…",
     exportFailed: "Không xuất được tệp, vui lòng thử lại.",
     ctaTitle: "Bước tiếp theo",
-    ctaDesc: "Chuyển ngay tư vấn này thành hợp đồng chuẩn theo quy định pháp luật.",
+    ctaDesc: "Chuyển ngay kết quả tra cứu này thành hợp đồng chuẩn theo quy định pháp luật.",
     viewSources: (n) => `Xem nguồn (${n})`,
     close: "Đóng",
     expand: "Xem toàn bộ Điều",
