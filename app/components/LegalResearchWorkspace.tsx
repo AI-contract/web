@@ -221,19 +221,19 @@ function buildComponents(args: {
         <span>{children}</span>
       );
     },
-    h1: ({ children }) => <h2 className="mt-6 mb-2 text-lg font-semibold text-[#1C2333] first:mt-0">{children}</h2>,
+    h1: ({ children }) => <h2 className="mt-6 mb-2 text-lg sm:text-xl font-bold text-[#111827] first:mt-0">{children}</h2>,
     h2: ({ children }) => (
-      <h3 className="mt-6 mb-2 border-b border-[#EAE5D8] pb-1.5 text-base font-semibold text-[#1C2333] first:mt-0">
+      <h3 className="mt-6 mb-2 border-b border-[#EAE5D8] pb-1.5 text-base sm:text-[17px] font-bold text-[#111827] first:mt-0">
         {children}
       </h3>
     ),
-    h3: ({ children }) => <h4 className="mt-4 mb-1 text-sm font-semibold text-[#9C7A3C]">{children}</h4>,
-    p: ({ children }) => <p className="mb-3 text-sm leading-relaxed text-[#1C2333]">{children}</p>,
-    ul: ({ children }) => <ul className="mb-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#1C2333]">{children}</ul>,
-    ol: ({ children }) => <ol className="mb-3 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-[#1C2333]">{children}</ol>,
-    strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
+    h3: ({ children }) => <h4 className="mt-4 mb-1 text-sm font-bold text-[#82632C]">{children}</h4>,
+    p: ({ children }) => <p className="mb-3 text-[15px] leading-relaxed text-[#111827]">{children}</p>,
+    ul: ({ children }) => <ul className="mb-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-[#111827]">{children}</ul>,
+    ol: ({ children }) => <ol className="mb-3 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-[#111827]">{children}</ol>,
+    strong: ({ children }) => <strong className="font-semibold text-[#111827]">{children}</strong>,
     blockquote: ({ children }) => (
-      <blockquote className="mb-3 border-l-4 border-[#C6A15C] bg-[#FAF8F3] px-3 py-2 text-sm text-[#1C2333]">
+      <blockquote className="mb-3 border-l-4 border-[#C6A15C] bg-[#FAF8F3] px-3 py-2 text-[15px] text-[#111827]">
         {children}
       </blockquote>
     ),
@@ -297,20 +297,20 @@ function SourceCard({
     >
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <StatusBadge status={art.status} L={L} />
-        {effective && <span className="text-xs text-[#5B6472]">{L.effectiveFrom(effective)}</span>}
+        {effective && <span className="text-xs font-medium text-[#475569]">{L.effectiveFrom(effective)}</span>}
       </div>
-      <p className="text-sm font-semibold text-[#1C2333]">
+      <p className="text-[15px] font-bold text-[#111827]">
         {art.article_number}
         {art.article_title ? `. ${art.article_title}` : ""}
       </p>
-      <p className="mt-0.5 text-xs text-[#5B6472]">
+      <p className="mt-0.5 text-xs font-medium text-[#475569]">
         {art.doc_title} · {art.doc_number}
       </p>
 
-      <p className="mt-3 whitespace-pre-wrap border-l-2 border-[#DCD7C9] pl-3 text-sm leading-relaxed text-[#1C2333]">
+      <p className="mt-3 whitespace-pre-wrap border-l-2 border-[#DCD7C9] pl-3 text-[15px] leading-relaxed text-[#111827]">
         {view.head && "… "}
         {view.before}
-        {view.mark && <mark className="rounded bg-yellow-200/80 px-0.5 text-[#1C2333]">{view.mark}</mark>}
+        {view.mark && <mark className="rounded bg-yellow-200/90 px-0.5 text-[#111827]">{view.mark}</mark>}
         {view.after}
         {view.tail && " …"}
       </p>
