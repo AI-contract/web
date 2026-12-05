@@ -1498,7 +1498,7 @@ export interface LegalUpdateDiff {
 }
 
 export interface LegalUpdatePreview {
-  kind: "core" | "vbpl";
+  kind: "core" | "vbpl" | "gov";
   key: string;
   external_id: string;
   number: string | null;

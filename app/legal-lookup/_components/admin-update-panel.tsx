@@ -131,6 +131,7 @@ export default function AdminUpdatePanel({
   const [coreKey, setCoreKey] = useState("");
   const [sourceUrl, setSourceUrl] = useState("");
   const [skipNumberCheck, setSkipNumberCheck] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [vbplUrl, setVbplUrl] = useState("");
 
   const [previewing, setPreviewing] = useState(false);
@@ -258,7 +259,7 @@ export default function AdminUpdatePanel({
     setStarting(true);
     setError(null);
     try {
-      if (preview.kind === "vbpl") {
+      if (mode === "url") {
         const started = await applyLegalUpdateUrl(
           vbplUrl.trim(),
           preview.fingerprint,
@@ -270,7 +271,7 @@ export default function AdminUpdatePanel({
           setError("Không còn tệp nguồn trên trình duyệt. Vui lòng chọn lại tệp.");
           return;
         }
-        const targetKey = preview.key || coreKey;
+        const targetKey = preview.kind === "core" ? (preview.key || coreKey) : coreKey;
         const started = await applyLegalUpdateFile(file, targetKey, preview.fingerprint, {
           sourceUrl: sourceUrl.trim() || undefined,
           acknowledgeWarnings: acknowledged,
@@ -323,7 +324,7 @@ export default function AdminUpdatePanel({
                 mode === "url" ? "bg-[#1A2340] text-white" : "text-[#5B6472] hover:text-[#1C2333]"
               }`}
             >
-              <Link2 size={13} /> Dán URL vbpl.vn
+              <Link2 size={13} /> Dán URL chính thống
             </button>
           </div>
         </div>
@@ -378,63 +379,77 @@ export default function AdminUpdatePanel({
                 )}
               </div>
 
-              <div className="grid gap-3 md:grid-cols-2">
-                <div>
-                  <label className="block text-xs font-medium text-[#1C2333] mb-1">
-                    Mã luật lõi (tùy chọn — bỏ trống để tự nhận diện theo số hiệu)
-                  </label>
-                  <select
-                    value={coreKey}
-                    onChange={(e) => {
-                      setCoreKey(e.target.value);
-                      clearPreview();
-                    }}
-                    disabled={busy}
-                    className="w-full rounded-lg border border-[#DCD7C9] bg-white px-3 py-2 text-sm outline-none focus:border-[#9C7A3C]"
-                  >
-                    <option value="">Tự nhận diện theo số hiệu ở đầu tệp</option>
-                    {coreLaws.map((l) => (
-                      <option key={l.key} value={l.key}>
-                        {l.key} — {l.number} ({l.name})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-[#1C2333] mb-1">
-                    URL nguồn chính thống (tùy chọn — bỏ trống sẽ giữ nguồn đang lưu)
-                  </label>
-                  <input
-                    type="url"
-                    value={sourceUrl}
-                    onChange={(e) => {
-                      setSourceUrl(e.target.value);
-                      clearPreview();
-                    }}
-                    placeholder="https://congbao.chinhphu.vn/..."
-                    disabled={busy}
-                    className="w-full rounded-lg border border-[#DCD7C9] px-3 py-2 text-sm outline-none focus:border-[#9C7A3C]"
-                  />
-                </div>
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowAdvanced((v) => !v)}
+                  className="text-xs font-medium text-[#5B6472] hover:text-[#1C2333] underline underline-offset-2"
+                >
+                  {showAdvanced ? "Ẩn tùy chọn nâng cao" : "Tùy chọn nâng cao (Chọn mã luật lõi / URL nguồn)"}
+                </button>
               </div>
 
-              <label className="inline-flex items-center gap-2 text-xs text-[#5B6472]">
-                <input
-                  type="checkbox"
-                  checked={skipNumberCheck}
-                  onChange={(e) => {
-                    setSkipNumberCheck(e.target.checked);
-                    clearPreview();
-                  }}
-                />
-                <span>Bỏ kiểm tra số hiệu ở đầu tệp (chỉ bật khi đã tự đối chiếu đúng văn bản)</span>
-              </label>
+              {showAdvanced && (
+                <div className="space-y-3 rounded-lg border border-[#ECE8DD] bg-[#FAF8F3]/60 p-3">
+                  <div className="grid gap-3 md:grid-cols-2">
+                    <div>
+                      <label className="block text-xs font-medium text-[#1C2333] mb-1">
+                        Mã luật lõi (tùy chọn — bỏ trống cho văn bản mới hoặc tự nhận diện)
+                      </label>
+                      <select
+                        value={coreKey}
+                        onChange={(e) => {
+                          setCoreKey(e.target.value);
+                          clearPreview();
+                        }}
+                        disabled={busy}
+                        className="w-full rounded-lg border border-[#DCD7C9] bg-white px-3 py-2 text-sm outline-none focus:border-[#9C7A3C]"
+                      >
+                        <option value="">Tự động nhận diện (Luật lõi hoặc Văn bản mới)</option>
+                        {coreLaws.map((l) => (
+                          <option key={l.key} value={l.key}>
+                            {l.key} — {l.number} ({l.name})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-[#1C2333] mb-1">
+                        URL nguồn chính thống (tùy chọn — giữ nguyên nếu bỏ trống)
+                      </label>
+                      <input
+                        type="url"
+                        value={sourceUrl}
+                        onChange={(e) => {
+                          setSourceUrl(e.target.value);
+                          clearPreview();
+                        }}
+                        placeholder="https://congbao.chinhphu.vn/..."
+                        disabled={busy}
+                        className="w-full rounded-lg border border-[#DCD7C9] bg-white px-3 py-2 text-sm outline-none focus:border-[#9C7A3C]"
+                      />
+                    </div>
+                  </div>
+
+                  <label className="inline-flex items-center gap-2 text-xs text-[#5B6472]">
+                    <input
+                      type="checkbox"
+                      checked={skipNumberCheck}
+                      onChange={(e) => {
+                        setSkipNumberCheck(e.target.checked);
+                        clearPreview();
+                      }}
+                    />
+                    <span>Bỏ kiểm tra số hiệu ở đầu tệp (chỉ bật khi đã tự đối chiếu đúng văn bản)</span>
+                  </label>
+                </div>
+              )}
             </>
           ) : (
             <div>
               <label className="block text-xs font-medium text-[#1C2333] mb-1">
-                Đường dẫn trang chi tiết trên vbpl.vn
+                Đường dẫn trang văn bản chính thống (Công báo, Chính phủ, Quốc hội, VBPL)
               </label>
               <input
                 type="url"
@@ -443,7 +458,7 @@ export default function AdminUpdatePanel({
                   setVbplUrl(e.target.value);
                   clearPreview();
                 }}
-                placeholder="https://vbpl.vn/van-ban/chi-tiet/luat-nha-o-so-27-2023-qh15--169032?tabs=toan-van"
+                placeholder="https://congbao.chinhphu.vn/... hoặc https://vanban.chinhphu.vn/... hoặc https://vbpl.vn/..."
                 disabled={busy}
                 className="w-full rounded-lg border border-[#DCD7C9] px-3 py-2 text-sm outline-none focus:border-[#9C7A3C]"
               />
