@@ -240,6 +240,36 @@ const CONTRACT_TYPES: { value: string; label: Record<Lang, string> }[] = [
     },
   },
   {
+    value: "share_transfer",
+    label: {
+      vi: "Hợp đồng mua bán cổ phần / chuyển nhượng vốn",
+      en: "Share / Capital Transfer Agreement",
+      zh: "股权/出资转让合同",
+      ko: "주식·지분 양도 계약서",
+      ja: "株式・持分譲渡契約書",
+    },
+  },
+  {
+    value: "dpa",
+    label: {
+      vi: "Thỏa thuận xử lý dữ liệu cá nhân (DPA)",
+      en: "Data Processing Agreement (DPA)",
+      zh: "个人数据处理协议 (DPA)",
+      ko: "개인정보 처리 위탁 계약서 (DPA)",
+      ja: "個人データ処理契約 (DPA)",
+    },
+  },
+  {
+    value: "ip_license",
+    label: {
+      vi: "Hợp đồng cấp phép / chuyển nhượng SHTT",
+      en: "IP License / Assignment Agreement",
+      zh: "知识产权许可/转让合同",
+      ko: "지식재산권 라이선스·양도 계약서",
+      ja: "知的財産権ライセンス・譲渡契約書",
+    },
+  },
+  {
     value: "deposit",
     label: {
       vi: "Hợp đồng đặt cọc",
@@ -548,6 +578,9 @@ Object.assign(FIELD_LABEL_OVERRIDES_BY_TYPE, {
   cooperation: partyOverrides("BÊN HỢP TÁC THỨ NHẤT", "BÊN HỢP TÁC THỨ HAI", false),
   processing: partyOverrides("BÊN ĐẶT GIA CÔNG", "BÊN NHẬN GIA CÔNG", false),
   admin_poa: partyOverrides("BÊN ỦY QUYỀN", "BÊN ĐƯỢC ỦY QUYỀN", true),
+  share_transfer: partyOverrides("BÊN CHUYỂN NHƯỢNG", "BÊN NHẬN CHUYỂN NHƯỢNG", false),
+  dpa: partyOverrides("BÊN KIỂM SOÁT DỮ LIỆU", "BÊN XỬ LÝ DỮ LIỆU", false),
+  ip_license: partyOverrides("BÊN GIAO QUYỀN SHTT", "BÊN NHẬN QUYỀN SHTT", false),
 });
 
 // Thứ tự ưu tiên nhãn: (1) nhãn riêng theo loại hợp đồng, (2) nhãn tĩnh
