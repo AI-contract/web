@@ -29,6 +29,7 @@ import {
   FileDown,
   HelpCircle,
   Loader2,
+  MessageSquarePlus,
   Scale,
   Search,
   X,
@@ -357,6 +358,8 @@ export default function LegalResearchWorkspace({
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [customOpen, setCustomOpen] = useState(false);
+  const [customQuery, setCustomQuery] = useState("");
   // Mỗi lần bấm Badge (kể cả bấm lại cùng một Badge) tăng bộ đếm để effect cuộn chạy lại.
   const [scrollTick, setScrollTick] = useState(0);
   const isDesktop = useMediaQuery("(min-width: 1024px)");
@@ -472,7 +475,7 @@ export default function LegalResearchWorkspace({
           </p>
         </section>
 
-        {questions.length > 0 && (
+        {(questions.length > 0 || Boolean(onFollowUp)) && (
           <section
             aria-label={R.missingTitle}
             className="rounded-lg border border-amber-200 border-l-4 border-l-amber-500 bg-amber-50 px-5 py-4"
@@ -498,6 +501,50 @@ export default function LegalResearchWorkspace({
                     <ArrowRight size={14} className="shrink-0 text-[#9C7A3C] opacity-70 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
                   </button>
                 ))}
+
+                <button
+                  type="button"
+                  disabled={busy}
+                  aria-expanded={customOpen}
+                  onClick={() => setCustomOpen((v) => !v)}
+                  className="group flex w-full items-center justify-between gap-3 rounded-md border border-dashed border-amber-400 bg-white/80 px-3.5 py-2.5 text-left text-sm font-medium text-[#111827] transition hover:border-[#9C7A3C] hover:bg-amber-100/70 disabled:opacity-60 cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <MessageSquarePlus size={14} className="shrink-0 text-[#9C7A3C]" />
+                    <span>{R.otherQuestionLabel}</span>
+                  </span>
+                  <ArrowRight size={14} className={`shrink-0 text-[#9C7A3C] transition ${customOpen ? "rotate-90" : ""}`} />
+                </button>
+
+                {customOpen && (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const clean = customQuery.replace(/\s+/g, " ").trim();
+                      if (clean.length < 2 || busy) return;
+                      onFollowUp(clean);
+                    }}
+                    className="mt-1 flex flex-col sm:flex-row gap-2"
+                  >
+                    <input
+                      type="text"
+                      autoFocus
+                      value={customQuery}
+                      onChange={(e) => setCustomQuery(e.target.value)}
+                      placeholder={R.otherQuestionPlaceholder}
+                      disabled={busy}
+                      className="flex-1 rounded-md border border-amber-300 bg-white px-3.5 py-2 text-sm text-[#111827] focus:border-[#9C7A3C] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={busy || customQuery.trim().length < 2}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#16213E] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#1C2333] disabled:opacity-60 cursor-pointer"
+                    >
+                      <Search size={14} />
+                      {R.otherQuestionSubmit}
+                    </button>
+                  </form>
+                )}
               </div>
             ) : (
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-900">

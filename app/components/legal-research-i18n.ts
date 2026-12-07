@@ -30,6 +30,9 @@ export interface ResearchText {
   unknownCite: string;
   missingTitle: string;
   missingHint: string;
+  otherQuestionLabel: string;
+  otherQuestionPlaceholder: string;
+  otherQuestionSubmit: string;
   exportDocx: string;
   exportPdf: string;
   exporting: string;
@@ -69,7 +72,10 @@ export const RS: Record<Lang, ResearchText> = {
     noSources: "Câu trả lời này không có điều luật nào được trích dẫn nên chưa thể đối chiếu.",
     unknownCite: "Nguồn trích dẫn này không có trong danh sách đối chiếu — hãy kiểm tra lại",
     missingTitle: "Cần làm rõ thêm thông tin",
-    missingHint: "Nhấp vào bất kỳ từ khóa gợi ý nào dưới đây để Legal AI tiếp tục tra cứu sâu hơn:",
+    missingHint: "Nhấp vào bất kỳ câu hỏi gợi ý nào dưới đây để Legal AI tiếp tục tra cứu sâu hơn:",
+    otherQuestionLabel: "Câu hỏi khác có liên quan đến chủ đề đang tra cứu",
+    otherQuestionPlaceholder: "Nhập câu hỏi khác liên quan đến chủ đề này…",
+    otherQuestionSubmit: "Tra cứu",
     exportDocx: "Tải DOCX",
     exportPdf: "Tải PDF",
     exporting: "Đang xuất…",
@@ -107,7 +113,10 @@ export const RS: Record<Lang, ResearchText> = {
     noSources: "No provisions are cited in this answer, so there is nothing to verify yet.",
     unknownCite: "This citation is not in the verification list — please double-check it",
     missingTitle: "More information needed",
-    missingHint: "Click any suggested topic below to continue searching with Legal AI:",
+    missingHint: "Click any suggested question below to continue searching with Legal AI:",
+    otherQuestionLabel: "Other question related to this topic",
+    otherQuestionPlaceholder: "Enter another question related to this topic…",
+    otherQuestionSubmit: "Search",
     exportDocx: "Download DOCX",
     exportPdf: "Download PDF",
     exporting: "Exporting…",
@@ -144,7 +153,10 @@ export const RS: Record<Lang, ResearchText> = {
     noSources: "本回答未引用任何条文，暂无可核对的来源。",
     unknownCite: "此引用不在核对列表中——请再次确认",
     missingTitle: "需要补充信息",
-    missingHint: "请在问题中补充以下信息后重新检索，以获得更准确的结论：",
+    missingHint: "点击下方任意相关问题，让 Legal AI 继续深入检索：",
+    otherQuestionLabel: "与当前检索主题相关的其他问题",
+    otherQuestionPlaceholder: "输入与当前主题相关的其他问题…",
+    otherQuestionSubmit: "检索",
     exportDocx: "下载 DOCX",
     exportPdf: "下载 PDF",
     exporting: "正在导出…",
@@ -182,7 +194,10 @@ export const RS: Record<Lang, ResearchText> = {
     noSources: "이 답변에는 인용된 조문이 없어 아직 대조할 수 없습니다.",
     unknownCite: "이 인용은 대조 목록에 없습니다. 다시 확인해 주세요",
     missingTitle: "추가 정보가 필요합니다",
-    missingHint: "아래 정보를 질문에 보충한 뒤 다시 검색하면 더 정확한 결론을 얻을 수 있습니다:",
+    missingHint: "아래 추천 질문 중 하나를 클릭해 Legal AI로 계속 조회하세요:",
+    otherQuestionLabel: "현재 조회 주제와 관련된 기타 질문",
+    otherQuestionPlaceholder: "현재 주제와 관련된 다른 질문을 입력하세요…",
+    otherQuestionSubmit: "조회",
     exportDocx: "DOCX 다운로드",
     exportPdf: "PDF 다운로드",
     exporting: "내보내는 중…",
@@ -220,7 +235,10 @@ export const RS: Record<Lang, ResearchText> = {
     noSources: "この回答には引用された条文がないため、まだ照合できません。",
     unknownCite: "この引用は照合リストにありません。再度ご確認ください",
     missingTitle: "追加情報が必要です",
-    missingHint: "次の情報を質問に追記して再検索すると、より正確な結論が得られます：",
+    missingHint: "以下の関連質問をクリックして Legal AI でさらに検索できます：",
+    otherQuestionLabel: "このテーマに関連するその他の質問",
+    otherQuestionPlaceholder: "このテーマに関連する別の質問を入力…",
+    otherQuestionSubmit: "検索",
     exportDocx: "DOCX をダウンロード",
     exportPdf: "PDF をダウンロード",
     exporting: "出力中…",
