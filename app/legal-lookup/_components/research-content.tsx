@@ -350,6 +350,11 @@ export default function LegalResearchPage() {
                 key={phase.data.query_id}
                 data={phase.data}
                 mock={MOCK}
+                busy={busy}
+                onFollowUp={(q) => {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  run(q);
+                }}
                 onUnauthorized={onUnauthorized}
               />
             </div>

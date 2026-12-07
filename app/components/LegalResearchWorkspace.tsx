@@ -30,6 +30,7 @@ import {
   HelpCircle,
   Loader2,
   Scale,
+  Search,
   X,
 } from "lucide-react";
 import {
@@ -336,11 +337,15 @@ function SourceCard({
 export default function LegalResearchWorkspace({
   data,
   mock = false,
+  busy = false,
+  onFollowUp,
   onUnauthorized,
 }: {
   data: LegalResearchData;
   // true = dữ liệu minh họa (chế độ thử giao diện) → hiện biển báo.
   mock?: boolean;
+  busy?: boolean;
+  onFollowUp?: (query: string) => void;
   onUnauthorized?: () => void;
 }) {
   const [lang] = useLang();
@@ -472,15 +477,35 @@ export default function LegalResearchWorkspace({
             aria-label={R.missingTitle}
             className="rounded-lg border border-amber-200 border-l-4 border-l-amber-500 bg-amber-50 px-5 py-4"
           >
-            <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-900">
+            <p className="flex items-center gap-1.5 text-sm font-bold text-amber-950">
               <HelpCircle size={16} /> {R.missingTitle}
             </p>
-            <p className="mt-1 text-sm text-amber-900/80">{R.missingHint}</p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-900">
-              {questions.map((q) => (
-                <li key={q}>{q}</li>
-              ))}
-            </ul>
+            <p className="mt-1 text-sm text-amber-900">{R.missingHint}</p>
+            {onFollowUp ? (
+              <div className="mt-3 flex flex-col gap-2">
+                {questions.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    disabled={busy}
+                    onClick={() => onFollowUp(q)}
+                    className="group flex w-full items-center justify-between gap-3 rounded-md border border-amber-300/90 bg-white px-3.5 py-2.5 text-left text-sm font-medium text-[#111827] transition hover:border-[#9C7A3C] hover:bg-amber-100/70 disabled:opacity-60 cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Search size={14} className="shrink-0 text-[#9C7A3C]" />
+                      <span>{q}</span>
+                    </span>
+                    <ArrowRight size={14} className="shrink-0 text-[#9C7A3C] opacity-70 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-900">
+                {questions.map((q) => (
+                  <li key={q}>{q}</li>
+                ))}
+              </ul>
+            )}
           </section>
         )}
 
