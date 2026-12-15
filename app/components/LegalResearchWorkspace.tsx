@@ -230,12 +230,12 @@ function buildComponents(args: {
       </h3>
     ),
     h3: ({ children }) => <h4 className="mt-4 mb-1 text-sm font-bold text-[#82632C]">{children}</h4>,
-    p: ({ children }) => <p className="mb-3 text-[15px] leading-relaxed text-[#111827]">{children}</p>,
-    ul: ({ children }) => <ul className="mb-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-[#111827]">{children}</ul>,
-    ol: ({ children }) => <ol className="mb-3 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-[#111827]">{children}</ol>,
+    p: ({ children }) => <p className="mb-3 text-justify text-[15px] leading-relaxed text-[#111827]">{children}</p>,
+    ul: ({ children }) => <ul className="mb-3 list-disc space-y-1.5 pl-5 text-justify text-[15px] leading-relaxed text-[#111827]">{children}</ul>,
+    ol: ({ children }) => <ol className="mb-3 list-decimal space-y-1.5 pl-5 text-justify text-[15px] leading-relaxed text-[#111827]">{children}</ol>,
     strong: ({ children }) => <strong className="font-semibold text-[#111827]">{children}</strong>,
     blockquote: ({ children }) => (
-      <blockquote className="mb-3 border-l-4 border-[#C6A15C] bg-[#FAF8F3] px-3 py-2 text-[15px] text-[#111827]">
+      <blockquote className="mb-3 border-l-4 border-[#C6A15C] bg-[#FAF8F3] px-3 py-2 text-justify text-[15px] text-[#111827]">
         {children}
       </blockquote>
     ),
