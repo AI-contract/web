@@ -245,7 +245,7 @@ export function getContractTypeFields(contractType: string) {
   );
 }
 
-export function generateContract(payload: Record<string, string>) {
+export function generateContract(payload: Record<string, unknown>) {
   return request<ContractOut>("/generate-contract", {
     method: "POST",
     body: JSON.stringify(payload),
@@ -815,6 +815,22 @@ export function deleteDeadline(id: number) {
   return request<{ message: string }>(`/deadlines/${id}`, {
     method: "DELETE",
   });
+}
+
+export interface LawChangeAlert {
+  key: string;
+  law_number: string;
+  title: string;
+  effective_date: string;
+  days_until_effective: number;
+  severity: "high" | "medium";
+  summary: string;
+  recommendation: string;
+  affected_items: Array<{ kind: "contract" | "review"; id: number; name: string }>;
+}
+
+export function listLawChangeAlerts() {
+  return request<{ alerts: LawChangeAlert[] }>("/deadlines/law-alerts");
 }
 
 // ---------------------------------------------------------------

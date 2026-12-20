@@ -7,9 +7,11 @@ import { ArrowLeft, Calendar, Loader2, Plus, Trash2, CheckCircle2 } from "lucide
 import {
   ApiError,
   ContractDeadline,
+  LawChangeAlert,
   createDeadline,
   deleteDeadline,
   listDeadlines,
+  listLawChangeAlerts,
   updateDeadline,
   getMe,
 } from "@/lib/api";
@@ -200,6 +202,7 @@ export default function DeadlinesPage() {
   const [authChecked, setAuthChecked] = useState(false);
 
   const [deadlines, setDeadlines] = useState<ContractDeadline[]>([]);
+  const [lawAlerts, setLawAlerts] = useState<LawChangeAlert[]>([]);
   const [loading, setLoading] = useState(true);
   const [includeResolved, setIncludeResolved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -243,6 +246,9 @@ export default function DeadlinesPage() {
   useEffect(() => {
     if (!authChecked) return;
     fetchDeadlines();
+    listLawChangeAlerts()
+      .then((res) => setLawAlerts(res.alerts || []))
+      .catch(() => setLawAlerts([]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authChecked, includeResolved]);
 
@@ -455,6 +461,48 @@ export default function DeadlinesPage() {
               </div>
             ))}
           </div>
+        )}
+
+        {lawAlerts.length > 0 && (
+          <section className="mt-8 bg-white rounded-lg border border-amber-300 shadow-sm p-5">
+            <h2 className="text-base font-semibold text-[#1C2333] mb-1">
+              Cảnh báo thay đổi pháp luật ảnh hưởng đến hợp đồng của bạn
+            </h2>
+            <p className="text-xs text-[#5B6472] mb-4">
+              Hệ thống tự động đối chiếu các hợp đồng đã tạo/review với các văn bản luật sắp có hiệu lực hoặc có lộ trình bãi bỏ/sửa đổi.
+            </p>
+            <div className="space-y-3">
+              {lawAlerts.map((alert) => (
+                <div
+                  key={alert.key}
+                  className="rounded-md border border-amber-200 bg-amber-50/60 p-4 text-sm text-[#1C2333]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-semibold">
+                      [{alert.law_number}] {alert.title}
+                    </div>
+                    <span className="text-xs font-medium px-2 py-0.5 rounded-full border border-amber-300 bg-white text-amber-800">
+                      Hiệu lực: {alert.effective_date}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#3B4252]">{alert.summary}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#16213E]">
+                    <span className="font-semibold">Khuyến nghị:</span> {alert.recommendation}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {alert.affected_items.map((item) => (
+                      <span
+                        key={`${item.kind}-${item.id}`}
+                        className="text-[11px] rounded border border-[#DCD7C9] bg-white px-2 py-0.5 text-[#5B6472]"
+                      >
+                        {item.kind === "contract" ? "Hợp đồng đã tạo" : "Hợp đồng đã review"}: {item.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
         )}
       </main>
     </div>

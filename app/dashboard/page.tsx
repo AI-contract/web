@@ -1662,6 +1662,8 @@ export default function Home() {
     const t = new URLSearchParams(window.location.search).get("type");
     return CONTRACT_TYPES.some((c) => c.value === t);
   });
+  const [contractLangMode, setContractLangMode] = useState<"vi" | "vi_en" | "vi_ja">("vi");
+  const [includeJpNotes, setIncludeJpNotes] = useState<boolean>(false);
   // Chuyển trang mềm (bấm <Link> từ trang khác, vd "Nâng cấp gói" hoặc "Tạo ngay hợp đồng" từ Tư vấn pháp lý AI):
   // lúc state ở trên được khởi tạo, window.location vẫn là URL của trang cũ nên ?tab=/?type= bị bỏ qua
   // (19/11/2026, lỗi thấy khi nghiệm thu L2). Effect chạy SAU khi URL mới đã cập nhật nên đọc lại ở đây.
@@ -2193,7 +2195,12 @@ export default function Home() {
     setGenerating(true);
 
     try {
-      const payload = { contract_type: contractType, ...form };
+      const payload = {
+        contract_type: contractType,
+        language_mode: contractLangMode,
+        include_jp_law_notes: contractLangMode === "vi_ja" ? true : includeJpNotes,
+        ...form,
+      };
       const contract = await generateContract(payload);
       setLastContract(contract);
       refreshContracts();
@@ -2652,6 +2659,37 @@ export default function Home() {
 
                 {typeChosen && (
                 <>
+                {/* Ngôn ngữ hợp đồng & ghi chú pháp luật Nhật Bản */}
+                <div className="mb-6 grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+                  <div>
+                    <label className="block text-sm font-bold mb-1 text-[#1C2333]">
+                      Ngôn ngữ hợp đồng / Contract Language
+                    </label>
+                    <select
+                      value={contractLangMode}
+                      onChange={(e) => {
+                        const val = e.target.value as "vi" | "vi_en" | "vi_ja";
+                        setContractLangMode(val);
+                        if (val === "vi_ja") setIncludeJpNotes(true);
+                      }}
+                      className="w-full border border-[#DCD7C9] rounded-md px-3 py-2 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#9C7A3C]/30 focus:border-[#9C7A3C]"
+                    >
+                      <option value="vi">Tiếng Việt (Chuẩn pháp luật VN)</option>
+                      <option value="vi_en">Song ngữ Việt - Anh (Vietnamese - English)</option>
+                      <option value="vi_ja">Song ngữ Việt - Nhật (ベトナム語・日本語)</option>
+                    </select>
+                  </div>
+                  <label className="flex items-center gap-2 text-xs text-[#3B4252] pb-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={contractLangMode === "vi_ja" ? true : includeJpNotes}
+                      disabled={contractLangMode === "vi_ja"}
+                      onChange={(e) => setIncludeJpNotes(e.target.checked)}
+                      className="h-4 w-4 accent-[#9C7A3C]"
+                    />
+                    <span>Kèm ghi chú điểm khác biệt với pháp luật Nhật Bản (日本法との相違点)</span>
+                  </label>
+                </div>
 
                 {/* Mẫu hợp đồng đã lưu (cá nhân hóa theo tài khoản) */}
                 <div className="mb-6 rounded-md border border-[#DCD7C9] bg-[#FAF8F3] p-4">
