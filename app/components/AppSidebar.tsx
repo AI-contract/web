@@ -20,6 +20,8 @@ import {
   Building2,
   Calendar,
   FileText,
+  FolderKanban,
+  GitBranch,
   Info,
   Languages,
   LogOut,
@@ -39,6 +41,8 @@ export type SidebarActive =
   | "generate"
   | "review"
   | "legalLookup"
+  | "dossier"
+  | "workflows"
   | "clauseLibrary"
   | "deadlines"
   | "workspace";
@@ -175,6 +179,8 @@ export default function AppSidebar({ active }: { active: SidebarActive }) {
     { key: "legalLookup", href: "/legal-lookup", label: t.legalLookup, icon: <Scale size={20} />, bold: true },
     { key: "generate", href: "/dashboard?tab=generate", label: t.generate, icon: <FileText size={20} />, bold: true },
     { key: "review", href: "/dashboard?tab=review", label: t.review, icon: <ScanSearch size={20} />, bold: true },
+    { key: "dossier", href: "/dossier", label: "Phân tích hồ sơ", icon: <FolderKanban size={20} /> },
+    { key: "workflows", href: "/workflows", label: "Quy trình pháp chế", icon: <GitBranch size={20} /> },
     { key: "clauseLibrary", href: "/clause-library", label: t.clauseLibrary, icon: <BookOpen size={20} /> },
     { key: "deadlines", href: "/deadlines", label: t.deadlines, icon: <Calendar size={20} /> },
     { key: "workspace", href: "/workspace", label: t.workspace, icon: <Building2 size={20} /> },

@@ -1869,6 +1869,146 @@ export function approveLegalSyncItem(itemId: number) {
   });
 }
 
+// ---------------------------------------------------------------
+// Phân tích hồ sơ đa tài liệu (Dossiers) & Quy trình pháp chế (Workflows)
+// ---------------------------------------------------------------
+export interface DossierSummary {
+  executive_summary: string;
+  timeline: Array<{ date: string; event: string; source_doc: string }>;
+  contradictions: string[];
+  missing_documents: string[];
+  risks: Array<{ severity: "high" | "medium" | "low"; title: string; detail: string; legal_basis: string }>;
+  recommendations: string[];
+}
+
+export interface DossierDocumentItem {
+  id: number;
+  filename: string;
+  file_ext: string;
+  char_count: number;
+  summary: {
+    doc_role: string;
+    parties: string[];
+    key_dates: string[];
+    key_amounts: string[];
+    summary: string;
+    issues_found: string[];
+  } | null;
+}
+
+export interface LegalDossierItem {
+  id: number;
+  title: string;
+  dossier_type: string;
+  dossier_type_label: string;
+  description: string | null;
+  status: "processing" | "done" | "failed";
+  error_message: string | null;
+  summary: DossierSummary | null;
+  report_markdown: string | null;
+  document_count: number;
+  created_at: string;
+  documents?: DossierDocumentItem[];
+}
+
+export function listDossierTypes() {
+  return request<{ types: Array<{ key: string; label: string }> }>("/dossiers/types");
+}
+
+export function listDossiers() {
+  return request<LegalDossierItem[]>("/dossiers");
+}
+
+export function getDossier(id: number) {
+  return request<LegalDossierItem>(`/dossiers/${id}`);
+}
+
+export async function createDossier(formData: FormData): Promise<LegalDossierItem> {
+  const token = getToken();
+  const headers: Record<string, string> = {};
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const res = await fetch(`${API_URL}/dossiers`, {
+    method: "POST",
+    headers,
+    body: formData,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new ApiError(res.status, data?.detail || "Không thể tạo hồ sơ.");
+  }
+  return data as LegalDossierItem;
+}
+
+export function deleteDossier(id: number) {
+  return request<{ message: string }>(`/dossiers/${id}`, { method: "DELETE" });
+}
+
+export interface WorkflowTaskItem {
+  id: number;
+  step_order: number;
+  title: string;
+  legal_basis: string | null;
+  description: string | null;
+  status: "pending" | "in_progress" | "done" | "skipped";
+  due_date: string | null;
+  assignee_email: string | null;
+  note: string | null;
+}
+
+export interface WorkflowRunItem {
+  id: number;
+  template_key: string;
+  title: string;
+  status: "active" | "completed" | "cancelled";
+  dossier_id: number | null;
+  progress: { done: number; total: number };
+  created_at: string;
+  tasks: WorkflowTaskItem[];
+}
+
+export interface WorkflowTemplateItem {
+  key: string;
+  name: string;
+  category: string;
+  description: string;
+  steps: Array<{
+    step_order: number;
+    title: string;
+    legal_basis: string;
+    description: string;
+    sla_days: number;
+  }>;
+}
+
+export function listWorkflowTemplates() {
+  return request<{ templates: WorkflowTemplateItem[] }>("/workflows/templates");
+}
+
+export function listWorkflowRuns() {
+  return request<WorkflowRunItem[]>("/workflows");
+}
+
+export function createWorkflowRun(payload: { template_key: string; title?: string; dossier_id?: number }) {
+  return request<WorkflowRunItem>("/workflows", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateWorkflowTask(
+  taskId: number,
+  payload: { status?: string; assignee_email?: string; due_date?: string; note?: string }
+) {
+  return request<WorkflowRunItem>(`/workflows/tasks/${taskId}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteWorkflowRun(runId: number) {
+  return request<{ message: string }>(`/workflows/${runId}`, { method: "DELETE" });
+}
+
 export function rejectLegalSyncItem(itemId: number, note?: string) {
   return request<LegalSyncQueueItem>(`/legal/admin/sync-queue/${itemId}/reject`, {
     method: "POST",
