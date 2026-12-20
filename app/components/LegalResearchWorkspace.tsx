@@ -20,6 +20,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
   AlertTriangle,
   ArrowRight,
@@ -238,6 +239,20 @@ function buildComponents(args: {
       <blockquote className="mb-3 border-l-4 border-[#C6A15C] bg-[#FAF8F3] px-3 py-2 text-justify text-[15px] text-[#111827]">
         {children}
       </blockquote>
+    ),
+    table: ({ children }) => (
+      <div className="my-4 overflow-x-auto rounded-lg border border-[#DCD7C9]">
+        <table className="min-w-full border-collapse text-left text-sm text-[#111827]">{children}</table>
+      </div>
+    ),
+    thead: ({ children }) => <thead className="bg-[#FAF8F3] text-[#16213E]">{children}</thead>,
+    tbody: ({ children }) => <tbody className="divide-y divide-[#EAE5D8] bg-white">{children}</tbody>,
+    tr: ({ children }) => <tr className="border-b border-[#EAE5D8] last:border-b-0">{children}</tr>,
+    th: ({ children }) => (
+      <th className="border-r border-[#EAE5D8] px-3 py-2 font-semibold last:border-r-0">{children}</th>
+    ),
+    td: ({ children }) => (
+      <td className="border-r border-[#EAE5D8] px-3 py-2 align-top leading-relaxed last:border-r-0">{children}</td>
     ),
     hr: () => <hr className="my-4 border-[#EAE5D8]" />,
   };
@@ -467,7 +482,7 @@ export default function LegalResearchWorkspace({
             </span>
           </div>
 
-          <ReactMarkdown components={components}>{markdown}</ReactMarkdown>
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>{markdown}</ReactMarkdown>
 
           <p className="mt-2 flex items-start gap-1.5 border-t border-[#EAE5D8] pt-3 text-xs text-amber-700">
             <AlertTriangle size={14} className="mt-0.5 shrink-0" />
