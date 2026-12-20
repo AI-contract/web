@@ -32,6 +32,7 @@ import {
 import { clearToken, getMe, type UserMe } from "@/lib/api";
 import { useLang, type Lang } from "@/lib/lang";
 import { PRIVACY } from "@/lib/privacy";
+import { TERMS } from "@/lib/terms";
 
 export type SidebarActive =
   | "intro"
@@ -261,12 +262,20 @@ export default function AppSidebar({ active }: { active: SidebarActive }) {
         </div>
       </div>
 
-      <Link
-        href="/privacy"
-        className="flex items-center gap-2 text-sm text-slate-300 hover:text-white mb-4"
-      >
-        <ShieldCheck size={16} /> {PRIVACY[lang].linkLabel}
-      </Link>
+      <div className="mb-4 space-y-2">
+        <Link
+          href="/privacy"
+          className="flex items-center gap-2 text-sm text-slate-300 hover:text-white"
+        >
+          <ShieldCheck size={16} /> {PRIVACY[lang].linkLabel}
+        </Link>
+        <Link
+          href="/terms"
+          className="flex items-center gap-2 text-sm text-slate-300 hover:text-white"
+        >
+          <FileText size={16} /> {TERMS[lang].linkLabel}
+        </Link>
+      </div>
 
       {user && (
         <div className="border-t border-white/10 pt-4 text-sm text-slate-300 space-y-2">

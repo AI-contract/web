@@ -13,7 +13,7 @@
 
 import type { Lang } from "@/lib/lang";
 
-export const PRIVACY_UPDATED = "10/2026";
+export const PRIVACY_UPDATED = "12/2026";
 export const PRIVACY_EMAIL = (process.env.NEXT_PUBLIC_PRIVACY_EMAIL || "").trim();
 
 export interface PrivacySection {
@@ -65,9 +65,10 @@ const vi: PrivacyText = {
     {
       title: "Xử lý bằng AI và bên thứ ba",
       items: [
-        "Để tạo hợp đồng, review hợp đồng và tra cứu pháp lý, nội dung bạn gửi được chuyển tới nhà cung cấp dịch vụ AI (OpenAI) để xử lý theo điều khoản API của nhà cung cấp.",
-        "Dữ liệu có thể được xử lý, lưu trữ trên hạ tầng đặt ngoài lãnh thổ Việt Nam; Legal AI thực hiện theo quy định của pháp luật Việt Nam về chuyển dữ liệu cá nhân ra nước ngoài.",
-        "Bạn không nên nhập thông tin cá nhân hoặc bí mật kinh doanh không cần thiết vào ô tra cứu hoặc nội dung gửi review.",
+        "Để tạo hợp đồng, review hợp đồng và tra cứu pháp lý, nội dung bạn gửi được chuyển qua kết nối mã hóa tới nhà cung cấp dịch vụ AI (OpenAI và Google Gemini cho bước tìm kiếm ngữ cảnh) theo điều khoản API thương mại.",
+        "Dữ liệu có thể được xử lý trên hạ tầng đặt ngoài lãnh thổ Việt Nam; Legal AI thực hiện theo quy định của pháp luật Việt Nam về chuyển dữ liệu cá nhân ra nước ngoài.",
+        "Huấn luyện AI: Legal AI không dùng dữ liệu của bạn để huấn luyện mô hình riêng; theo điều khoản API của OpenAI/Google, dữ liệu gửi qua API không được dùng để huấn luyện mô hình công cộng.",
+        "Thời gian lưu trữ & Che giấu dữ liệu (Masking): Kết quả tạo/review hợp đồng và lịch sử tra cứu được lưu trong tài khoản của bạn cho đến khi bạn tự xóa; ở phía nhà cung cấp API chỉ lưu tạm theo chính sách chống lạm dụng. Hệ thống hiện chưa bật tính năng tự động che giấu (masking) thông tin định danh — nếu không cần thiết cho việc rà soát, bạn có thể chủ động xóa hoặc ẩn số CCCD/tài khoản ngân hàng trước khi tải tệp lên.",
       ],
     },
     {
@@ -141,9 +142,10 @@ const en: PrivacyText = {
     {
       title: "AI processing and third parties",
       items: [
-        "To generate and review contracts and to run legal research, the content you submit is sent to our AI service provider (OpenAI) and processed under the provider's API terms.",
-        "Data may be processed and stored on infrastructure located outside Vietnam; Legal AI handles this in accordance with Vietnamese law on cross-border transfer of personal data.",
-        "Please avoid entering unnecessary personal information or trade secrets in the search box or in content you send for review.",
+        "To generate and review contracts and to run legal research, the content you submit is sent over an encrypted connection to our AI service providers (OpenAI, and Google Gemini for search grounding) and processed under their commercial API terms.",
+        "Data may be processed on infrastructure located outside Vietnam; Legal AI handles this in accordance with Vietnamese law on cross-border transfer of personal data.",
+        "AI training: Legal AI does not use your contracts or queries to train its own models; under OpenAI and Google API terms, API inputs are not used to train public foundation models.",
+        "Retention & data masking: Generated/reviewed contracts and search history are stored in your account until you delete them; AI API providers only retain data transiently under abuse-monitoring policies. Automated PII masking is not currently available — if not required for review, you may redact personal IDs or bank account numbers before uploading.",
       ],
     },
     {
@@ -217,9 +219,10 @@ const zh: PrivacyText = {
     {
       title: "AI 处理与第三方",
       items: [
-        "为生成合同、审查合同和进行法律检索，您提交的内容会发送至 AI 服务提供商（OpenAI），并依据该提供商的 API 条款处理。",
-        "数据可能在位于越南境外的基础设施上处理和存储；Legal AI 将依照越南有关个人数据出境的法律规定办理。",
-        "请避免在检索框或提交审查的内容中输入不必要的个人信息或商业秘密。",
+        "为生成合同、审查合同和进行法律检索，您提交的内容会通过加密连接发送至 AI 服务提供商（OpenAI，以及用于搜索增强的 Google Gemini），并依据其商业 API 条款处理。",
+        "数据可能在位于越南境外的基础设施上处理；Legal AI 将依照越南有关个人数据出境的法律规定办理。",
+        "AI 训练：Legal AI 不会使用您的合同或提问训练自有模型；依据 OpenAI/Google API 条款，API 输入不用于训练公共基础模型。",
+        "保存期限与脱敏（Masking）：合同生成/审查结果和检索记录将保存在您的账户中直至您自行删除；API 提供商仅按防滥用政策短暂留存。系统目前暂未启用自动脱敏功能，如审查不需要，您可在上传前自行隐去身份证号或银行账号。",
       ],
     },
     {
@@ -293,9 +296,10 @@ const ko: PrivacyText = {
     {
       title: "AI 처리 및 제3자",
       items: [
-        "계약서 작성·검토와 법률 검색을 위해 제출하신 내용은 AI 서비스 제공업체(OpenAI)로 전송되어 해당 업체의 API 약관에 따라 처리됩니다.",
-        "데이터는 베트남 영토 밖에 있는 인프라에서 처리·저장될 수 있으며, Legal AI는 개인정보의 국외 이전에 관한 베트남 법령에 따라 이를 수행합니다.",
-        "검색창이나 검토 요청 내용에 불필요한 개인정보나 영업 비밀을 입력하지 않도록 유의해 주세요.",
+        "계약서 작성·검토와 법률 검색을 위해 제출하신 내용은 암호화된 연결을 통해 AI 서비스 제공업체(OpenAI 및 검색 그라운딩용 Google Gemini)로 전송되어 상업용 API 약관에 따라 처리됩니다.",
+        "데이터는 베트남 영토 밖에 있는 인프라에서 처리될 수 있으며, Legal AI는 개인정보의 국외 이전에 관한 베트남 법령에 따라 이를 수행합니다.",
+        "AI 학습: Legal AI는 이용자의 계약서나 질문을 자체 모델 학습에 사용하지 않으며, OpenAI/Google API 약관에 따라 API 입력 데이터는 공개 파운데이션 모델 학습에 사용되지 않습니다.",
+        "보관 기간 및 마스킹(Masking): 계약 생성·검토 결과 및 검색 기록은 이용자가 직접 삭제할 때까지 계정에 보관되며, API 제공업체는 악용 방지 정책에 따라 일시적으로만 처리합니다. 현재 자동 비식별화(마스킹) 기능은 제공되지 않으므로, 검토에 불필요한 주민등록번호나 계좌번호 등은 업로드 전에 직접 가리고 제출하시기 바랍니다.",
       ],
     },
     {
@@ -369,9 +373,10 @@ const ja: PrivacyText = {
     {
       title: "AI による処理と第三者",
       items: [
-        "契約書の作成・レビューおよび法令検索のため、送信された内容は AI サービス提供事業者（OpenAI）に送られ、同事業者の API 規約に従って処理されます。",
-        "データはベトナム国外にあるインフラで処理・保存される場合があり、Legal AI は個人データの国外移転に関するベトナムの法令に従って対応します。",
-        "検索ボックスやレビュー依頼の内容に、不要な個人情報や営業秘密を入力しないようご注意ください。",
+        "契約書の作成・レビューおよび法令検索のため、送信された内容は暗号化通信により AI サービス提供事業者（OpenAI、および検索グラウンディング用の Google Gemini）に送られ、同事業者の商用 API 規約に従って処理されます。",
+        "データはベトナム国外にあるインフラで処理される場合があり、Legal AI は個人データの国外移転に関するベトナムの法令に従って対応します。",
+        "AI 学習への利用：Legal AI はお客様の契約書や質問を独自モデルの学習に使用せず、OpenAI/Google の API 規約に基づき API 入力データも公開基盤モデルの学習には使用されません。",
+        "保存期間とマスキング：作成・レビュー結果および検索履歴は、お客様が削除するまでアカウント内に保存され、API 提供事業者側では不正利用防止ポリシーの範囲内で一時的に処理されます。現在、自動マスキング機能は未搭載のため、レビューに不要な個人番号や口座番号等はアップロード前に任意で伏せてご利用ください。",
       ],
     },
     {

@@ -47,7 +47,7 @@ const T: Record<
     title: "Tạo tài khoản",
     emailLabel: "Email",
     passwordLabel: "Mật khẩu",
-    passwordHint: "Tối thiểu 6 ký tự",
+    passwordHint: "Tối thiểu 8 ký tự",
     consentBefore: "Tôi đã đọc và đồng ý với ",
     consentAfter: " về xử lý dữ liệu cá nhân của Legal AI.",
     creating: "Đang tạo...",
@@ -61,7 +61,7 @@ const T: Record<
     title: "Create account",
     emailLabel: "Email",
     passwordLabel: "Password",
-    passwordHint: "At least 6 characters",
+    passwordHint: "At least 8 characters",
     consentBefore: "I have read and agree to Legal AI's ",
     consentAfter: " on personal data processing.",
     creating: "Creating...",
@@ -75,7 +75,7 @@ const T: Record<
     title: "创建账户",
     emailLabel: "电子邮箱",
     passwordLabel: "密码",
-    passwordHint: "至少 6 个字符",
+    passwordHint: "至少 8 个字符",
     consentBefore: "我已阅读并同意 Legal AI 的",
     consentAfter: "，同意其处理我的个人数据。",
     creating: "正在创建...",
@@ -89,7 +89,7 @@ const T: Record<
     title: "계정 만들기",
     emailLabel: "이메일",
     passwordLabel: "비밀번호",
-    passwordHint: "6자 이상",
+    passwordHint: "8자 이상",
     consentBefore: "Legal AI의 ",
     consentAfter: "을(를) 읽었으며 개인정보 처리에 동의합니다.",
     creating: "생성 중...",
@@ -103,7 +103,7 @@ const T: Record<
     title: "アカウント作成",
     emailLabel: "メールアドレス",
     passwordLabel: "パスワード",
-    passwordHint: "6文字以上",
+    passwordHint: "8文字以上",
     consentBefore: "Legal AI の",
     consentAfter: "を読み、個人データの取り扱いに同意します。",
     creating: "作成中...",
@@ -202,7 +202,7 @@ export default function RegisterPage() {
               <input
                 type="password"
                 required
-                minLength={6}
+                minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full border border-[#DCD7C9] rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#9C7A3C]/30 focus:border-[#9C7A3C]"

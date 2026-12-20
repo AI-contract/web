@@ -225,6 +225,9 @@ export default function LegalCatalog() {
 
         {meta && fields.length > 0 && (
           <>
+            <div className="mt-3 rounded-md border border-[#EAE5D8] bg-[#FAF8F3] px-3 py-2 text-xs text-[#5B6472]">
+              Tần suất cập nhật kho văn bản: tự động đồng bộ hằng đêm (02:00 UTC+7) từ Cổng Pháp luật Quốc gia (phapluat.gov.vn / vbpl.vn) và bổ sung tức thời khi có tra cứu mới, bao gồm các Luật, Nghị định, Nghị quyết ban hành năm 2025–2026.
+            </div>
             <div className="mt-3 flex flex-wrap gap-2">
               {fields.map((s) => (
                 <button
