@@ -15,6 +15,9 @@ import {
   BookOpen,
   Calendar,
   Building2,
+  FolderKanban,
+  GitBranch,
+  BellRing,
 } from "lucide-react";
 import { EXTRA_FEATURE_GUIDES } from "@/app/components/feature-guides";
 
@@ -43,9 +46,9 @@ const T: Record<Lang, Record<string, string>> = {
     tryFree: "Dùng thử miễn phí",
     heroTag: "Nền tảng AI pháp lý",
     heroTitle:
-      "Tra cứu pháp lý & Soạn thảo & Review hợp đồng chuẩn theo pháp luật Việt Nam",
+      "Tra cứu pháp lý, Soạn thảo & Review hợp đồng, Phân tích hồ sơ chuẩn pháp luật Việt Nam",
     heroSubtitle:
-      "Tra cứu pháp lý theo từ khóa/tình huống; Tạo nhanh các loại hợp đồng phổ biến từ thư viện điều khoản chuẩn; Rà soát rủi ro pháp lý và kèm bản chỉnh sửa — chỉ trong vài phút.",
+      "Tra cứu pháp lý kết hợp kho luật hiệu lực & Google Search thời gian thực; Soạn thảo 17 loại hợp đồng (hỗ trợ song ngữ Việt–Anh, Việt–Nhật); Rà soát rủi ro, phân tích hồ sơ đa tài liệu và tự động hóa quy trình pháp chế.",
     ctaLearnFeatures: "Tìm hiểu tính năng",
     featuresTag: "Tính năng",
     featuresTitle: "Tính năng nổi bật của Legal AI",
@@ -69,9 +72,9 @@ const T: Record<Lang, Record<string, string>> = {
     login: "Log in",
     tryFree: "Try for free",
     heroTag: "AI Legal Platform",
-    heroTitle: "Draft & Review contracts compliant with Vietnamese law",
+    heroTitle: "Legal Research, Contract Drafting & Review, and Dossier Analysis under Vietnamese Law",
     heroSubtitle:
-      "Quickly generate 14 common contract types from a standard clause library; review legal risks and get a revised version — in minutes.",
+      "Real-time legal research combining in-force statutes & Google Search; draft 17 contract types (with bilingual VN-EN & VN-JP); review risks, analyze multi-document dossiers, and automate legal workflows.",
     ctaLearnFeatures: "Explore features",
     featuresTag: "Features",
     featuresTitle: "Legal AI's standout features",
@@ -94,9 +97,9 @@ const T: Record<Lang, Record<string, string>> = {
     login: "登录",
     tryFree: "免费试用",
     heroTag: "AI 法律平台",
-    heroTitle: "起草与审查符合越南法律的合同",
+    heroTitle: "符合越南法律的智能法律检索、合同起草审查与案卷分析平台",
     heroSubtitle:
-      "通过标准条款库快速生成 14 种常见合同类型；审查法律风险并附修订版本——只需几分钟。",
+      "结合现行法规库与实时 Google 搜索的法律检索；快速生成 17 种标准合同（支持越英/越日双语）；审查合同风险、多文件案卷分析并自动化法务流程。",
     ctaLearnFeatures: "了解功能",
     featuresTag: "功能",
     featuresTitle: "Legal AI 主要功能",
@@ -107,7 +110,7 @@ const T: Record<Lang, Record<string, string>> = {
     pricingPausedNote: "目前仅支持 FREE 套餐。PRO 与 ENTERPRISE 暂未开放注册。",
     ctaStart: "立即开始",
     ctaBottomTitle: "今天就创建您的第一份合同",
-    ctaBottomSubtitle: "演示期间免费不限次数起草合同，无需支付卡信息。",
+    ctaBottomSubtitle: "演示期间免费起草合同，无需支付卡信息。",
     footerTagline: "AI 平台，助您起草与审查合同。",
     hotline: "热线",
   },
@@ -118,9 +121,9 @@ const T: Record<Lang, Record<string, string>> = {
     login: "로그인",
     tryFree: "무료로 체험하기",
     heroTag: "AI 법률 플랫폼",
-    heroTitle: "베트남 법률에 맞는 계약서 작성 & 검토",
+    heroTitle: "베트남 법률 기반 AI 법률 검색, 계약서 작성·검토 및 서류 분석",
     heroSubtitle:
-      "표준 조항 라이브러리로 14가지 계약서 유형을 빠르게 생성하고, 법적 리스크를 검토하여 수정본까지 몇 분 안에 받아보세요.",
+      "현행 법령 DB와 실시간 Google 검색을 결합한 법률 검색, 17종 표준 계약서(베트남어-영어/일본어 병기) 작성, 리스크 검토, 다중 서류 분석 및 법무 워크플로우 자동화를 제공합니다.",
     ctaLearnFeatures: "기능 알아보기",
     featuresTag: "기능",
     featuresTitle: "Legal AI의 주요 기능",
@@ -132,7 +135,7 @@ const T: Record<Lang, Record<string, string>> = {
       "현재 FREE 요금제만 제공됩니다. PRO 및 ENTERPRISE는 일시적으로 신청이 열려 있지 않습니다.",
     ctaStart: "지금 시작하기",
     ctaBottomTitle: "오늘 첫 계약서를 만들어보세요",
-    ctaBottomSubtitle: "데모 기간 동안 계약서 작성 무료·무제한, 결제 카드 등록 불필요.",
+    ctaBottomSubtitle: "데모 기간 동안 무료 계약서 작성 지원, 결제 카드 등록 불필요.",
     footerTagline: "계약서 작성 및 검토를 지원하는 AI 플랫폼.",
     hotline: "핫라인",
   },
@@ -143,9 +146,9 @@ const T: Record<Lang, Record<string, string>> = {
     login: "ログイン",
     tryFree: "無料で試す",
     heroTag: "AI法務プラットフォーム",
-    heroTitle: "ベトナム法に準拠した契約書の作成・レビュー",
+    heroTitle: "ベトナム法に準拠した法令検索、契約書作成・レビュー、法務資料分析",
     heroSubtitle:
-      "標準条項ライブラリから14種類の一般的な契約書を素早く作成。法的リスクをレビューし、修正版も数分で取得できます。",
+      "現行法令DBとリアルタイムGoogle検索を組み合わせた法令検索、17種類の契約書作成（越英・越日バイリンガル対応）、リスクレビュー、複数資料分析、法務ワークフロー自動化を実現。",
     ctaLearnFeatures: "機能を見る",
     featuresTag: "機能",
     featuresTitle: "Legal AIの主な機能",
@@ -157,7 +160,7 @@ const T: Record<Lang, Record<string, string>> = {
       "現在はFREEプランのみご利用いただけます。PRO・ENTERPRISEは一時的に申し込みを停止しています。",
     ctaStart: "今すぐ始める",
     ctaBottomTitle: "今日、最初の契約書を作成しましょう",
-    ctaBottomSubtitle: "デモ期間中、契約書作成は無料・無制限、クレジットカード登録不要。",
+    ctaBottomSubtitle: "デモ期間中、契約書作成を無料で体験可能、クレジットカード登録不要。",
     footerTagline: "契約書の作成・レビューを支援するAIプラットフォーム。",
     hotline: "ホットライン",
   },
@@ -176,136 +179,211 @@ const FEATURES: Record<
   vi: [
     {
       icon: Search,
-      title: "Tra cứu pháp lý theo từ khóa/tình huống",
-      desc: "Mô tả tình huống, AI tra cứu theo cấu trúc IRAC, trích dẫn nguyên văn điều luật, loại bỏ văn bản hết hiệu lực — hỗ trợ 5 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật.",
+      title: "Tra cứu pháp lý IRAC & Google Search thời gian thực",
+      desc: "Kết hợp kho luật hiệu lực PostgreSQL và Gemini Google Search Grounding; phân tích IRAC, bảng so sánh phương án hợp pháp, đối chiếu nguyên văn điều luật và xuất DOCX/PDF căn đều (Justify) — hỗ trợ 5 ngôn ngữ.",
     },
     {
       icon: FileSignature,
-      title: "Tạo hợp đồng từ thư viện điều khoản chuẩn",
-      desc: "Soạn nhanh 14 loại hợp đồng phổ biến: Dịch vụ, Lao động, Mua bán, NDA, Thử việc, Thuê nhà, Đặt cọc, Góp vốn... — điền thông tin, AI ghép đúng thứ tự Điều khoản chuẩn.",
+      title: "Soạn thảo 17 loại hợp đồng & Bản song ngữ (VN–EN / VN–JP)",
+      desc: "Tạo nhanh hợp đồng Dịch vụ, Lao động, Mua bán, NDA, Thử việc, Thuê nhà, Đặt cọc, Góp vốn, DPA, Chuyển nhượng vốn, SHTT... từ thư viện điều khoản chuẩn; hỗ trợ xuất song ngữ Việt–Anh, Việt–Nhật kèm lưu ý khác biệt pháp luật Nhật Bản.",
     },
     {
       icon: ScanSearch,
-      title: "Rà soát rủi ro pháp lý của hợp đồng",
-      desc: "Tải hợp đồng có sẵn lên, AI chỉ ra điều khoản rủi ro, bất lợi, thiếu sót — và tự soạn lại bản đã chỉnh sửa.",
+      title: "Rà soát rủi ro, Diff đối chiếu & Hỏi đáp hợp đồng",
+      desc: "Tải hợp đồng lên để AI nhận diện loại hợp đồng, chỉ ra điều khoản rủi ro/thiếu sót, tự sinh bản chỉnh sửa kèm đối chiếu thay đổi (Diff/Track Changes) và cho phép chat hỏi đáp trực tiếp trên hợp đồng vừa review.",
     },
     {
       icon: Scale,
-      title: "Yêu cầu review theo mục tiêu riêng",
-      desc: "Chọn mục tiêu (bảo vệ quyền lợi Bên A/B, hạn chế rủi ro pháp lý...) hoặc nêu rõ căn cứ pháp luật để AI ưu tiên khi đánh giá.",
+      title: "Yêu cầu review theo mục tiêu & căn cứ riêng",
+      desc: "Chọn mục tiêu bảo vệ quyền lợi Bên A/B hoặc hạn chế rủi ro pháp lý, nêu rõ căn cứ pháp luật ưu tiên để AI phân tích bám sát chiến lược thương lượng.",
+    },
+    {
+      icon: FolderKanban,
+      title: "Phân tích hồ sơ nhiều tài liệu & OCR ảnh scan",
+      desc: "Tải lên đồng thời nhiều file PDF, DOCX, ảnh chụp chứng từ; AI tự động OCR, lập dòng thời gian sự kiện, phát hiện mâu thuẫn giữa các tài liệu và đánh giá rủi ro toàn bộ hồ sơ.",
+    },
+    {
+      icon: GitBranch,
+      title: "Tự động hóa quy trình pháp chế (Legal Workflows)",
+      desc: "Thực thi quy trình pháp chế nhiều bước theo mẫu chuẩn (thẩm định Due Diligence, rà soát hợp đồng lao động, thu hồi công nợ, xử lý vi phạm hợp đồng...), theo dõi tiến độ và lưu kết quả từng bước.",
+    },
+    {
+      icon: BellRing,
+      title: "Nhắc hạn hợp đồng & Cảnh báo thay đổi pháp luật",
+      desc: "Theo dõi các mốc gia hạn, nghiệm thu, thanh toán và nhận cảnh báo sớm khi có văn bản luật mới sắp có hiệu lực hoặc bãi bỏ quy định ảnh hưởng đến hợp đồng đang hiệu lực.",
     },
     {
       icon: Bot,
-      title: "Trợ lý AI hỗ trợ trực tiếp",
-      desc: "Giải đáp thắc mắc về cách dùng tính năng, bảng giá, tài khoản ngay trong lúc thao tác, không cần chờ hỗ trợ.",
+      title: "Trợ lý AI, Thư viện điều khoản & Workspace doanh nghiệp",
+      desc: "Tra cứu thư viện điều khoản mẫu, hỏi đáp trợ lý AI 24/7 và làm việc nhóm trên Workspace (Enterprise) để phân quyền, chia sẻ kho hợp đồng và báo cáo review.",
     },
   ],
   en: [
     {
       icon: Search,
-      title: "Legal lookup by keyword or situation",
-      desc: "Describe your situation — AI answers in IRAC format, quotes the law verbatim, filters out expired legislation, and works in 5 languages.",
+      title: "IRAC Legal Research & Real-Time Google Search",
+      desc: "Combines our in-force statute database with Gemini Google Search Grounding; delivers IRAC analysis, lawful structuring tables, verbatim statutory citations, and justified DOCX/PDF exports in 5 languages.",
     },
     {
       icon: FileSignature,
-      title: "Generate contracts from a standard clause library",
-      desc: "Quickly draft 14 common contract types: Service, Labor, Sale, NDA, Probation, House lease, Deposit, Capital contribution and more — fill in your info, AI assembles the correct standard clause order.",
+      title: "Draft 17 Contract Types & Bilingual Editions (VN–EN / VN–JP)",
+      desc: "Quickly draft Service, Labor, Sale, NDA, Probation, Lease, Deposit, Capital Contribution, DPA, Share Transfer, and IP contracts from standard clauses — with Vietnamese–English and Vietnamese–Japanese bilingual output plus Japanese law comparison notes.",
     },
     {
       icon: ScanSearch,
-      title: "Review a contract's legal risks",
-      desc: "Upload an existing contract; AI flags risky, unfavorable, or missing clauses — and drafts a revised version for you.",
+      title: "Contract Risk Review, Diff Tracking & Interactive Q&A",
+      desc: "Upload any contract to detect contract type, flag risky or missing clauses, generate a revised version with Diff / Track Changes, and chat directly about the reviewed contract.",
     },
     {
       icon: Scale,
-      title: "Custom review goals",
-      desc: "Choose a goal (protect Party A/B's interests, minimize legal risk...) or state your own legal basis for AI to prioritize.",
+      title: "Goal-Driven Review & Custom Legal Basis",
+      desc: "Prioritize Party A/B protection or risk minimization and specify governing statutes so AI tailors its review to your negotiation strategy.",
+    },
+    {
+      icon: FolderKanban,
+      title: "Multi-Document Dossier Analysis & OCR",
+      desc: "Upload multiple PDFs, DOCX files, and scanned images together; AI runs OCR, builds an event timeline, detects cross-document contradictions, and evaluates overall dossier risk.",
+    },
+    {
+      icon: GitBranch,
+      title: "Legal Workflow Automation",
+      desc: "Run standardized multi-step legal playbooks (Due Diligence, labor contract audits, debt recovery, breach handling) with step-by-step tracking and structured outputs.",
+    },
+    {
+      icon: BellRing,
+      title: "Contract Deadlines & Law-Change Alerts",
+      desc: "Track renewal, acceptance, and payment milestones while receiving early alerts when upcoming legislation repeals or modifies rules affecting your contracts.",
     },
     {
       icon: Bot,
-      title: "Live AI assistant",
-      desc: "Get answers about features, pricing, and your account right while you work — no waiting for support.",
+      title: "AI Assistant, Clause Library & Enterprise Workspace",
+      desc: "Browse standard clause templates, get 24/7 AI platform support, and collaborate in Enterprise Workspaces with shared contracts and review reports.",
     },
   ],
   zh: [
     {
       icon: Search,
-      title: "按关键词/情况检索法律",
-      desc: "描述情况，AI 按 IRAC 结构作答，逐字引用法条原文，自动过滤已失效的法规，支持 5 种语言。",
+      title: "IRAC 智能法律检索与实时 Google 搜索",
+      desc: "结合现行法规库与 Gemini Google Search Grounding，提供 IRAC 法律分析、合法方案对比表、法条原文对照及两端对齐 DOCX/PDF 导出，支持 5 种语言。",
     },
     {
       icon: FileSignature,
-      title: "通过标准条款库生成合同",
-      desc: "快速起草 14 种常见合同：服务、劳动、买卖、保密协议、试用、租房、定金、出资等——填写信息，AI 按标准条款顺序自动组合。",
+      title: "17 种标准合同起草与双语版本（越英 / 越日）",
+      desc: "通过标准条款库快速生成服务、劳动、买卖、保密协议、试用、租赁、定金、出资、DPA、股权转让、知识产权等合同，支持越英/越日双语及日本法差异提示。",
     },
     {
       icon: ScanSearch,
-      title: "审查合同的法律风险",
-      desc: "上传现有合同，AI 指出存在风险、不利或缺失的条款——并自动生成修订版本。",
+      title: "合同风险审查、修订对比与在线问答",
+      desc: "上传合同即可自动识别类型、标出风险与缺失条款、生成修订版及 Diff 修订痕迹，并支持针对该合同直接提问。",
     },
     {
       icon: Scale,
-      title: "按自定义目标审查",
-      desc: "选择审查目标（保护甲方/乙方权益、降低法律风险等）或注明具体法律依据，供 AI 在评估时优先参考。",
+      title: "按目标与指定法律依据定制审查",
+      desc: "选择保护甲方/乙方权益或降低法律风险等目标，并指定优先依据的法律法规。",
+    },
+    {
+      icon: FolderKanban,
+      title: "多文件案卷综合分析与扫描件 OCR",
+      desc: "同时上传多份 PDF、DOCX 及图片扫描件，AI 自动 OCR、梳理时间线、排查文件间矛盾并评估全案风险。",
+    },
+    {
+      icon: GitBranch,
+      title: "法务流程自动化 (Legal Workflows)",
+      desc: "按标准模板运行尽职调查、劳动合同合规、催收、违约处理等多步骤法务流程，跟踪进度并留存结果。",
+    },
+    {
+      icon: BellRing,
+      title: "合同到期提醒与新法变更预警",
+      desc: "管理续签、验收、付款节点，并在新法规即将生效或废止旧条款时提前预警。",
     },
     {
       icon: Bot,
-      title: "AI 助手实时支持",
-      desc: "在使用过程中随时解答关于功能、价格、账户的疑问，无需等待人工支持。",
+      title: "AI 助手、条款库与企业协作空间",
+      desc: "随时查阅标准条款模板、获得 AI 助手实时答疑，并在企业工作区共享合同与审查报告。",
     },
   ],
   ko: [
     {
       icon: Search,
-      title: "키워드/상황별 법률 검색",
-      desc: "상황을 설명하면 AI가 IRAC 구조로 답변하며, 법조문 원문을 그대로 인용하고 효력이 상실된 법령은 제외합니다. 5개 언어를 지원합니다.",
+      title: "IRAC 법률 검색 및 실시간 Google 검색 결합",
+      desc: "현행 법령 DB와 Gemini Google Search Grounding을 결합해 IRAC 분석, 합법적 대안 비교표, 원문 법조항 대조 및 DOCX/PDF 내보내기를 5개 언어로 제공합니다.",
     },
     {
       icon: FileSignature,
-      title: "표준 조항 라이브러리로 계약서 생성",
-      desc: "서비스, 근로, 매매, NDA, 수습, 주택 임대, 계약금, 출자 등 14가지 계약서를 빠르게 작성 — 정보만 입력하면 AI가 표준 조항 순서대로 조합합니다.",
+      title: "17종 표준 계약서 작성 및 이중언어(베트남어-영어/일본어)",
+      desc: "서비스, 근로, 매매, NDA, 수습, 임대차, 계약금, 출자, DPA, 지분양도, 지식재산권 계약서를 빠르게 생성하며, 영문/일문 병기 및 일본법 차이점 안내를 지원합니다.",
     },
     {
       icon: ScanSearch,
-      title: "계약서의 법적 리스크 검토",
-      desc: "기존 계약서를 업로드하면 AI가 위험하거나 불리하거나 누락된 조항을 짚어내고, 수정본을 자동으로 작성합니다.",
+      title: "리스크 검토, 수정 비교(Diff) 및 계약서 질의응답",
+      desc: "계약서를 업로드하면 유형을 자동 판별하고 위험·누락 조항을 지적하며 Diff 수정본 생성 및 해당 계약서 기반 직접 Q&A를 제공합니다.",
     },
     {
       icon: Scale,
-      title: "목표에 맞춘 맞춤형 검토 요청",
-      desc: "보호하고 싶은 당사자(갑/을)나 법적 리스크 최소화 등 목표를 선택하거나, 참고할 법적 근거를 직접 입력해 AI가 우선 반영하도록 할 수 있습니다.",
+      title: "맞춤형 검토 목표 및 법적 근거 지정",
+      desc: "갑/을 보호 또는 리스크 최소화 목표를 선택하고 우선 적용할 법적 근거를 지정해 협상 전략에 맞춰 검토합니다.",
+    },
+    {
+      icon: FolderKanban,
+      title: "다중 서류 일괄 분석 및 이미지 OCR",
+      desc: "여러 PDF, DOCX, 스캔 이미지를 함께 업로드하면 AI가 OCR, 타임라인 정리, 문서 간 모순 탐지 및 종합 리스크 평가를 수행합니다.",
+    },
+    {
+      icon: GitBranch,
+      title: "법무 워크플로우 자동화 (Legal Workflows)",
+      desc: "실사(Due Diligence), 근로계약 점검, 채권 추심, 계약 위반 대응 등 다단계 법무 프로세스를 표준 템플릿으로 자동 실행합니다.",
+    },
+    {
+      icon: BellRing,
+      title: "계약 기한 알림 및 법령 개정 경보",
+      desc: "갱신·검수·지급 일정을 추적하고 계약에 영향을 미치는 신법 시행 또는 기존 조항 폐지 시 사전에 경고합니다.",
     },
     {
       icon: Bot,
-      title: "실시간 AI 어시스턴트 지원",
-      desc: "사용 중 기능, 요금제, 계정 관련 궁금증을 바로 해결 — 상담원을 기다릴 필요가 없습니다.",
+      title: "AI 어시스턴트, 조항 라이브러리 & 기업 워크스페이스",
+      desc: "표준 조항 라이브러리 열람, 24시간 AI 안내, Enterprise 워크스페이스를 통한 팀 단위 계약·검토 공유를 지원합니다.",
     },
   ],
   ja: [
     {
       icon: Search,
-      title: "キーワード・状況別の法令検索",
-      desc: "状況を説明すると、AIがIRAC形式で回答し、条文を原文のまま引用します。失効した法令は除外し、5言語に対応しています。",
+      title: "IRAC法令検索 & リアルタイムGoogle検索連携",
+      desc: "現行法令DBとGemini Google Search Groundingを組み合わせ、IRAC分析・適法スキーム比較表・条文原文対照・両端揃えDOCX/PDF出力を5言語で提供します。",
     },
     {
       icon: FileSignature,
-      title: "標準条項ライブラリから契約書を作成",
-      desc: "サービス、労働、売買、NDA、試用、住宅賃貸、手付金、出資など14種類の契約書を素早く作成。情報を入力するだけでAIが標準条項の正しい順序で組み立てます。",
+      title: "17種類の契約書作成 & バイリンガル対応（越英・越日）",
+      desc: "業務委託、雇用、売買、NDA、試用、賃貸、手付金、出資、DPA、持分譲渡、知財などの標準契約書を迅速に作成。越英・越日バイリンガル出力と日本法との相違点メモに対応。",
     },
     {
       icon: ScanSearch,
-      title: "契約書の法的リスクをレビュー",
-      desc: "既存の契約書をアップロードすると、AIがリスクのある条項・不利な条項・不足している条項を指摘し、修正版を自動作成します。",
+      title: "リスクレビュー・差分(Diff)比較 & 契約書Q&Aチャット",
+      desc: "契約書をアップロードすると類型を自動判定し、リスクや不足条項を指摘。差分付き修正案の生成に加え、レビュー済み契約書について直接AIに質問できます。",
     },
     {
       icon: Scale,
       title: "目的に応じたカスタムレビュー",
-      desc: "甲・乙どちらの利益を保護するか、法的リスクを最小化するかなどの目的を選択、または独自の法的根拠を記載してAIに優先させることができます。",
+      desc: "甲・乙どちらの利益を保護するか、または法的リスク最小化などの目標や優先すべき法令根拠を指定してレビューできます。",
+    },
+    {
+      icon: FolderKanban,
+      title: "複数資料の一括分析 & スキャン画像OCR",
+      desc: "複数のPDF・DOCX・スキャン画像をまとめてアップロードすると、AIがOCR、時系列整理、書類間の矛盾検出、全体リスク評価を実行します。",
+    },
+    {
+      icon: GitBranch,
+      title: "法務ワークフロー自動化 (Legal Workflows)",
+      desc: "デューデリジェンス、雇用契約監査、債権回収、契約違反対応などの多段階法務プロセスを標準テンプレートで自動実行します。",
+    },
+    {
+      icon: BellRing,
+      title: "契約期限リマインダー & 法改正アラート",
+      desc: "更新・検収・支払期日を管理し、契約に影響する新法施行や既存規定の廃止予定を事前にアラート通知します。",
     },
     {
       icon: Bot,
-      title: "AIアシスタントによるリアルタイムサポート",
-      desc: "利用中に機能・料金・アカウントに関する質問にすぐ答えます。サポート対応を待つ必要はありません。",
+      title: "AIアシスタント・条項ライブラリ & 企業ワークスペース",
+      desc: "標準条項ライブラリの参照、24時間AIサポート、Enterpriseワークスペースでの契約書・レビュー共有に対応しています。",
     },
   ],
 };
@@ -329,8 +407,8 @@ const PRICING: Record<
       period: "",
       desc: "Dùng thử tạo hợp đồng",
       features: [
-        "Soạn thảo hợp đồng không giới hạn (giai đoạn demo)",
-        "Đủ 14 loại hợp đồng",
+        "Soạn thảo hợp đồng trong giai đoạn demo",
+        "Đủ 17 loại hợp đồng",
         "Review hợp đồng: tối đa 6 lần/tháng (demo, số lượt chung toàn hệ thống có hạn)",
         "Tra cứu pháp lý IRAC: tối đa 10 lượt/tháng",
       ],
@@ -370,8 +448,8 @@ const PRICING: Record<
       period: "",
       desc: "Try out contract generation",
       features: [
-        "Unlimited contract drafting (demo period)",
-        "All 14 contract types",
+        "Contract drafting during demo period",
+        "All 17 contract types",
         "Contract review: up to 6x/month (demo; shared system-wide cap)",
         "Legal lookup (IRAC): up to 10/month",
       ],
@@ -411,8 +489,8 @@ const PRICING: Record<
       period: "",
       desc: "试用生成合同",
       features: [
-        "不限次数起草合同（演示期）",
-        "支持全部 14 种合同类型",
+        "演示期免费体验起草合同",
+        "支持全部 17 种合同类型",
         "合同审查：每月最多 6 次（演示期，全站次数有限）",
         "法律检索（IRAC）：每月最多 10 次",
       ],
@@ -452,8 +530,8 @@ const PRICING: Record<
       period: "",
       desc: "계약서 생성 체험",
       features: [
-        "계약서 작성 무제한 (데모 기간)",
-        "14가지 계약서 유형 모두 지원",
+        "데모 기간 계약서 작성 체험",
+        "17가지 계약서 유형 모두 지원",
         "계약서 검토: 월 최대 6회 (데모, 전체 이용 횟수 한도 있음)",
         "법률 검색(IRAC): 월 최대 10회",
       ],
@@ -493,8 +571,8 @@ const PRICING: Record<
       period: "",
       desc: "契約書作成を試す",
       features: [
-        "契約書作成は無制限（デモ期間）",
-        "14種類の契約書すべてに対応",
+        "デモ期間中の契約書作成体験",
+        "17種類の契約書すべてに対応",
         "契約書レビュー：月最大6回（デモ、全体の利用回数に上限あり）",
         "法的検索（IRAC）：月最大10回",
       ],
@@ -533,7 +611,7 @@ const HOW_IT_WORKS: Record<Lang, { title: string; desc: string }[]> = {
   vi: [
     {
       title: "Chọn loại hợp đồng",
-      desc: "Dịch vụ, Lao động, Mua bán, NDA, Thử việc, Thuê nhà, Đặt cọc, Góp vốn... (14 loại).",
+      desc: "Dịch vụ, Lao động, Mua bán, NDA, Thử việc, Thuê nhà, Đặt cọc, Góp vốn, DPA... (17 loại).",
     },
     {
       title: "Điền thông tin",
@@ -551,7 +629,7 @@ const HOW_IT_WORKS: Record<Lang, { title: string; desc: string }[]> = {
   en: [
     {
       title: "Choose a contract type",
-      desc: "Service, Labor, Sale, NDA, Probation, House lease, Deposit, Capital contribution and more (14 types).",
+      desc: "Service, Labor, Sale, NDA, Probation, House lease, Deposit, Capital contribution, DPA and more (17 types).",
     },
     {
       title: "Fill in the details",
@@ -569,7 +647,7 @@ const HOW_IT_WORKS: Record<Lang, { title: string; desc: string }[]> = {
   zh: [
     {
       title: "选择合同类型",
-      desc: "服务、劳动、买卖、保密协议、试用、租房、定金、出资等（共 14 种）。",
+      desc: "服务、劳动、买卖、保密协议、试用、租房、定金、出资、DPA 等（共 17 种）。",
     },
     {
       title: "填写信息",
@@ -587,7 +665,7 @@ const HOW_IT_WORKS: Record<Lang, { title: string; desc: string }[]> = {
   ko: [
     {
       title: "계약서 유형 선택",
-      desc: "서비스, 근로, 매매, NDA, 수습, 주택 임대, 계약금, 출자 등 14가지 중 선택.",
+      desc: "서비스, 근로, 매매, NDA, 수습, 주택 임대, 계약금, 출자 등 17가지 중 선택.",
     },
     {
       title: "정보 입력",
@@ -605,7 +683,7 @@ const HOW_IT_WORKS: Record<Lang, { title: string; desc: string }[]> = {
   ja: [
     {
       title: "契約書の種類を選択",
-      desc: "サービス、労働、売買、NDA、試用、住宅賃貸、手付金、出資など14種類から選択。",
+      desc: "サービス、労働、売買、NDA、試用、住宅賃貸、手付金、出資など17種類から選択。",
     },
     {
       title: "情報を入力",
@@ -838,7 +916,11 @@ export default function LandingPage() {
                   ? BookOpen
                   : guide.id === "deadlines"
                     ? Calendar
-                    : Building2;
+                    : guide.id === "dossier"
+                      ? FolderKanban
+                      : guide.id === "workflows"
+                        ? GitBranch
+                        : Building2;
             return (
               <div
                 key={guide.id}

@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { FileText, ScanSearch, LogOut, Loader2, Upload, Scale, BookOpen, Info, Bot, X, Send, Phone, Mail, MapPin, Calendar, Clock, Percent, Wallet, Landmark, Hash, Briefcase, Building2, User, UserCheck, CreditCard, Package, Truck, ShieldCheck, FileSignature, CheckCircle2, Languages, Menu } from "lucide-react";
+import { FileText, ScanSearch, LogOut, Loader2, Upload, Scale, BookOpen, Info, Bot, X, Send, Phone, Mail, MapPin, Calendar, Clock, Percent, Wallet, Landmark, Hash, Briefcase, Building2, User, UserCheck, CreditCard, Package, Truck, ShieldCheck, FileSignature, CheckCircle2, Languages, Menu, FolderKanban, GitBranch } from "lucide-react";
 import {
   ApiError,
   askAssistant,
@@ -3690,7 +3690,11 @@ export default function Home() {
                       ? BookOpen
                       : guide.id === "deadlines"
                         ? Calendar
-                        : Building2;
+                        : guide.id === "dossier"
+                          ? FolderKanban
+                          : guide.id === "workflows"
+                            ? GitBranch
+                            : Building2;
                   return (
                     <div key={guide.id} className="bg-white rounded-lg border border-[#DCD7C9] shadow-sm p-8 mb-8">
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
