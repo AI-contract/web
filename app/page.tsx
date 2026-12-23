@@ -181,7 +181,7 @@ const FEATURES: Record<
     {
       icon: Search,
       title: "Tra cứu pháp lý",
-      desc: "Kết hợp kho luật hiệu lực và phân tích IRAC, đối chiếu nguyên văn điều luật — hỗ trợ 5 ngôn ngữ.",
+      desc: "Legal AI tra cứu các câu hỏi/tình huống pháp lý từ nguồn luật đang có hiệu lực, kết hợp với phân tích IRAC - Tổng hợp kết quả chi tiết về vấn đề pháp lý mà người dùng đang cần tra cứu — hỗ trợ 5 ngôn ngữ.",
     },
     {
       icon: FileSignature,
@@ -223,7 +223,7 @@ const FEATURES: Record<
     {
       icon: Search,
       title: "Legal Research",
-      desc: "Combines in-force statutes with IRAC analysis and verbatim statutory citations — supports 5 languages.",
+      desc: "Legal AI researches legal questions and scenarios from in-force statutes combined with IRAC analysis — synthesizing detailed results on the legal issue you need to look up — supports 5 languages.",
     },
     {
       icon: FileSignature,
@@ -265,7 +265,7 @@ const FEATURES: Record<
     {
       icon: Search,
       title: "法律检索",
-      desc: "结合现行有效法规库与 IRAC 分析，逐字对照法条原文 — 支持 5 种语言。",
+      desc: "Legal AI 基于现行有效法律法规检索法律问题与实务情形，结合 IRAC 分析——为您所需的法律问题汇总详尽结果 — 支持 5 种语言。",
     },
     {
       icon: FileSignature,
@@ -307,7 +307,7 @@ const FEATURES: Record<
     {
       icon: Search,
       title: "법률 검색",
-      desc: "현행 유효 법령 DB와 IRAC 분석을 결합해 원문 법조항을 대조합니다 — 5개 언어 지원.",
+      desc: "Legal AI가 현행 유효 법령을 바탕으로 법률 질문·사례를 검색하고 IRAC 분석을 결합해 사용자가 찾는 법적 쟁점에 대한 상세 결과를 종합 제공합니다 — 5개 언어 지원.",
     },
     {
       icon: FileSignature,
@@ -349,7 +349,7 @@ const FEATURES: Record<
     {
       icon: Search,
       title: "法令検索",
-      desc: "現行有効法令データベースとIRAC分析を組み合わせ、条文原文を照合 — 5言語対応。",
+      desc: "Legal AIが現行有効法令に基づき法的質問・事例を検索し、IRAC分析を組み合わせてお客様が必要とする法的論点の詳細な結果をまとめて提供します — 5言語対応。",
     },
     {
       icon: FileSignature,
