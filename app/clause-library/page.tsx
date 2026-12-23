@@ -85,10 +85,110 @@ const TEXT: Record<
   },
 };
 
+const INDUSTRY_LABELS: Record<Lang, Record<string, string>> = {
+  vi: {
+    nda: "Bảo mật (NDA)",
+    service: "Dịch vụ",
+    sale: "Mua bán",
+    labor: "Lao động",
+    probation: "Thử việc",
+    land_use_transfer: "Chuyển nhượng quyền sử dụng đất",
+    lease: "Thuê tài sản",
+    deposit: "Đặt cọc",
+    capital_contribution: "Góp vốn",
+    cooperation: "Hợp tác",
+    processing: "Gia công",
+    house_lease: "Thuê nhà",
+    factory_lease: "Cho thuê nhà xưởng",
+    admin_poa: "Ủy quyền thủ tục hành chính",
+    share_transfer: "Mua bán cổ phần / Chuyển nhượng vốn",
+    dpa: "Thỏa thuận xử lý dữ liệu cá nhân (DPA)",
+    ip_license: "Cấp phép / Chuyển nhượng SHTT",
+  },
+  en: {
+    nda: "Non-Disclosure Agreement (NDA)",
+    service: "Service Agreement",
+    sale: "Sale & Purchase",
+    labor: "Labor / Employment",
+    probation: "Probation",
+    land_use_transfer: "Land Use Rights Transfer",
+    lease: "Asset Lease",
+    deposit: "Deposit",
+    capital_contribution: "Capital Contribution",
+    cooperation: "Business Cooperation",
+    processing: "Processing / Manufacturing",
+    house_lease: "Residential Lease",
+    factory_lease: "Factory / Warehouse Lease",
+    admin_poa: "Administrative Power of Attorney",
+    share_transfer: "Share / Capital Transfer",
+    dpa: "Data Processing Agreement (DPA)",
+    ip_license: "IP Licensing / Assignment",
+  },
+  zh: {
+    nda: "保密协议 (NDA)",
+    service: "服务合同",
+    sale: "买卖合同",
+    labor: "劳动合同",
+    probation: "试用合同",
+    land_use_transfer: "土地使用权转让",
+    lease: "资产租赁",
+    deposit: "定金合同",
+    capital_contribution: "出资协议",
+    cooperation: "合作协议",
+    processing: "加工合同",
+    house_lease: "房屋租赁",
+    factory_lease: "厂房租赁",
+    admin_poa: "行政手续授权委托",
+    share_transfer: "股权 / 出资额转让",
+    dpa: "个人数据处理协议 (DPA)",
+    ip_license: "知识产权许可 / 转让",
+  },
+  ko: {
+    nda: "비밀유지계약 (NDA)",
+    service: "용역 계약",
+    sale: "매매 계약",
+    labor: "근로 계약",
+    probation: "수습 계약",
+    land_use_transfer: "토지사용권 양도",
+    lease: "자산 임대차",
+    deposit: "계약금 약정",
+    capital_contribution: "출자 계약",
+    cooperation: "업무 협력 계약",
+    processing: "임가공 계약",
+    house_lease: "주택 임대차",
+    factory_lease: "공장 임대차",
+    admin_poa: "행정절차 위임장",
+    share_transfer: "주식 / 지분 양도",
+    dpa: "개인정보 처리위탁 계약 (DPA)",
+    ip_license: "지식재산권 라이선스 / 양도",
+  },
+  ja: {
+    nda: "秘密保持契約 (NDA)",
+    service: "業務委託・サービス契約",
+    sale: "売買契約",
+    labor: "労働・雇用契約",
+    probation: "試用契約",
+    land_use_transfer: "土地使用権譲渡",
+    lease: "資産賃貸借",
+    deposit: "手付金契約",
+    capital_contribution: "出資契約",
+    cooperation: "業務提携契約",
+    processing: "加工委託契約",
+    house_lease: "住宅賃貸借",
+    factory_lease: "工場・倉庫賃貸借",
+    admin_poa: "行政手続委任状",
+    share_transfer: "株式・持分譲渡",
+    dpa: "個人データ処理契約 (DPA)",
+    ip_license: "知的財産ライセンス・譲渡",
+  },
+};
+
 export default function ClauseLibraryPage() {
   const router = useRouter();
   const [lang] = useLang();
   const t = TEXT[lang];
+  const industryLabel = (key: string, fallback: string) =>
+    INDUSTRY_LABELS[lang]?.[key] ?? fallback;
   const [authChecked, setAuthChecked] = useState(false);
 
   const [industries, setIndustries] = useState<ClauseIndustry[]>([]);
@@ -198,7 +298,7 @@ export default function ClauseLibraryPage() {
                   >
                     <div className="flex items-center justify-between">
                       <h3 className="font-semibold text-[#1C2333]">
-                        {ind.label}
+                        {industryLabel(ind.key, ind.label)}
                       </h3>
                       <ChevronRight size={18} className="text-[#9C7A3C]" />
                     </div>
@@ -224,8 +324,11 @@ export default function ClauseLibraryPage() {
             </button>
 
             <h2 className="text-xl font-semibold text-[#1C2333] mb-4">
-              {industries.find((i) => i.key === selectedIndustry)?.label ??
-                selectedIndustry}
+              {industryLabel(
+                selectedIndustry,
+                industries.find((i) => i.key === selectedIndustry)?.label ??
+                  selectedIndustry
+              )}
             </h2>
 
             {loadingClauses ? (
