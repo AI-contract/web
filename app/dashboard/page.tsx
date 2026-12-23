@@ -45,6 +45,7 @@ import {
 import DiffView from "@/app/components/DiffView";
 import ReviewChat from "@/app/components/ReviewChat";
 import { EXTRA_FEATURE_GUIDES, type FeatureGuide } from "@/app/components/feature-guides";
+import IntroVideoSection from "@/app/components/IntroVideoSection";
 import { useLang, type Lang } from "@/lib/lang";
 import { PRIVACY } from "@/lib/privacy";
 
@@ -3586,6 +3587,9 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+
+              {/* Video hướng dẫn nhanh */}
+              <IntroVideoSection lang={lang} variant="dashboard" />
 
               {/* Tính năng nổi bật */}
               <div className="bg-white rounded-lg border border-[#DCD7C9] shadow-sm p-8 mb-8">
