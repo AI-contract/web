@@ -710,55 +710,55 @@ export default function LandingPage() {
     <main className="min-h-screen bg-[#FAF8F3] text-[#1C2333]">
       {/* Top nav */}
       <header className="sticky top-0 z-40 bg-[#16213E] text-white">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#9C7A3C]/15 border border-[#9C7A3C]/40">
-              <Scale size={18} className="text-[#C6A15C]" strokeWidth={1.75} />
+        <div className="max-w-7xl mx-auto px-4 lg:px-6 py-3 flex items-center justify-between gap-3">
+          <a href="/" className="flex items-center gap-2 shrink-0 whitespace-nowrap">
+            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#9C7A3C]/15 border border-[#9C7A3C]/40">
+              <Scale size={17} className="text-[#C6A15C]" strokeWidth={1.75} />
             </span>
-            <span className="text-xl font-semibold tracking-tight">
+            <span className="text-lg font-semibold tracking-tight whitespace-nowrap">
               Legal AI
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-6 shrink-0">
             {NAV_LINKS(t).map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm text-slate-300 hover:text-white transition"
+                className="text-xs lg:text-[13px] text-slate-300 hover:text-white transition whitespace-nowrap"
               >
                 {link.label}
               </a>
             ))}
             <a
               href={HOTLINE_TEL}
-              className="flex items-center gap-1.5 text-sm text-slate-300 hover:text-white transition"
+              className="flex items-center gap-1 text-xs lg:text-[13px] text-slate-300 hover:text-white transition whitespace-nowrap"
             >
-              <Phone size={14} />
+              <Phone size={13} className="shrink-0" />
               {t.hotline}: {HOTLINE}
             </a>
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <a
               href="/login"
-              className="text-sm text-slate-300 hover:text-white transition"
+              className="text-xs lg:text-[13px] text-slate-300 hover:text-white transition whitespace-nowrap"
             >
               {t.login}
             </a>
             <a
               href="/login"
-              className="bg-[#9C7A3C] hover:bg-[#8A6B34] text-white text-sm font-medium px-4 py-2 rounded-md transition"
+              className="bg-[#9C7A3C] hover:bg-[#8A6B34] text-white text-xs lg:text-[13px] font-medium px-3 py-1.5 rounded-md transition whitespace-nowrap"
             >
               {t.tryFree}
             </a>
-            <div className="flex items-center gap-1 pl-1">
-              <Languages size={14} className="text-slate-400 mr-0.5" />
+            <div className="flex items-center gap-1 pl-0.5 shrink-0">
+              <Languages size={13} className="text-slate-400 mr-0.5 shrink-0" />
               {LANG_OPTIONS.map((opt) => (
                 <button
                   key={opt}
                   onClick={() => setLang(opt)}
-                  className={`text-xs px-2 py-1 rounded-md border transition ${
+                  className={`text-[11px] px-1.5 py-0.5 rounded border transition whitespace-nowrap ${
                     lang === opt
                       ? "bg-[#9C7A3C] border-[#9C7A3C] text-white"
                       : "border-white/20 text-slate-300 hover:text-white hover:border-white/40"
