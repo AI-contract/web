@@ -47,9 +47,9 @@ const T: Record<Lang, Record<string, string>> = {
     tryFree: "Dùng thử miễn phí",
     heroTag: "Nền tảng AI pháp lý",
     heroTitle:
-      "Tra cứu pháp lý, Soạn thảo & Review hợp đồng, Phân tích hồ sơ chuẩn pháp luật Việt Nam",
+      "Tra cứu pháp lý, Soạn thảo & Review hợp đồng, Phân tích hồ sơ theo quy định pháp luật Việt Nam",
     heroSubtitle:
-      "Tra cứu pháp lý kết hợp kho luật hiệu lực & Google Search thời gian thực; Soạn thảo 17 loại hợp đồng (hỗ trợ song ngữ Việt–Anh, Việt–Nhật); Rà soát rủi ro, phân tích hồ sơ đa tài liệu và tự động hóa quy trình pháp chế.",
+      "Tra cứu pháp lý; Soạn thảo hợp đồng (hỗ trợ song ngữ Việt–Anh, Việt–Nhật); Rà soát rủi ro, phân tích hồ sơ đa tài liệu và tự động hóa quy trình pháp chế.",
     ctaLearnFeatures: "Tìm hiểu tính năng",
     featuresTag: "Tính năng",
     featuresTitle: "Tính năng nổi bật của Legal AI",
@@ -75,7 +75,7 @@ const T: Record<Lang, Record<string, string>> = {
     heroTag: "AI Legal Platform",
     heroTitle: "Legal Research, Contract Drafting & Review, and Dossier Analysis under Vietnamese Law",
     heroSubtitle:
-      "Real-time legal research combining in-force statutes & Google Search; draft 17 contract types (with bilingual VN-EN & VN-JP); review risks, analyze multi-document dossiers, and automate legal workflows.",
+      "Legal research; contract drafting (with bilingual VN–EN & VN–JP support); risk review, multi-document dossier analysis, and legal workflow automation.",
     ctaLearnFeatures: "Explore features",
     featuresTag: "Features",
     featuresTitle: "Legal AI's standout features",
@@ -98,9 +98,9 @@ const T: Record<Lang, Record<string, string>> = {
     login: "登录",
     tryFree: "免费试用",
     heroTag: "AI 法律平台",
-    heroTitle: "符合越南法律的智能法律检索、合同起草审查与案卷分析平台",
+    heroTitle: "依据越南法律进行法律检索、合同起草审查与案卷分析",
     heroSubtitle:
-      "结合现行法规库与实时 Google 搜索的法律检索；快速生成 17 种标准合同（支持越英/越日双语）；审查合同风险、多文件案卷分析并自动化法务流程。",
+      "法律检索；合同起草（支持越英/越日双语）；风险审查、多文件案卷分析与法务流程自动化。",
     ctaLearnFeatures: "了解功能",
     featuresTag: "功能",
     featuresTitle: "Legal AI 主要功能",
@@ -122,9 +122,9 @@ const T: Record<Lang, Record<string, string>> = {
     login: "로그인",
     tryFree: "무료로 체험하기",
     heroTag: "AI 법률 플랫폼",
-    heroTitle: "베트남 법률 기반 AI 법률 검색, 계약서 작성·검토 및 서류 분석",
+    heroTitle: "베트남 법률에 따른 법률 검색, 계약서 작성·검토 및 서류 분석",
     heroSubtitle:
-      "현행 법령 DB와 실시간 Google 검색을 결합한 법률 검색, 17종 표준 계약서(베트남어-영어/일본어 병기) 작성, 리스크 검토, 다중 서류 분석 및 법무 워크플로우 자동화를 제공합니다.",
+      "법률 검색, 계약서 작성(베트남어-영어/일본어 병기 지원), 리스크 검토, 다중 서류 분석 및 법무 워크플로우 자동화를 제공합니다.",
     ctaLearnFeatures: "기능 알아보기",
     featuresTag: "기능",
     featuresTitle: "Legal AI의 주요 기능",
@@ -147,9 +147,9 @@ const T: Record<Lang, Record<string, string>> = {
     login: "ログイン",
     tryFree: "無料で試す",
     heroTag: "AI法務プラットフォーム",
-    heroTitle: "ベトナム法に準拠した法令検索、契約書作成・レビュー、法務資料分析",
+    heroTitle: "ベトナム法に基づく法令検索、契約書作成・レビュー、法務資料分析",
     heroSubtitle:
-      "現行法令DBとリアルタイムGoogle検索を組み合わせた法令検索、17種類の契約書作成（越英・越日バイリンガル対応）、リスクレビュー、複数資料分析、法務ワークフロー自動化を実現。",
+      "法令検索、契約書作成（越英・越日バイリンガル対応）、リスクレビュー、複数資料分析、法務ワークフロー自動化を実現します。",
     ctaLearnFeatures: "機能を見る",
     featuresTag: "機能",
     featuresTitle: "Legal AIの主な機能",
@@ -837,10 +837,10 @@ export default function LandingPage() {
             <p className="text-[#C6A15C] text-sm font-semibold tracking-wide uppercase mb-3">
               {t.heroTag}
             </p>
-            <h1 className="text-4xl md:text-5xl font-semibold mb-5 leading-tight">
+            <h1 className="text-2xl md:text-[32px] font-semibold mb-5 leading-snug">
               {t.heroTitle}
             </h1>
-            <p className="text-slate-300 text-lg mb-8">{t.heroSubtitle}</p>
+            <p className="text-slate-300 text-base md:text-lg mb-8">{t.heroSubtitle}</p>
             <div className="flex flex-wrap gap-3">
               <a
                 href="/login"

@@ -878,9 +878,9 @@ const UI_TEXT: Record<Lang, {
     viewBtn: "Xem",
 
     heroTag: "Nền tảng AI pháp lý",
-    heroTitle: "Tra cứu pháp lý, Soạn thảo & Review hợp đồng, Phân tích hồ sơ chuẩn pháp luật Việt Nam",
+    heroTitle: "Tra cứu pháp lý, Soạn thảo & Review hợp đồng, Phân tích hồ sơ theo quy định pháp luật Việt Nam",
     heroSubtitle:
-      "Tra cứu pháp lý kết hợp kho luật hiệu lực & Google Search thời gian thực; Soạn thảo 17 loại hợp đồng (hỗ trợ song ngữ Việt–Anh, Việt–Nhật); Rà soát rủi ro, phân tích hồ sơ đa tài liệu và tự động hóa quy trình pháp chế.",
+      "Tra cứu pháp lý; Soạn thảo hợp đồng (hỗ trợ song ngữ Việt–Anh, Việt–Nhật); Rà soát rủi ro, phân tích hồ sơ đa tài liệu và tự động hóa quy trình pháp chế.",
     featuresTitle: "Tính năng nổi bật của Legal AI",
     featuresList: [
       "Tra cứu pháp lý: Legal AI tra cứu các câu hỏi/tình huống pháp lý từ nguồn luật đang có hiệu lực, kết hợp với phân tích IRAC - Tổng hợp kết quả chi tiết về vấn đề pháp lý mà người dùng đang cần tra cứu — hỗ trợ 5 ngôn ngữ.",
@@ -1034,7 +1034,7 @@ const UI_TEXT: Record<Lang, {
     heroTag: "AI Legal Platform",
     heroTitle: "Legal Research, Contract Drafting & Review, and Dossier Analysis under Vietnamese Law",
     heroSubtitle:
-      "Real-time legal research combining in-force statutes & Google Search; draft 17 contract types (with bilingual VN-EN & VN-JP); review risks, analyze multi-document dossiers, and automate legal workflows.",
+      "Legal research; contract drafting (with bilingual VN–EN & VN–JP support); risk review, multi-document dossier analysis, and legal workflow automation.",
     featuresTitle: "Legal AI's standout features",
     featuresList: [
       "Legal Research: Legal AI researches legal questions and scenarios from in-force statutes combined with IRAC analysis — synthesizing detailed results on the legal issue you need to look up — supports 5 languages.",
@@ -1182,9 +1182,9 @@ const UI_TEXT: Record<Lang, {
     viewBtn: "查看",
 
     heroTag: "AI 法律平台",
-    heroTitle: "符合越南法律的智能法律检索、合同起草审查与案卷分析平台",
+    heroTitle: "依据越南法律进行法律检索、合同起草审查与案卷分析",
     heroSubtitle:
-      "结合现行法规库与实时 Google 搜索的法律检索；快速生成 17 种标准合同（支持越英/越日双语）；审查合同风险、多文件案卷分析并自动化法务流程。",
+      "法律检索；合同起草（支持越英/越日双语）；风险审查、多文件案卷分析与法务流程自动化。",
     featuresTitle: "Legal AI 主要功能",
     featuresList: [
       "法律检索：Legal AI 基于现行有效法律法规检索法律问题与实务情形，结合 IRAC 分析——为您所需的法律问题汇总详尽结果 — 支持 5 种语言。",
@@ -1331,9 +1331,9 @@ const UI_TEXT: Record<Lang, {
     viewBtn: "보기",
 
     heroTag: "AI 법률 플랫폼",
-    heroTitle: "베트남 법률 기반 AI 법률 검색, 계약서 작성·검토 및 서류 분석",
+    heroTitle: "베트남 법률에 따른 법률 검색, 계약서 작성·검토 및 서류 분석",
     heroSubtitle:
-      "현행 법령 DB와 실시간 Google 검색을 결합한 법률 검색, 17종 표준 계약서(베트남어-영어/일본어 병기) 작성, 리스크 검토, 다중 서류 분석 및 법무 워크플로우 자동화를 제공합니다.",
+      "법률 검색, 계약서 작성(베트남어-영어/일본어 병기 지원), 리스크 검토, 다중 서류 분석 및 법무 워크플로우 자동화를 제공합니다.",
     featuresTitle: "Legal AI의 주요 기능",
     featuresList: [
       "법률 검색: Legal AI가 현행 유효 법령을 바탕으로 법률 질문·사례를 검색하고 IRAC 분석을 결합해 사용자가 찾는 법적 쟁점에 대한 상세 결과를 종합 제공합니다 — 5개 언어 지원.",
@@ -1484,9 +1484,9 @@ const UI_TEXT: Record<Lang, {
     viewBtn: "表示",
 
     heroTag: "AI法務プラットフォーム",
-    heroTitle: "ベトナム法に準拠した法令検索、契約書作成・レビュー、法務資料分析",
+    heroTitle: "ベトナム法に基づく法令検索、契約書作成・レビュー、法務資料分析",
     heroSubtitle:
-      "現行法令DBとリアルタイムGoogle検索を組み合わせた法令検索、17種類の契約書作成（越英・越日バイリンガル対応）、リスクレビュー、複数資料分析、法務ワークフロー自動化を実現。",
+      "法令検索、契約書作成（越英・越日バイリンガル対応）、リスクレビュー、複数資料分析、法務ワークフロー自動化を実現します。",
     featuresTitle: "Legal AIの主な機能",
     featuresList: [
       "法令検索：Legal AIが現行有効法令に基づき法的質問・事例を検索し、IRAC分析を組み合わせてお客様が必要とする法的論点の詳細な結果をまとめて提供します — 5言語対応。",
@@ -3607,10 +3607,10 @@ export default function Home() {
                     <p className="text-[#C6A15C] text-sm font-semibold tracking-wide uppercase mb-3">
                       {ui.heroTag}
                     </p>
-                    <h2 className="text-3xl md:text-4xl font-semibold mb-4 leading-tight">
+                    <h2 className="text-2xl md:text-[28px] font-semibold mb-4 leading-snug">
                       {ui.heroTitle}
                     </h2>
-                    <p className="text-slate-300 text-lg">{ui.heroSubtitle}</p>
+                    <p className="text-slate-300 text-base md:text-lg">{ui.heroSubtitle}</p>
                   </div>
                   <div className="hidden md:block">
                     <img
