@@ -8,7 +8,7 @@
 // đó luôn phải mới nhất và đúng người dùng.
 //
 // Tăng CACHE_VERSION mỗi khi deploy để buộc client xoá cache cũ.
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v2";
 const STATIC_CACHE = `legalai-static-${CACHE_VERSION}`;
 const OFFLINE_URL = "/offline.html";
 
