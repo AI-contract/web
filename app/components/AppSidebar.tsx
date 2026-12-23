@@ -60,6 +60,8 @@ interface Labels {
   generate: string;
   review: string;
   legalLookup: string;
+  dossier: string;
+  workflows: string;
   clauseLibrary: string;
   deadlines: string;
   workspace: string;
@@ -76,6 +78,8 @@ const LABELS: Record<Lang, Labels> = {
     generate: "Tạo hợp đồng",
     review: "Review hợp đồng",
     legalLookup: "Tra cứu pháp lý",
+    dossier: "Phân tích hồ sơ",
+    workflows: "Quy trình pháp chế",
     clauseLibrary: "Thư viện điều khoản",
     deadlines: "Nhắc hạn hợp đồng",
     workspace: "Workspace (Enterprise)",
@@ -89,6 +93,8 @@ const LABELS: Record<Lang, Labels> = {
     generate: "Generate Contract",
     review: "Review Contract",
     legalLookup: "Legal Research",
+    dossier: "Dossier Analysis",
+    workflows: "Legal Workflows",
     clauseLibrary: "Clause Library",
     deadlines: "Contract Deadline Reminders",
     workspace: "Workspace (Enterprise)",
@@ -102,6 +108,8 @@ const LABELS: Record<Lang, Labels> = {
     generate: "生成合同",
     review: "审查合同",
     legalLookup: "法律检索",
+    dossier: "案件材料分析",
+    workflows: "法务流程",
     clauseLibrary: "条款库",
     deadlines: "合同到期提醒",
     workspace: "工作区（企业版）",
@@ -115,6 +123,8 @@ const LABELS: Record<Lang, Labels> = {
     generate: "계약서 생성",
     review: "계약서 검토",
     legalLookup: "법률 검색",
+    dossier: "서류 일괄 분석",
+    workflows: "법무 워크플로우",
     clauseLibrary: "조항 라이브러리",
     deadlines: "계약 기한 알림",
     workspace: "워크스페이스 (엔터프라이즈)",
@@ -128,6 +138,8 @@ const LABELS: Record<Lang, Labels> = {
     generate: "契約書を作成",
     review: "契約書をレビュー",
     legalLookup: "法令・判例検索",
+    dossier: "資料一括分析",
+    workflows: "法務ワークフロー",
     clauseLibrary: "条項ライブラリ",
     deadlines: "契約期限リマインダー",
     workspace: "ワークスペース（エンタープライズ）",
@@ -179,8 +191,8 @@ export default function AppSidebar({ active }: { active: SidebarActive }) {
     { key: "legalLookup", href: "/legal-lookup", label: t.legalLookup, icon: <Scale size={20} />, bold: true },
     { key: "generate", href: "/dashboard?tab=generate", label: t.generate, icon: <FileText size={20} />, bold: true },
     { key: "review", href: "/dashboard?tab=review", label: t.review, icon: <ScanSearch size={20} />, bold: true },
-    { key: "dossier", href: "/dossier", label: "Phân tích hồ sơ", icon: <FolderKanban size={20} /> },
-    { key: "workflows", href: "/workflows", label: "Quy trình pháp chế", icon: <GitBranch size={20} /> },
+    { key: "dossier", href: "/dossier", label: t.dossier, icon: <FolderKanban size={20} /> },
+    { key: "workflows", href: "/workflows", label: t.workflows, icon: <GitBranch size={20} /> },
     { key: "clauseLibrary", href: "/clause-library", label: t.clauseLibrary, icon: <BookOpen size={20} /> },
     { key: "deadlines", href: "/deadlines", label: t.deadlines, icon: <Calendar size={20} /> },
     { key: "workspace", href: "/workspace", label: t.workspace, icon: <Building2 size={20} /> },

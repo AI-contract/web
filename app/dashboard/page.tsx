@@ -646,6 +646,8 @@ const NAV_EXTRA: Record<
   Lang,
   {
     legalLookup: string;
+    dossier: string;
+    workflows: string;
     clauseLibrary: string;
     deadlines: string;
     workspace: string;
@@ -653,30 +655,40 @@ const NAV_EXTRA: Record<
 > = {
   vi: {
     legalLookup: "Tra cứu pháp lý",
+    dossier: "Phân tích hồ sơ",
+    workflows: "Quy trình pháp chế",
     clauseLibrary: "Thư viện điều khoản",
     deadlines: "Nhắc hạn hợp đồng",
     workspace: "Workspace (Enterprise)",
   },
   en: {
     legalLookup: "Legal Research",
+    dossier: "Dossier Analysis",
+    workflows: "Legal Workflows",
     clauseLibrary: "Clause Library",
     deadlines: "Contract Deadline Reminders",
     workspace: "Workspace (Enterprise)",
   },
   zh: {
     legalLookup: "法律检索",
+    dossier: "案件材料分析",
+    workflows: "法务流程",
     clauseLibrary: "条款库",
     deadlines: "合同到期提醒",
     workspace: "工作区（企业版）",
   },
   ko: {
     legalLookup: "법률 검색",
+    dossier: "서류 일괄 분석",
+    workflows: "법무 워크플로우",
     clauseLibrary: "조항 라이브러리",
     deadlines: "계약 기한 알림",
     workspace: "워크스페이스 (엔터프라이즈)",
   },
   ja: {
     legalLookup: "法令・判例検索",
+    dossier: "資料一括分析",
+    workflows: "法務ワークフロー",
     clauseLibrary: "条項ライブラリ",
     deadlines: "契約期限リマインダー",
     workspace: "ワークスペース（エンタープライズ）",
@@ -866,27 +878,27 @@ const UI_TEXT: Record<Lang, {
     viewBtn: "Xem",
 
     heroTag: "Nền tảng AI pháp lý",
-    heroTitle: "Tra cứu pháp lý; Soạn thảo & Review hợp đồng chuẩn theo pháp luật Việt Nam",
+    heroTitle: "Tra cứu pháp lý, Soạn thảo & Review hợp đồng, Phân tích hồ sơ chuẩn pháp luật Việt Nam",
     heroSubtitle:
-      "Tra cứu pháp lý theo tình huống/từ khóa, lĩnh vực; Tạo nhanh các loại hợp đồng phổ biến từ thư viện điều khoản chuẩn; Rà soát rủi ro pháp lý và kèm bản chỉnh sửa — chỉ trong vài phút.",
+      "Tra cứu pháp lý kết hợp kho luật hiệu lực & Google Search thời gian thực; Soạn thảo 17 loại hợp đồng (hỗ trợ song ngữ Việt–Anh, Việt–Nhật); Rà soát rủi ro, phân tích hồ sơ đa tài liệu và tự động hóa quy trình pháp chế.",
     featuresTitle: "Tính năng nổi bật của Legal AI",
     featuresList: [
-      "Tra cứu pháp lý theo tình huống/từ khóa theo cấu trúc IRAC, trích dẫn nguyên văn điều luật còn hiệu lực và xuất DOCX/PDF.",
-      "Tạo hợp đồng từ thư viện điều khoản chuẩn, đủ 14 loại hợp đồng phổ biến (Dịch vụ, Lao động, Mua bán, NDA, Thử việc, Thuê nhà, Đặt cọc, Góp vốn...).",
-      "Rà soát rủi ro pháp lý của hợp đồng, chat hỏi đáp trên hợp đồng và tự soạn lại bản đã chỉnh sửa.",
-      "Thư viện điều khoản chuẩn phân loại theo từng loại hợp đồng để tra cứu và tái sử dụng nhanh.",
-      "Nhắc hạn hợp đồng theo dõi các mốc gia hạn, nghiệm thu, thanh toán, chấm dứt theo ngày đến hạn.",
+      "Tra cứu pháp lý IRAC & Google Search thời gian thực: trích dẫn nguyên văn điều luật hiệu lực, bảng so sánh phương án hợp pháp và xuất DOCX/PDF căn đều (Justify).",
+      "Soạn thảo 17 loại hợp đồng chuẩn (Dịch vụ, Lao động, Mua bán, NDA, Thử việc, Thuê nhà, Đặt cọc, Góp vốn, DPA, Chuyển nhượng vốn, SHTT...) và xuất bản song ngữ Việt–Anh / Việt–Nhật.",
+      "Rà soát rủi ro hợp đồng theo mục tiêu bảo vệ Bên A/B, sinh bản chỉnh sửa kèm Diff/Track Changes và chat hỏi đáp trực tiếp trên hợp đồng vừa review.",
+      "Phân tích hồ sơ nhiều tài liệu (PDF, DOCX, ảnh scan OCR): lập dòng thời gian sự kiện, phát hiện mâu thuẫn và đánh giá rủi ro toàn hồ sơ.",
+      "Tự động hóa quy trình pháp chế (Legal Workflows) nhiều bước theo mẫu chuẩn: thẩm định Due Diligence, rà soát HĐLĐ, thu hồi công nợ, xử lý vi phạm.",
+      "Nhắc hạn hợp đồng & Cảnh báo sớm khi có văn bản luật mới thay đổi hoặc bãi bỏ quy định ảnh hưởng đến hợp đồng.",
+      "Thư viện điều khoản chuẩn, lưu hồ sơ Bên A/Bên B tự động điền sẵn và Trợ lý AI hỗ trợ trực tiếp 24/7.",
       "Workspace (Enterprise) cho phép mời thành viên, phân quyền và dùng chung kho hợp đồng, kết quả review.",
-      "Lưu hồ sơ Bên A/Bên B, tự động điền sẵn cho các lần tạo hợp đồng sau.",
-      "Trợ lý AI hỗ trợ giải đáp thắc mắc ngay trong quá trình sử dụng.",
     ],
     generateSectionTitle: "Tạo hợp đồng",
     generateSectionDesc:
-      "Soạn nhanh 14 loại hợp đồng (Dịch vụ, Lao động, Mua bán, NDA, Thử việc, Thuê nhà, Đặt cọc, Góp vốn...) từ thư viện điều khoản chuẩn.",
+      "Soạn nhanh 17 loại hợp đồng (Dịch vụ, Lao động, Mua bán, NDA, Thử việc, Thuê nhà, Đặt cọc, Góp vốn, DPA, SHTT...) từ thư viện điều khoản chuẩn, hỗ trợ xuất song ngữ VN–EN / VN–JP.",
     generateSteps: [
       {
-        title: "Chọn loại hợp đồng",
-        desc: 'Ở mục "Loại hợp đồng", chọn loại bạn cần soạn trong 14 loại: Dịch vụ, Lao động, Mua bán, NDA, Thử việc, Thuê nhà, Đặt cọc, Góp vốn...',
+        title: "Chọn loại hợp đồng & ngôn ngữ",
+        desc: 'Ở mục "Loại hợp đồng", chọn loại bạn cần soạn trong 17 loại (hỗ trợ tiếng Việt hoặc song ngữ Việt–Anh / Việt–Nhật kèm lưu ý pháp luật Nhật Bản).',
       },
       {
         title: "Điền thông tin hai bên và các điều khoản",
@@ -1020,25 +1032,27 @@ const UI_TEXT: Record<Lang, {
     viewBtn: "View",
 
     heroTag: "AI Legal Platform",
-    heroTitle: "Draft & review contracts compliant with Vietnamese law",
+    heroTitle: "Legal Research, Contract Drafting & Review, and Dossier Analysis under Vietnamese Law",
     heroSubtitle:
-      "Quickly generate 14 common contract types from a standard clause library; review legal risks and get a revised version — in minutes.",
+      "Real-time legal research combining in-force statutes & Google Search; draft 17 contract types (with bilingual VN-EN & VN-JP); review risks, analyze multi-document dossiers, and automate legal workflows.",
     featuresTitle: "Legal AI's standout features",
     featuresList: [
-      "Generate contracts from a standard clause library, covering all 14 common contract types (Service, Labor, Sale, NDA, Probation, House lease, Deposit, Capital contribution...).",
-      "Review a contract's legal risks and automatically draft a revised version.",
-      "Optionally request a review based on your protection goals and your own legal basis.",
-      "Save Party A/Party B profiles, auto-filled for future contract generations.",
-      "AI assistant on hand to answer questions while you work.",
-      "Download contracts as DOCX or PDF, formatted to legal standards.",
+      "IRAC Legal Research & real-time Google Search: verbatim in-force statutes, lawful structuring comparison tables, and justified DOCX/PDF exports.",
+      "Draft 17 standard contract types (Service, Labor, Sale, NDA, Probation, Lease, Deposit, Capital Contribution, DPA, Share Transfer, IP...) with VN–EN and VN–JP bilingual editions.",
+      "Contract risk review by Party A/B goals, automated Diff/Track Changes revisions, and direct Q&A chat on the reviewed contract.",
+      "Multi-document Dossier Analysis (PDF, DOCX, OCR scans): chronological timeline, cross-document contradiction detection, and overall risk scoring.",
+      "Legal Workflow Automation: standardized multi-step playbooks for Due Diligence, labor audits, debt recovery, and breach handling.",
+      "Contract deadline reminders & early law-change alerts when upcoming legislation repeals or amends relevant rules.",
+      "Standard Clause Library, reusable Party A/B profiles, and 24/7 AI platform assistant.",
+      "Enterprise Workspace to invite team members, assign roles, and share contracts and review reports.",
     ],
     generateSectionTitle: "Generate contract",
     generateSectionDesc:
-      "Quickly draft 14 contract types (Service, Labor, Sale, NDA, Probation, House lease, Deposit, Capital contribution...) from the standard clause library.",
+      "Quickly draft 17 contract types (Service, Labor, Sale, NDA, Probation, Lease, Deposit, Capital contribution, DPA, IP...) with optional VN–EN / VN–JP bilingual output.",
     generateSteps: [
       {
-        title: "Choose a contract type",
-        desc: 'In the "Contract type" field, choose the type you need from 14 types: Service, Labor, Sale, NDA, Probation, House lease, Deposit, Capital contribution...',
+        title: "Choose a contract type & language",
+        desc: 'In "Contract type", choose from 17 types and optionally select Vietnamese–English or Vietnamese–Japanese bilingual output (with Japanese law notes).',
       },
       {
         title: "Fill in both parties' details and the clauses",
@@ -1168,24 +1182,26 @@ const UI_TEXT: Record<Lang, {
     viewBtn: "查看",
 
     heroTag: "AI 法律平台",
-    heroTitle: "起草与审查符合越南法律的合同",
+    heroTitle: "符合越南法律的智能法律检索、合同起草审查与案卷分析平台",
     heroSubtitle:
-      "通过标准条款库快速生成 14 种常见合同；审查法律风险并附修订版本——只需几分钟。",
+      "结合现行法规库与实时 Google 搜索的法律检索；快速生成 17 种标准合同（支持越英/越日双语）；审查合同风险、多文件案卷分析并自动化法务流程。",
     featuresTitle: "Legal AI 主要功能",
     featuresList: [
-      "通过标准条款库生成合同，涵盖全部 14 种常见合同类型（服务、劳动、买卖、保密协议、试用、租房、定金、出资等）。",
-      "审查合同的法律风险，并自动生成修订版本。",
-      "可选择按保护目标及自定义法律依据提出审查要求。",
-      "保存甲方/乙方信息，供以后生成合同时自动填写。",
-      "AI 助手在使用过程中随时解答疑问。",
-      "以 DOCX 或 PDF 格式下载合同，符合法律文本规范。",
+      "IRAC 智能法律检索与实时 Google 搜索：逐字对照现行法条、输出合法方案对比表及两端对齐 DOCX/PDF。",
+      "快速起草 17 种标准合同（服务、劳动、买卖、保密协议、试用、租赁、定金、出资、DPA、股权转让、知识产权等），支持越英/越日双语版。",
+      "按甲方/乙方目标审查合同风险，自动生成 Diff 修订痕迹版并支持针对合同直接问答。",
+      "多文件案卷综合分析（PDF、DOCX、扫描件 OCR）：梳理时间线、交叉排查矛盾并评估全案风险。",
+      "法务流程自动化：按标准模板运行尽职调查、劳动合规、催收及违约处理等多步骤流程。",
+      "合同到期提醒与新法变更预警，及时提示即将生效或废止的法规影响。",
+      "标准条款库、甲方/乙方档案自动填充及 24 小时 AI 助手。",
+      "企业工作区支持邀请成员、权限管理及共享合同与审查报告。",
     ],
     generateSectionTitle: "生成合同",
-    generateSectionDesc: "通过标准条款库快速起草 14 种合同（服务、劳动、买卖、保密协议、试用、租房、定金、出资等）。",
+    generateSectionDesc: "通过标准条款库快速起草 17 种合同，支持越英 / 越日双语输出。",
     generateSteps: [
       {
-        title: "选择合同类型",
-        desc: "在“合同类型”中选择您需要起草的类型（共 14 种）：服务、劳动、买卖、保密协议、试用、租房、定金、出资等。",
+        title: "选择合同类型与语言",
+        desc: "在“合同类型”中选择 17 种常见类型之一，并可选越英或越日双语输出（附日本法差异提示）。",
       },
       {
         title: "填写双方信息及各项条款",
@@ -1315,25 +1331,27 @@ const UI_TEXT: Record<Lang, {
     viewBtn: "보기",
 
     heroTag: "AI 법률 플랫폼",
-    heroTitle: "베트남 법률에 맞는 계약서 작성 & 검토",
+    heroTitle: "베트남 법률 기반 AI 법률 검색, 계약서 작성·검토 및 서류 분석",
     heroSubtitle:
-      "표준 조항 라이브러리로 14가지 계약서 유형을 빠르게 생성하고, 법적 리스크를 검토하여 수정본까지 몇 분 안에 받아보세요.",
+      "현행 법령 DB와 실시간 Google 검색을 결합한 법률 검색, 17종 표준 계약서(베트남어-영어/일본어 병기) 작성, 리스크 검토, 다중 서류 분석 및 법무 워크플로우 자동화를 제공합니다.",
     featuresTitle: "Legal AI의 주요 기능",
     featuresList: [
-      "표준 조항 라이브러리를 통해 14가지 일반 계약서 유형(용역, 근로, 매매, NDA, 수습, 주택 임대, 계약금, 출자 등)을 모두 생성.",
-      "계약서의 법적 리스크를 검토하고 수정본을 자동으로 작성.",
-      "보호 목표와 자체 법적 근거에 따라 맞춤 검토 요청 가능.",
-      "갑(A)/을(B) 정보를 저장해 다음 계약서 생성 시 자동으로 채워줌.",
-      "이용 중 궁금한 점을 바로 답해주는 AI 어시스턴트 지원.",
-      "법적 문서 규격에 맞춘 DOCX 또는 PDF 형식으로 계약서 다운로드.",
+      "IRAC 법률 검색 & 실시간 Google 검색: 현행 조문 원문 대조, 합법적 대안 비교표 및 DOCX/PDF 내보내기 지원.",
+      "17종 표준 계약서(용역, 근로, 매매, NDA, 수습, 임대차, 계약금, 출자, DPA, 지분양도, 지식재산권 등) 작성 및 영문/일문 이중언어 출력.",
+      "갑/을 보호 목표별 리스크 검토, Diff 수정본 자동 생성 및 계약서 기반 직접 Q&A 채팅 지원.",
+      "다중 서류 일괄 분석(PDF, DOCX, 스캔 OCR): 타임라인 정리, 문서 간 모순 탐지 및 종합 리스크 평가.",
+      "법무 워크플로우 자동화: 실사(Due Diligence), 근로계약 점검, 채권 추심, 계약 위반 대응 등 다단계 프로세스 실행.",
+      "계약 기한 알림 및 신법 시행·개정 조기 경보 제공.",
+      "표준 조항 라이브러리, 갑/을 프로필 자동 입력 및 24시간 AI 어시스턴트 지원.",
+      "Enterprise 워크스페이스로 팀원 초대 및 계약서·검토 보고서 공동 관리.",
     ],
     generateSectionTitle: "계약서 생성",
     generateSectionDesc:
-      "표준 조항 라이브러리로 14가지 계약서(용역, 근로, 매매, NDA, 수습, 주택 임대, 계약금, 출자 등)를 빠르게 작성.",
+      "표준 조항 라이브러리로 17종 계약서를 빠르게 작성하며 베트남어-영어/일본어 병기를 지원합니다.",
     generateSteps: [
       {
-        title: "계약서 유형 선택",
-        desc: "'계약서 유형'에서 필요한 유형을 선택하세요(14가지): 용역, 근로, 매매, NDA, 수습, 주택 임대, 계약금, 출자 등.",
+        title: "계약서 유형 및 언어 선택",
+        desc: "'계약서 유형'에서 17종 중 선택하고 필요 시 영문/일문 이중언어(일본법 차이점 안내 포함)를 지정하세요.",
       },
       {
         title: "양 당사자 정보 및 조항 입력",
@@ -1466,25 +1484,27 @@ const UI_TEXT: Record<Lang, {
     viewBtn: "表示",
 
     heroTag: "AI法務プラットフォーム",
-    heroTitle: "ベトナム法に準拠した契約書の作成・レビュー",
+    heroTitle: "ベトナム法に準拠した法令検索、契約書作成・レビュー、法務資料分析",
     heroSubtitle:
-      "標準条項ライブラリから14種類の一般的な契約書を素早く作成。法的リスクをレビューし、修正版も数分で取得できます。",
+      "現行法令DBとリアルタイムGoogle検索を組み合わせた法令検索、17種類の契約書作成（越英・越日バイリンガル対応）、リスクレビュー、複数資料分析、法務ワークフロー自動化を実現。",
     featuresTitle: "Legal AIの主な機能",
     featuresList: [
-      "標準条項ライブラリから、14種類の一般的な契約書（サービス、労働、売買、NDA、試用、住宅賃貸、手付金、出資など）をすべて作成。",
-      "契約書の法的リスクをレビューし、修正版を自動で作成。",
-      "保護したい目的や独自の法的根拠に応じたレビュー要件を指定可能。",
-      "甲・乙の情報を保存し、次回の契約書作成時に自動入力。",
-      "利用中の疑問にすぐ答えるAIアシスタントを搭載。",
-      "法的文書の規格に沿ったDOCXまたはPDF形式で契約書をダウンロード。",
+      "IRAC法令検索 & リアルタイムGoogle検索：現行条文の原文対照、適法スキーム比較表、両端揃えDOCX/PDF出力に対応。",
+      "17種類の標準契約書（業務委託、雇用、売買、NDA、試用、賃貸、手付金、出資、DPA、持分譲渡、知財など）の作成＆越英・越日バイリンガル出力。",
+      "甲・乙の保護目的に応じたリスクレビュー、差分(Diff)付き修正案の自動生成、契約書に関する直接Q&Aチャットに対応。",
+      "複数資料の一括分析（PDF・DOCX・スキャン画像OCR）：時系列整理、書類間の矛盾検出、全体リスク評価を実行。",
+      "法務ワークフロー自動化：デューデリジェンス、雇用契約監査、債権回収、契約違反対応などの多段階プロセスを標準テンプレートで実行。",
+      "契約期限リマインダー＆新法施行・規定廃止の事前アラート通知。",
+      "標準条項ライブラリ、甲・乙プロフィールの自動入力、24時間AIアシスタントを搭載。",
+      "Enterpriseワークスペースでメンバー招待・契約書・レビュー結果の共有が可能。",
     ],
     generateSectionTitle: "契約書を作成",
     generateSectionDesc:
-      "標準条項ライブラリから14種類の契約書（サービス、労働、売買、NDA、試用、住宅賃貸、手付金、出資など）を素早く作成。",
+      "標準条項ライブラリから17種類の契約書を素早く作成でき、越英・越日バイリンガル出力にも対応しています。",
     generateSteps: [
       {
-        title: "契約書の種類を選択",
-        desc: "「契約書の種類」で必要な種類を選択します（14種類）：サービス、労働、売買、NDA、試用、住宅賃貸、手付金、出資など。",
+        title: "契約書の種類と言語を選択",
+        desc: "「契約書の種類」から17種類を選択し、必要に応じて越英または越日バイリンガル（日本法との相違点メモ付き）を指定します。",
       },
       {
         title: "双方の情報と条項を入力",
@@ -2464,6 +2484,20 @@ export default function Home() {
           {/* Các tính năng mới: mở trang riêng (không dùng chung state
               `tab` ở trên) — giữ style border-l-2 nhất quán với các
               mục nav khác. */}
+          <Link
+            href="/dossier"
+            className="w-full flex items-center gap-3 border-l-2 border-transparent px-3 py-2.5 text-left transition text-slate-300 hover:bg-white/5 hover:text-white"
+          >
+            <FolderKanban size={20} />
+            <span className="text-base">{NAV_EXTRA[lang].dossier}</span>
+          </Link>
+          <Link
+            href="/workflows"
+            className="w-full flex items-center gap-3 border-l-2 border-transparent px-3 py-2.5 text-left transition text-slate-300 hover:bg-white/5 hover:text-white"
+          >
+            <GitBranch size={20} />
+            <span className="text-base">{NAV_EXTRA[lang].workflows}</span>
+          </Link>
           <Link
             href="/clause-library"
             className="w-full flex items-center gap-3 border-l-2 border-transparent px-3 py-2.5 text-left transition text-slate-300 hover:bg-white/5 hover:text-white"
