@@ -1369,12 +1369,14 @@ export async function translateLegalResearch(
   const translated = await request<{
     detected_language: LegalResearchData["detected_language"];
     answer_markdown: string;
+    cited_articles?: LegalResearchData["cited_articles"];
     missing_info_questions: string[];
     suggested_action_label: string | null;
   }>("/legal/research/translate", {
     method: "POST",
     body: JSON.stringify({
       answer_markdown: data.answer_markdown,
+      cited_articles: data.cited_articles || [],
       missing_info_questions: data.missing_info_questions || [],
       suggested_action_label: data.suggested_action?.label ?? null,
       target_language: targetLanguage,
@@ -1384,6 +1386,10 @@ export async function translateLegalResearch(
     ...data,
     detected_language: translated.detected_language,
     answer_markdown: translated.answer_markdown,
+    cited_articles:
+      translated.cited_articles && translated.cited_articles.length > 0
+        ? translated.cited_articles
+        : data.cited_articles,
     missing_info_questions: translated.missing_info_questions,
     suggested_action: data.suggested_action
       ? {
