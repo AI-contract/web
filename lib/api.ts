@@ -2022,15 +2022,15 @@ export interface WorkflowTemplateItem {
   }>;
 }
 
-export function listWorkflowTemplates() {
-  return request<{ templates: WorkflowTemplateItem[] }>("/workflows/templates");
+export function listWorkflowTemplates(lang = "vi") {
+  return request<{ templates: WorkflowTemplateItem[] }>(`/workflows/templates?lang=${encodeURIComponent(lang)}`);
 }
 
-export function listWorkflowRuns() {
-  return request<WorkflowRunItem[]>("/workflows");
+export function listWorkflowRuns(lang = "vi") {
+  return request<WorkflowRunItem[]>(`/workflows?lang=${encodeURIComponent(lang)}`);
 }
 
-export function createWorkflowRun(payload: { template_key: string; title?: string; dossier_id?: number }) {
+export function createWorkflowRun(payload: { template_key: string; title?: string; dossier_id?: number; lang?: string }) {
   return request<WorkflowRunItem>("/workflows", {
     method: "POST",
     body: JSON.stringify(payload),
@@ -2039,9 +2039,10 @@ export function createWorkflowRun(payload: { template_key: string; title?: strin
 
 export function updateWorkflowTask(
   taskId: number,
-  payload: { status?: string; assignee_email?: string; due_date?: string; note?: string }
+  payload: { status?: string; assignee_email?: string; due_date?: string; note?: string },
+  lang = "vi"
 ) {
-  return request<WorkflowRunItem>(`/workflows/tasks/${taskId}`, {
+  return request<WorkflowRunItem>(`/workflows/tasks/${taskId}?lang=${encodeURIComponent(lang)}`, {
     method: "PATCH",
     body: JSON.stringify(payload),
   });

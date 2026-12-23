@@ -165,8 +165,8 @@ export default function WorkflowsPage() {
       .catch(() => router.push("/login"));
   }, [router]);
 
-  const reload = () => {
-    listWorkflowRuns()
+  const reload = (targetLang = lang) => {
+    listWorkflowRuns(targetLang)
       .then(setRuns)
       .catch(() => {})
       .finally(() => setLoading(false));
@@ -174,9 +174,10 @@ export default function WorkflowsPage() {
 
   useEffect(() => {
     if (!authChecked) return;
-    listWorkflowTemplates().then((r) => setTemplates(r.templates || [])).catch(() => {});
-    reload();
-  }, [authChecked]);
+    listWorkflowTemplates(lang).then((r) => setTemplates(r.templates || [])).catch(() => {});
+    reload(lang);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authChecked, lang]);
 
   async function handleStart(e: React.FormEvent) {
     e.preventDefault();
@@ -185,9 +186,10 @@ export default function WorkflowsPage() {
       await createWorkflowRun({
         template_key: selectedTpl,
         title: customTitle.trim() || undefined,
+        lang,
       });
       setCustomTitle("");
-      reload();
+      reload(lang);
     } finally {
       setCreating(false);
     }
@@ -195,7 +197,7 @@ export default function WorkflowsPage() {
 
   async function handleToggleTask(taskId: number, currentStatus: string) {
     const nextStatus = currentStatus === "done" ? "in_progress" : "done";
-    const updated = await updateWorkflowTask(taskId, { status: nextStatus });
+    const updated = await updateWorkflowTask(taskId, { status: nextStatus }, lang);
     setRuns((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
   }
 
