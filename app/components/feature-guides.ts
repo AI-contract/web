@@ -26,7 +26,7 @@ export const EXTRA_FEATURE_GUIDES: Record<Lang, FeatureGuide[]> = {
       id: "legalLookup",
       href: "/legal-lookup",
       title: "Tra cứu pháp lý",
-      desc: "Tra cứu pháp lý theo tình huống hoặc từ khóa kết hợp kho luật hiệu lực & Google Search thời gian thực, phân tích IRAC, bảng so sánh phương án hợp pháp và xuất DOCX/PDF.",
+      desc: "Tra cứu pháp lý theo tình huống hoặc từ khóa kết hợp kho luật hiệu lực & phân tích IRAC.",
       steps: [
         {
           title: "Nhập tình huống hoặc câu hỏi pháp lý",
@@ -148,7 +148,7 @@ export const EXTRA_FEATURE_GUIDES: Record<Lang, FeatureGuide[]> = {
       id: "legalLookup",
       href: "/legal-lookup",
       title: "Legal Research",
-      desc: "Look up Vietnamese law by situation or keyword in IRAC format with verbatim in-force statutes and DOCX/PDF export.",
+      desc: "Look up Vietnamese law by situation or keyword combining in-force statutes & IRAC analysis.",
       steps: [
         {
           title: "Describe your situation or legal question",
@@ -270,7 +270,7 @@ export const EXTRA_FEATURE_GUIDES: Record<Lang, FeatureGuide[]> = {
       id: "legalLookup",
       href: "/legal-lookup",
       title: "法律检索",
-      desc: "按情况或关键词以 IRAC 结构检索现行有效越南法律，引用法条原文并支持导出 DOCX/PDF。",
+      desc: "按情况或关键词结合现行有效法规库与 IRAC 分析进行法律检索。",
       steps: [
         {
           title: "输入法律情况或问题",
@@ -392,7 +392,7 @@ export const EXTRA_FEATURE_GUIDES: Record<Lang, FeatureGuide[]> = {
       id: "legalLookup",
       href: "/legal-lookup",
       title: "법률 검색",
-      desc: "상황 또는 키워드로 현행 유효 베트남 법령을 IRAC 구조로 검색하고 원문 대조 및 DOCX/PDF 내보내기를 지원합니다.",
+      desc: "상황 또는 키워드로 현행 유효 법령 DB와 IRAC 분석을 결합해 법률을 검색합니다.",
       steps: [
         {
           title: "상황 또는 법률 질문 입력",
@@ -514,7 +514,7 @@ export const EXTRA_FEATURE_GUIDES: Record<Lang, FeatureGuide[]> = {
       id: "legalLookup",
       href: "/legal-lookup",
       title: "法令検索",
-      desc: "状況やキーワードから現行有効なベトナム法令をIRAC形式で検索し、条文原文の照合とDOCX/PDF出力に対応します。",
+      desc: "状況やキーワードから現行有効法令データベースとIRAC分析を組み合わせて法令を検索します。",
       steps: [
         {
           title: "状況や法的質問を入力",
