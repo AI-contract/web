@@ -466,10 +466,22 @@ export default function DeadlinesPage() {
         {lawAlerts.length > 0 && (
           <section className="mt-8 bg-white rounded-lg border border-amber-300 shadow-sm p-5">
             <h2 className="text-base font-semibold text-[#1C2333] mb-1">
-              Cảnh báo thay đổi pháp luật ảnh hưởng đến hợp đồng của bạn
+              {({
+                vi: "Cảnh báo thay đổi pháp luật ảnh hưởng đến hợp đồng của bạn",
+                en: "Law-Change Alerts Affecting Your Contracts",
+                zh: "影响您合同的法律变更预警",
+                ko: "계약에 영향을 미치는 법령 변경 경보",
+                ja: "契約に影響する法改正アラート",
+              } as Record<Lang, string>)[lang]}
             </h2>
             <p className="text-xs text-[#5B6472] mb-4">
-              Hệ thống tự động đối chiếu các hợp đồng đã tạo/review với các văn bản luật sắp có hiệu lực hoặc có lộ trình bãi bỏ/sửa đổi.
+              {({
+                vi: "Hệ thống tự động đối chiếu các hợp đồng đã tạo/review với các văn bản luật sắp có hiệu lực hoặc có lộ trình bãi bỏ/sửa đổi.",
+                en: "Automatically cross-checks your created and reviewed contracts against upcoming statutes and scheduled repeals/amendments.",
+                zh: "系统自动将已创建/审查的合同与即将生效或拟废止/修订的法规进行比对。",
+                ko: "생성·검토된 계약서를 시행 예정 법령 및 폐지·개정 일정과 자동으로 대조합니다.",
+                ja: "作成・レビュー済みの契約書を、施行予定の法令や廃止・改正スケジュールと自動照合します。",
+              } as Record<Lang, string>)[lang]}
             </p>
             <div className="space-y-3">
               {lawAlerts.map((alert) => (
@@ -482,12 +494,15 @@ export default function DeadlinesPage() {
                       [{alert.law_number}] {alert.title}
                     </div>
                     <span className="text-xs font-medium px-2 py-0.5 rounded-full border border-amber-300 bg-white text-amber-800">
-                      Hiệu lực: {alert.effective_date}
+                      {({ vi: "Hiệu lực", en: "Effective", zh: "生效日", ko: "시행일", ja: "施行日" } as Record<Lang, string>)[lang]}: {alert.effective_date}
                     </span>
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#3B4252]">{alert.summary}</p>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#16213E]">
-                    <span className="font-semibold">Khuyến nghị:</span> {alert.recommendation}
+                    <span className="font-semibold">
+                      {({ vi: "Khuyến nghị", en: "Recommendation", zh: "建议", ko: "권고", ja: "推奨事項" } as Record<Lang, string>)[lang]}:
+                    </span>{" "}
+                    {alert.recommendation}
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {alert.affected_items.map((item) => (
@@ -495,7 +510,10 @@ export default function DeadlinesPage() {
                         key={`${item.kind}-${item.id}`}
                         className="text-[11px] rounded border border-[#DCD7C9] bg-white px-2 py-0.5 text-[#5B6472]"
                       >
-                        {item.kind === "contract" ? "Hợp đồng đã tạo" : "Hợp đồng đã review"}: {item.name}
+                        {item.kind === "contract"
+                          ? ({ vi: "Hợp đồng đã tạo", en: "Created contract", zh: "已创建合同", ko: "생성된 계약", ja: "作成済み契約" } as Record<Lang, string>)[lang]
+                          : ({ vi: "Hợp đồng đã review", en: "Reviewed contract", zh: "已审查合同", ko: "검토된 계약", ja: "レビュー済み契約" } as Record<Lang, string>)[lang]}
+                        : {item.name}
                       </span>
                     ))}
                   </div>

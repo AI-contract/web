@@ -1333,7 +1333,8 @@ const RESEARCH_TIMEOUT_MS = 120000;
 
 export async function researchLegal(
   userQuery: string,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  outputLanguage?: string
 ): Promise<LegalResearchData> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), RESEARCH_TIMEOUT_MS);
@@ -1342,7 +1343,10 @@ export async function researchLegal(
   try {
     return await request<LegalResearchData>("/legal/research", {
       method: "POST",
-      body: JSON.stringify({ user_query: userQuery }),
+      body: JSON.stringify({
+        user_query: userQuery,
+        ...(outputLanguage ? { output_language: outputLanguage } : {}),
+      }),
       signal: controller.signal,
     });
   } catch (err) {
@@ -1356,6 +1360,38 @@ export async function researchLegal(
     clearTimeout(timeoutId);
     signal?.removeEventListener("abort", onAbort);
   }
+}
+
+export async function translateLegalResearch(
+  data: LegalResearchData,
+  targetLanguage: string
+): Promise<LegalResearchData> {
+  const translated = await request<{
+    detected_language: LegalResearchData["detected_language"];
+    answer_markdown: string;
+    missing_info_questions: string[];
+    suggested_action_label: string | null;
+  }>("/legal/research/translate", {
+    method: "POST",
+    body: JSON.stringify({
+      answer_markdown: data.answer_markdown,
+      missing_info_questions: data.missing_info_questions || [],
+      suggested_action_label: data.suggested_action?.label ?? null,
+      target_language: targetLanguage,
+    }),
+  });
+  return {
+    ...data,
+    detected_language: translated.detected_language,
+    answer_markdown: translated.answer_markdown,
+    missing_info_questions: translated.missing_info_questions,
+    suggested_action: data.suggested_action
+      ? {
+          ...data.suggested_action,
+          label: translated.suggested_action_label || data.suggested_action.label,
+        }
+      : null,
+  };
 }
 
 // Giống downloadFile nhưng dùng POST + thân JSON (xuất tư vấn kèm phụ lục điều luật).

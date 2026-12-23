@@ -26,7 +26,7 @@ import LegalCatalog from "./catalog";
 import ContributeBox from "./contribute";
 import AdminIngestPanel from "./admin-ingest";
 import { useLang } from "@/lib/lang";
-import { ApiError, researchLegal, type LegalResearchData } from "@/lib/api";
+import { ApiError, researchLegal, translateLegalResearch, type LegalResearchData } from "@/lib/api";
 
 const QUERY_MAX = 1500;
 const MOCK = process.env.NEXT_PUBLIC_LEGAL_RESEARCH_MOCK === "1";
@@ -89,12 +89,16 @@ type Phase =
   | { kind: "quota"; q: string; message: string }
   | { kind: "done"; q: string; data: LegalResearchData };
 
-async function fetchResearch(q: string, signal: AbortSignal): Promise<LegalResearchData> {
+async function fetchResearch(
+  q: string,
+  signal: AbortSignal,
+  outputLanguage?: string
+): Promise<LegalResearchData> {
   if (MOCK) {
     const { mockResearch } = await import("@/lib/legalResearchMock");
     return mockResearch(q, signal);
   }
-  return researchLegal(q, signal);
+  return researchLegal(q, signal, outputLanguage);
 }
 
 function ResearchSkeleton() {
@@ -150,6 +154,29 @@ export default function LegalResearchPage() {
   // Rời trang thì huỷ yêu cầu đang chạy.
   useEffect(() => () => ctrlRef.current?.abort(), []);
 
+  // Tự động dịch kết quả tra cứu đang hiển thị khi người dùng đổi ngôn ngữ giao diện.
+  useEffect(() => {
+    if (MOCK || phase.kind !== "done") return;
+    const target = lang.toUpperCase();
+    if (phase.data.detected_language === target) return;
+    let cancelled = false;
+    translateLegalResearch(phase.data, target)
+      .then((translated) => {
+        if (cancelled) return;
+        setPhase((prev) =>
+          prev.kind === "done" && prev.data.query_id === translated.query_id
+            ? { ...prev, data: translated }
+            : prev
+        );
+      })
+      .catch(() => {
+        // Giữ nguyên kết quả hiện tại nếu dịch nhanh thất bại.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang, phase]);
+
   const run = useCallback(
     (raw: string) => {
       const q = raw.replace(/\s+/g, " ").trim();
@@ -165,7 +192,7 @@ export default function LegalResearchPage() {
       ctrlRef.current = ctrl;
       setPhase({ kind: "loading", q });
 
-      fetchResearch(q, ctrl.signal)
+      fetchResearch(q, ctrl.signal, lang.toUpperCase())
         .then((data) => {
           if (ctrl.signal.aborted) return;
           setPhase({ kind: "done", q, data });
@@ -191,7 +218,7 @@ export default function LegalResearchPage() {
           setPhase({ kind: "error", q, message });
         });
     },
-    [L.genericError, R.unavailable, R.timeout, onUnauthorized, remember]
+    [L.genericError, R.unavailable, R.timeout, lang, onUnauthorized, remember]
   );
 
   function onSubmit(e: FormEvent) {
