@@ -18,8 +18,8 @@ const VIDEO_LABELS: Record<
 > = {
   vi: {
     tag: "Video hướng dẫn",
-    title: "Xem tổng quan 42 giây về Legal AI",
-    desc: "Khám phá nhanh quy trình tra cứu pháp lý IRAC, soạn hợp đồng song ngữ, rà soát rủi ro, phân tích hồ sơ OCR và nhắc hạn hợp đồng.",
+    title: "Xem tổng quan 60 giây về Legal AI",
+    desc: "Khám phá từng tính năng: tra cứu pháp lý IRAC, soạn hợp đồng song ngữ, rà soát rủi ro, phân tích hồ sơ OCR, quy trình pháp chế và nhắc hạn hợp đồng.",
     subLabel: "Phụ đề",
     subVi: "Tiếng Việt",
     subEn: "English",
@@ -27,8 +27,8 @@ const VIDEO_LABELS: Record<
   },
   en: {
     tag: "Walkthrough Video",
-    title: "42-Second Legal AI Overview",
-    desc: "See IRAC legal research, bilingual contract drafting, risk review, OCR dossier analysis, and deadline alerts in action.",
+    title: "60-Second Legal AI Overview",
+    desc: "Explore each feature step by step: IRAC legal research, bilingual contract drafting, risk review, OCR dossier analysis, legal workflows, and deadline alerts.",
     subLabel: "Subtitles",
     subVi: "Tiếng Việt",
     subEn: "English",
@@ -36,8 +36,8 @@ const VIDEO_LABELS: Record<
   },
   zh: {
     tag: "视频指南",
-    title: "42 秒快速了解 Legal AI",
-    desc: "快速了解 IRAC 法律检索、双语合同起草、风险审查、多文件 OCR 案卷分析与合同到期预警。",
+    title: "60 秒快速了解 Legal AI",
+    desc: "分步了解各项核心功能：IRAC 法律检索、双语合同起草、风险审查、OCR 案卷分析、法务流程自动化与合同到期预警。",
     subLabel: "字幕",
     subVi: "Tiếng Việt",
     subEn: "English",
@@ -45,8 +45,8 @@ const VIDEO_LABELS: Record<
   },
   ko: {
     tag: "가이드 영상",
-    title: "42초 만에 보는 Legal AI 핵심 기능",
-    desc: "IRAC 법률 검색, 이중언어 계약서 작성, 리스크 검토, OCR 서류 분석 및 기한 알림을 한눈에 확인하세요.",
+    title: "60초 만에 보는 Legal AI 핵심 기능",
+    desc: "IRAC 법률 검색, 이중언어 계약서 작성, 리스크 검토, OCR 서류 분석, 법무 워크플로우 및 기한 알림을 단계별로 확인하세요.",
     subLabel: "자막",
     subVi: "Tiếng Việt",
     subEn: "English",
@@ -54,8 +54,8 @@ const VIDEO_LABELS: Record<
   },
   ja: {
     tag: "ガイド動画",
-    title: "42秒でわかる Legal AI 概要",
-    desc: "IRAC法令検索、バイリンガル契約書作成、リスクレビュー、OCR資料分析、期限アラートの流れをご紹介します。",
+    title: "60秒でわかる Legal AI 概要",
+    desc: "IRAC法令検索、バイリンガル契約書作成、リスクレビュー、OCR資料分析、法務ワークフロー、期限アラートを順にご紹介します。",
     subLabel: "字幕",
     subVi: "Tiếng Việt",
     subEn: "English",
@@ -100,20 +100,20 @@ export default function IntroVideoSection({
         controls
         playsInline
         preload="metadata"
-        poster="/videos/legalai-intro-poster.jpg"
+        poster="/videos/legalai-intro-poster.jpg?v=2"
         className="w-full aspect-video block bg-[#0E1629]"
       >
-        <source src="/videos/legalai-intro.mp4" type="video/mp4" />
+        <source src="/videos/legalai-intro.mp4?v=2" type="video/mp4" />
         <track
           kind="subtitles"
-          src="/videos/legalai-intro-vi.vtt"
+          src="/videos/legalai-intro-vi.vtt?v=2"
           srcLang="vi"
           label="Tiếng Việt"
           default={subLang === "vi"}
         />
         <track
           kind="subtitles"
-          src="/videos/legalai-intro-en.vtt"
+          src="/videos/legalai-intro-en.vtt?v=2"
           srcLang="en"
           label="English"
           default={subLang === "en"}

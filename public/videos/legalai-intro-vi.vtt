@@ -1,25 +1,33 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.500
+00:00:00.000 --> 00:00:04.500
 Chào mừng bạn đến với Legal AI — nền tảng trợ lý pháp lý toàn diện chuẩn pháp luật Việt Nam.
 
 2
-00:00:05.500 --> 00:00:13.500
-Nhập tình huống để nhận phân tích IRAC, đối chiếu nguyên văn điều luật hiệu lực và xuất DOCX/PDF.
+00:00:04.500 --> 00:00:13.500
+Tính năng 1: Tra cứu pháp lý — Phân tích IRAC, đối chiếu nguyên văn điều luật và xuất DOCX/PDF.
 
 3
-00:00:13.500 --> 00:00:21.000
-Chọn 17 loại hợp đồng chuẩn, điền thông tin và xuất ngay bản song ngữ Việt–Anh hoặc Việt–Nhật.
+00:00:13.500 --> 00:00:22.500
+Tính năng 2: Soạn thảo 17 loại hợp đồng chuẩn và xuất bản song ngữ Việt–Anh hoặc Việt–Nhật.
 
 4
-00:00:21.000 --> 00:00:28.500
-Tải hợp đồng lên để AI phát hiện rủi ro, tạo bản chỉnh sửa kèm Diff và chat hỏi đáp trực tiếp.
+00:00:22.500 --> 00:00:31.500
+Tính năng 3: Rà soát rủi ro theo mục tiêu, tạo bản chỉnh sửa kèm Diff và chat hỏi đáp trực tiếp.
 
 5
-00:00:28.500 --> 00:00:36.000
-Phân tích đồng thời nhiều file PDF/DOCX/ảnh OCR và chạy quy trình pháp chế nhiều bước tự động.
+00:00:31.500 --> 00:00:40.000
+Tính năng 4: Phân tích hồ sơ nhiều tài liệu PDF, DOCX, ảnh OCR để lập dòng thời gian và tìm mâu thuẫn.
 
 6
-00:00:36.000 --> 00:00:42.000
-Theo dõi hạn hợp đồng, nhận cảnh báo thay đổi luật và trải nghiệm miễn phí tại legalai.com.vn.
+00:00:40.000 --> 00:00:48.500
+Tính năng 5: Tự động hóa quy trình pháp chế nhiều bước kèm căn cứ pháp luật và hạn SLA.
+
+7
+00:00:48.500 --> 00:00:56.000
+Tính năng 6: Theo dõi mốc hạn hợp đồng và nhận cảnh báo sớm khi có quy định pháp luật mới.
+
+8
+00:00:56.000 --> 00:01:00.000
+Truy cập legalai.com.vn để sử dụng miễn phí ngay hôm nay.
