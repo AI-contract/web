@@ -829,8 +829,8 @@ export interface LawChangeAlert {
   affected_items: Array<{ kind: "contract" | "review"; id: number; name: string }>;
 }
 
-export function listLawChangeAlerts() {
-  return request<{ alerts: LawChangeAlert[] }>("/deadlines/law-alerts");
+export function listLawChangeAlerts(lang = "vi") {
+  return request<{ alerts: LawChangeAlert[] }>(`/deadlines/law-alerts?lang=${encodeURIComponent(lang)}`);
 }
 
 // ---------------------------------------------------------------
@@ -1953,16 +1953,16 @@ export interface LegalDossierItem {
   documents?: DossierDocumentItem[];
 }
 
-export function listDossierTypes() {
-  return request<{ types: Array<{ key: string; label: string }> }>("/dossiers/types");
+export function listDossierTypes(lang = "vi") {
+  return request<{ types: Array<{ key: string; label: string }> }>(`/dossiers/types?lang=${encodeURIComponent(lang)}`);
 }
 
-export function listDossiers() {
-  return request<LegalDossierItem[]>("/dossiers");
+export function listDossiers(lang = "vi") {
+  return request<LegalDossierItem[]>(`/dossiers?lang=${encodeURIComponent(lang)}`);
 }
 
-export function getDossier(id: number) {
-  return request<LegalDossierItem>(`/dossiers/${id}`);
+export function getDossier(id: number, lang = "vi") {
+  return request<LegalDossierItem>(`/dossiers/${id}?lang=${encodeURIComponent(lang)}`);
 }
 
 export async function createDossier(formData: FormData): Promise<LegalDossierItem> {

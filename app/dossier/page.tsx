@@ -247,14 +247,14 @@ export default function DossierPage() {
       .catch(() => router.push("/login"));
   }, [router]);
 
-  const reloadList = () => {
-    listDossiers()
+  const reloadList = (targetLang = lang) => {
+    listDossiers(targetLang)
       .then((rows) => {
         setDossiers(rows);
         if (selected) {
           const match = rows.find((r) => r.id === selected.id);
           if (match && match.status !== "processing") {
-            getDossier(match.id).then(setSelected).catch(() => {});
+            getDossier(match.id, targetLang).then(setSelected).catch(() => {});
           }
         }
       })
@@ -264,26 +264,26 @@ export default function DossierPage() {
 
   useEffect(() => {
     if (!authChecked) return;
-    listDossierTypes().then((r) => setTypes(r.types || [])).catch(() => {});
-    reloadList();
+    listDossierTypes(lang).then((r) => setTypes(r.types || [])).catch(() => {});
+    reloadList(lang);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authChecked]);
+  }, [authChecked, lang]);
 
   useEffect(() => {
     if (!selected || selected.status !== "processing") return;
     const timer = setInterval(() => {
-      getDossier(selected.id)
+      getDossier(selected.id, lang)
         .then((fresh) => {
           setSelected(fresh);
           if (fresh.status !== "processing") {
-            reloadList();
+            reloadList(lang);
           }
         })
         .catch(() => {});
     }, 3000);
     return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected?.id, selected?.status]);
+  }, [selected?.id, selected?.status, lang]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -295,13 +295,14 @@ export default function DossierPage() {
       fd.append("title", title.trim());
       fd.append("dossier_type", dossierType);
       fd.append("description", description.trim());
+      fd.append("lang", lang);
       Array.from(files).forEach((f) => fd.append("files", f));
       const created = await createDossier(fd);
       setTitle("");
       setDescription("");
       setFiles(null);
       setSelected(created);
-      reloadList();
+      reloadList(lang);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : t.uploadErr);
     } finally {

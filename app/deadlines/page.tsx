@@ -246,11 +246,11 @@ export default function DeadlinesPage() {
   useEffect(() => {
     if (!authChecked) return;
     fetchDeadlines();
-    listLawChangeAlerts()
+    listLawChangeAlerts(lang)
       .then((res) => setLawAlerts(res.alerts || []))
       .catch(() => setLawAlerts([]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authChecked, includeResolved]);
+  }, [authChecked, includeResolved, lang]);
 
   async function handleCreate() {
     if (!title.trim() || !dueDate) return;
