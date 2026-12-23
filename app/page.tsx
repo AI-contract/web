@@ -180,8 +180,8 @@ const FEATURES: Record<
   vi: [
     {
       icon: Search,
-      title: "Tra cứu pháp lý IRAC & Google Search thời gian thực",
-      desc: "Kết hợp kho luật hiệu lực PostgreSQL và Gemini Google Search Grounding; phân tích IRAC, bảng so sánh phương án hợp pháp, đối chiếu nguyên văn điều luật và xuất DOCX/PDF căn đều (Justify) — hỗ trợ 5 ngôn ngữ.",
+      title: "Tra cứu pháp lý",
+      desc: "Kết hợp kho luật hiệu lực và phân tích IRAC, đối chiếu nguyên văn điều luật — hỗ trợ 5 ngôn ngữ.",
     },
     {
       icon: FileSignature,
@@ -222,8 +222,8 @@ const FEATURES: Record<
   en: [
     {
       icon: Search,
-      title: "IRAC Legal Research & Real-Time Google Search",
-      desc: "Combines our in-force statute database with Gemini Google Search Grounding; delivers IRAC analysis, lawful structuring tables, verbatim statutory citations, and justified DOCX/PDF exports in 5 languages.",
+      title: "Legal Research",
+      desc: "Combines in-force statutes with IRAC analysis and verbatim statutory citations — supports 5 languages.",
     },
     {
       icon: FileSignature,
@@ -264,8 +264,8 @@ const FEATURES: Record<
   zh: [
     {
       icon: Search,
-      title: "IRAC 智能法律检索与实时 Google 搜索",
-      desc: "结合现行法规库与 Gemini Google Search Grounding，提供 IRAC 法律分析、合法方案对比表、法条原文对照及两端对齐 DOCX/PDF 导出，支持 5 种语言。",
+      title: "法律检索",
+      desc: "结合现行有效法规库与 IRAC 分析，逐字对照法条原文 — 支持 5 种语言。",
     },
     {
       icon: FileSignature,
@@ -306,8 +306,8 @@ const FEATURES: Record<
   ko: [
     {
       icon: Search,
-      title: "IRAC 법률 검색 및 실시간 Google 검색 결합",
-      desc: "현행 법령 DB와 Gemini Google Search Grounding을 결합해 IRAC 분석, 합법적 대안 비교표, 원문 법조항 대조 및 DOCX/PDF 내보내기를 5개 언어로 제공합니다.",
+      title: "법률 검색",
+      desc: "현행 유효 법령 DB와 IRAC 분석을 결합해 원문 법조항을 대조합니다 — 5개 언어 지원.",
     },
     {
       icon: FileSignature,
@@ -348,8 +348,8 @@ const FEATURES: Record<
   ja: [
     {
       icon: Search,
-      title: "IRAC法令検索 & リアルタイムGoogle検索連携",
-      desc: "現行法令DBとGemini Google Search Groundingを組み合わせ、IRAC分析・適法スキーム比較表・条文原文対照・両端揃えDOCX/PDF出力を5言語で提供します。",
+      title: "法令検索",
+      desc: "現行有効法令データベースとIRAC分析を組み合わせ、条文原文を照合 — 5言語対応。",
     },
     {
       icon: FileSignature,

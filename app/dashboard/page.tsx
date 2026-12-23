@@ -883,7 +883,7 @@ const UI_TEXT: Record<Lang, {
       "Tra cứu pháp lý kết hợp kho luật hiệu lực & Google Search thời gian thực; Soạn thảo 17 loại hợp đồng (hỗ trợ song ngữ Việt–Anh, Việt–Nhật); Rà soát rủi ro, phân tích hồ sơ đa tài liệu và tự động hóa quy trình pháp chế.",
     featuresTitle: "Tính năng nổi bật của Legal AI",
     featuresList: [
-      "Tra cứu pháp lý IRAC & Google Search thời gian thực: trích dẫn nguyên văn điều luật hiệu lực, bảng so sánh phương án hợp pháp và xuất DOCX/PDF căn đều (Justify).",
+      "Tra cứu pháp lý: Kết hợp kho luật hiệu lực và phân tích IRAC, đối chiếu nguyên văn điều luật — hỗ trợ 5 ngôn ngữ.",
       "Soạn thảo 17 loại hợp đồng chuẩn (Dịch vụ, Lao động, Mua bán, NDA, Thử việc, Thuê nhà, Đặt cọc, Góp vốn, DPA, Chuyển nhượng vốn, SHTT...) và xuất bản song ngữ Việt–Anh / Việt–Nhật.",
       "Rà soát rủi ro hợp đồng theo mục tiêu bảo vệ Bên A/B, sinh bản chỉnh sửa kèm Diff/Track Changes và chat hỏi đáp trực tiếp trên hợp đồng vừa review.",
       "Phân tích hồ sơ nhiều tài liệu (PDF, DOCX, ảnh scan OCR): lập dòng thời gian sự kiện, phát hiện mâu thuẫn và đánh giá rủi ro toàn hồ sơ.",
@@ -1037,7 +1037,7 @@ const UI_TEXT: Record<Lang, {
       "Real-time legal research combining in-force statutes & Google Search; draft 17 contract types (with bilingual VN-EN & VN-JP); review risks, analyze multi-document dossiers, and automate legal workflows.",
     featuresTitle: "Legal AI's standout features",
     featuresList: [
-      "IRAC Legal Research & real-time Google Search: verbatim in-force statutes, lawful structuring comparison tables, and justified DOCX/PDF exports.",
+      "Legal Research: Combines in-force statutes with IRAC analysis and verbatim statutory citations — supports 5 languages.",
       "Draft 17 standard contract types (Service, Labor, Sale, NDA, Probation, Lease, Deposit, Capital Contribution, DPA, Share Transfer, IP...) with VN–EN and VN–JP bilingual editions.",
       "Contract risk review by Party A/B goals, automated Diff/Track Changes revisions, and direct Q&A chat on the reviewed contract.",
       "Multi-document Dossier Analysis (PDF, DOCX, OCR scans): chronological timeline, cross-document contradiction detection, and overall risk scoring.",
@@ -1187,7 +1187,7 @@ const UI_TEXT: Record<Lang, {
       "结合现行法规库与实时 Google 搜索的法律检索；快速生成 17 种标准合同（支持越英/越日双语）；审查合同风险、多文件案卷分析并自动化法务流程。",
     featuresTitle: "Legal AI 主要功能",
     featuresList: [
-      "IRAC 智能法律检索与实时 Google 搜索：逐字对照现行法条、输出合法方案对比表及两端对齐 DOCX/PDF。",
+      "法律检索：结合现行有效法规库与 IRAC 分析，逐字对照法条原文 — 支持 5 种语言。",
       "快速起草 17 种标准合同（服务、劳动、买卖、保密协议、试用、租赁、定金、出资、DPA、股权转让、知识产权等），支持越英/越日双语版。",
       "按甲方/乙方目标审查合同风险，自动生成 Diff 修订痕迹版并支持针对合同直接问答。",
       "多文件案卷综合分析（PDF、DOCX、扫描件 OCR）：梳理时间线、交叉排查矛盾并评估全案风险。",
@@ -1336,7 +1336,7 @@ const UI_TEXT: Record<Lang, {
       "현행 법령 DB와 실시간 Google 검색을 결합한 법률 검색, 17종 표준 계약서(베트남어-영어/일본어 병기) 작성, 리스크 검토, 다중 서류 분석 및 법무 워크플로우 자동화를 제공합니다.",
     featuresTitle: "Legal AI의 주요 기능",
     featuresList: [
-      "IRAC 법률 검색 & 실시간 Google 검색: 현행 조문 원문 대조, 합법적 대안 비교표 및 DOCX/PDF 내보내기 지원.",
+      "법률 검색: 현행 유효 법령 DB와 IRAC 분석을 결합해 원문 법조항을 대조합니다 — 5개 언어 지원.",
       "17종 표준 계약서(용역, 근로, 매매, NDA, 수습, 임대차, 계약금, 출자, DPA, 지분양도, 지식재산권 등) 작성 및 영문/일문 이중언어 출력.",
       "갑/을 보호 목표별 리스크 검토, Diff 수정본 자동 생성 및 계약서 기반 직접 Q&A 채팅 지원.",
       "다중 서류 일괄 분석(PDF, DOCX, 스캔 OCR): 타임라인 정리, 문서 간 모순 탐지 및 종합 리스크 평가.",
@@ -1489,7 +1489,7 @@ const UI_TEXT: Record<Lang, {
       "現行法令DBとリアルタイムGoogle検索を組み合わせた法令検索、17種類の契約書作成（越英・越日バイリンガル対応）、リスクレビュー、複数資料分析、法務ワークフロー自動化を実現。",
     featuresTitle: "Legal AIの主な機能",
     featuresList: [
-      "IRAC法令検索 & リアルタイムGoogle検索：現行条文の原文対照、適法スキーム比較表、両端揃えDOCX/PDF出力に対応。",
+      "法令検索：現行有効法令データベースとIRAC分析を組み合わせ、条文原文を照合 — 5言語対応。",
       "17種類の標準契約書（業務委託、雇用、売買、NDA、試用、賃貸、手付金、出資、DPA、持分譲渡、知財など）の作成＆越英・越日バイリンガル出力。",
       "甲・乙の保護目的に応じたリスクレビュー、差分(Diff)付き修正案の自動生成、契約書に関する直接Q&Aチャットに対応。",
       "複数資料の一括分析（PDF・DOCX・スキャン画像OCR）：時系列整理、書類間の矛盾検出、全体リスク評価を実行。",
