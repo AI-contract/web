@@ -1374,6 +1374,98 @@ export async function researchLegal(
   }
 }
 
+export type ResearchStage = "analyze" | "retrieve" | "rerank" | "synthesize";
+
+export async function researchLegalStream(
+  userQuery: string,
+  options?: {
+    signal?: AbortSignal;
+    outputLanguage?: string;
+    onStage?: (stage: ResearchStage) => void;
+    onDelta?: (answerMarkdown: string) => void;
+  }
+): Promise<LegalResearchData> {
+  const signal = options?.signal;
+  const outputLanguage = options?.outputLanguage;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), RESEARCH_TIMEOUT_MS);
+  const onAbort = () => controller.abort();
+  signal?.addEventListener("abort", onAbort);
+  const token = getToken();
+  try {
+    const res = await fetch(`${API_URL}/legal/research/stream`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({
+        user_query: userQuery,
+        ...(outputLanguage ? { output_language: outputLanguage } : {}),
+      }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      let detail = res.statusText;
+      try {
+        const body = await res.json();
+        detail = body.detail || detail;
+      } catch {
+        // ignore non-JSON error body
+      }
+      throw new ApiError(res.status, detail);
+    }
+    if (!res.body) {
+      return await researchLegal(userQuery, signal, outputLanguage);
+    }
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    let buffer = "";
+    let finalData: LegalResearchData | null = null;
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const parts = buffer.split("\n\n");
+      buffer = parts.pop() || "";
+      for (const rawBlock of parts) {
+        const line = rawBlock
+          .split("\n")
+          .find((l) => l.startsWith("data: "));
+        if (!line) continue;
+        let ev: { event?: string; stage?: ResearchStage; answer_markdown?: string; data?: LegalResearchData; status?: number; detail?: string };
+        try {
+          ev = JSON.parse(line.slice(6));
+        } catch {
+          continue;
+        }
+        if (ev.event === "stage" && ev.stage) {
+          options?.onStage?.(ev.stage);
+        } else if (ev.event === "delta" && typeof ev.answer_markdown === "string") {
+          options?.onDelta?.(ev.answer_markdown);
+        } else if (ev.event === "error") {
+          throw new ApiError(ev.status || 500, ev.detail || "Research error");
+        } else if (ev.event === "done" && ev.data) {
+          finalData = ev.data;
+        }
+      }
+    }
+    if (!finalData) {
+      throw new ApiError(502, "Empty stream response");
+    }
+    return finalData;
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      if (signal?.aborted) throw err;
+      throw new ApiError(0, "Yêu cầu tư vấn quá thời gian chờ, vui lòng thử lại.");
+    }
+    throw err;
+  } finally {
+    clearTimeout(timeoutId);
+    signal?.removeEventListener("abort", onAbort);
+  }
+}
+
 export async function translateLegalResearch(
   data: LegalResearchData,
   targetLanguage: string

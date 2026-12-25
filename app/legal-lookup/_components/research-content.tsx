@@ -17,6 +17,8 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import { CheckCircle2, Circle, Gauge, History, Loader2, Search, X } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import AppSidebar from "@/app/components/AppSidebar";
 import LegalResearchWorkspace from "@/app/components/LegalResearchWorkspace";
 import { RS } from "@/app/components/legal-research-i18n";
@@ -26,7 +28,7 @@ import LegalCatalog from "./catalog";
 import ContributeBox from "./contribute";
 import AdminIngestPanel from "./admin-ingest";
 import { useLang, type Lang } from "@/lib/lang";
-import { ApiError, researchLegal, translateLegalResearch, type LegalResearchData } from "@/lib/api";
+import { ApiError, researchLegal, researchLegalStream, translateLegalResearch, type LegalResearchData, type ResearchStage } from "@/lib/api";
 
 const QUERY_MAX = 1500;
 const MOCK = process.env.NEXT_PUBLIC_LEGAL_RESEARCH_MOCK === "1";
@@ -84,7 +86,7 @@ const serverHistory = () => NO_HISTORY;
 
 type Phase =
   | { kind: "idle" }
-  | { kind: "loading"; q: string }
+  | { kind: "loading"; q: string; stage?: ResearchStage; streamMarkdown?: string }
   | { kind: "error"; q: string; message: string }
   | { kind: "quota"; q: string; message: string }
   | { kind: "done"; q: string; data: LegalResearchData };
@@ -134,15 +136,33 @@ const PROGRESS_STEPS: Record<Lang, [string, string, string, string]> = {
   ],
 };
 
-function ResearchProgress({ lang, loadingLabel }: { lang: Lang; loadingLabel: string }) {
+const STAGE_TO_INDEX: Record<ResearchStage, number> = {
+  analyze: 0,
+  retrieve: 1,
+  rerank: 2,
+  synthesize: 3,
+};
+
+function ResearchProgress({
+  lang,
+  loadingLabel,
+  stage,
+}: {
+  lang: Lang;
+  loadingLabel: string;
+  stage?: ResearchStage;
+}) {
   const [elapsed, setElapsed] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setElapsed((s) => s + 1), 1000);
     return () => clearInterval(t);
   }, []);
 
-  const stepIndex = elapsed < 8 ? 0 : elapsed < 22 ? 1 : elapsed < 45 ? 2 : 3;
-  const pct = Math.min(95, Math.round(15 + (elapsed / 75) * 80));
+  const timerStep = elapsed < 8 ? 0 : elapsed < 22 ? 1 : elapsed < 45 ? 2 : 3;
+  const stepIndex = stage ? Math.max(STAGE_TO_INDEX[stage], timerStep) : timerStep;
+  const pct = stage === "synthesize"
+    ? Math.min(96, Math.max(72, Math.round(72 + (elapsed / 75) * 24)))
+    : Math.min(95, Math.round(15 + (elapsed / 75) * 80));
   const steps = PROGRESS_STEPS[lang];
   const mins = Math.floor(elapsed / 60);
   const secs = elapsed % 60;
@@ -287,8 +307,28 @@ export default function LegalResearchPage() {
       ctrlRef.current = ctrl;
       setPhase({ kind: "loading", q });
 
-      fetchResearch(q, ctrl.signal, lang.toUpperCase())
-        .then((data) => {
+      const p = MOCK
+        ? fetchResearch(q, ctrl.signal, lang.toUpperCase())
+        : researchLegalStream(q, {
+            signal: ctrl.signal,
+            outputLanguage: lang.toUpperCase(),
+            onStage: (stage) => {
+              if (ctrl.signal.aborted) return;
+              setPhase((prev) =>
+                prev.kind === "loading" && prev.q === q ? { ...prev, stage } : prev
+              );
+            },
+            onDelta: (streamMarkdown) => {
+              if (ctrl.signal.aborted) return;
+              setPhase((prev) =>
+                prev.kind === "loading" && prev.q === q
+                  ? { ...prev, stage: "synthesize", streamMarkdown }
+                  : prev
+              );
+            },
+          });
+
+      p.then((data) => {
           if (ctrl.signal.aborted) return;
           setPhase({ kind: "done", q, data });
           remember(q);
@@ -427,8 +467,22 @@ export default function LegalResearchPage() {
 
           {phase.kind === "loading" && (
             <div aria-live="polite">
-              <ResearchProgress lang={lang} loadingLabel={R.loading} />
-              <ResearchSkeleton />
+              <ResearchProgress lang={lang} loadingLabel={R.loading} stage={phase.stage} />
+              {phase.streamMarkdown ? (
+                <div className="rounded-lg border border-[#DCD7C9] bg-white p-6 shadow-sm">
+                  <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#9C7A3C]">
+                    <Loader2 size={14} className="animate-spin" />
+                    {R.answerTitle}
+                  </div>
+                  <div className="prose prose-sm max-w-none text-[#1C2333] prose-headings:text-[#16213E] prose-strong:text-[#16213E]">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                      {phase.streamMarkdown}
+                    </ReactMarkdown>
+                  </div>
+                </div>
+              ) : (
+                <ResearchSkeleton />
+              )}
             </div>
           )}
 
