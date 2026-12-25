@@ -952,7 +952,7 @@ const UI_TEXT: Record<Lang, {
 
     reviewTitle: "Review hợp đồng",
     reviewSubtitle:
-      "Tải lên hợp đồng (PDF hoặc DOCX) để AI đánh giá rủi ro pháp lý và soạn lại bản đã chỉnh sửa.",
+      "Tải lên hợp đồng (PDF hoặc DOCX) để Legal AI đánh giá rủi ro pháp lý và soạn bản đề xuất.",
     reviewBlockedFree:
       "Tính năng review hợp đồng chỉ dành cho gói PRO trở lên. Nâng cấp để sử dụng.",
     reviewLimitReached:
