@@ -348,6 +348,17 @@ export async function classifyContract(
   return res.json();
 }
 
+export async function getSampleContractFile(): Promise<File> {
+  const res = await fetch(`${API_URL}/review-contract/sample`);
+  if (!res.ok) {
+    throw new ApiError(res.status, res.statusText);
+  }
+  const blob = await res.blob();
+  return new File([blob], "sample-service-contract.docx", {
+    type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  });
+}
+
 export async function reviewContract(
   file: File,
   options?: {
@@ -1309,6 +1320,7 @@ export interface CitedArticle {
   effective_date: string | null; // "YYYY-MM-DD"
   // 1–2 câu trích nguyên văn từ content để tô sáng; null = không có.
   highlight_snippet: string | null;
+  source_url?: string | null;
 }
 
 export type SuggestedContractType = "SERVICE" | "LABOR" | "SALES" | "NDA" | "PROBATION";

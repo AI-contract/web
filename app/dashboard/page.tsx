@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { FileText, ScanSearch, LogOut, Loader2, Upload, Scale, BookOpen, Info, Bot, X, Send, Phone, Mail, MapPin, Calendar, Clock, Percent, Wallet, Landmark, Hash, Briefcase, Building2, User, UserCheck, CreditCard, Package, Truck, ShieldCheck, FileSignature, CheckCircle2, Languages, Menu, FolderKanban, GitBranch } from "lucide-react";
@@ -30,6 +30,7 @@ import {
   getPartyAProfile,
   getPartyBProfile,
   getReviewPreferences,
+  getSampleContractFile,
   isSafeCheckoutUrl,
   listSavedTemplates,
   myContracts,
@@ -584,14 +585,114 @@ Object.assign(FIELD_LABEL_OVERRIDES_BY_TYPE, {
   ip_license: partyOverrides("BÊN GIAO QUYỀN SHTT", "BÊN NHẬN QUYỀN SHTT", false),
 });
 
+function renderBoldText(text?: string | null): ReactNode {
+  if (!text) return null;
+  const parts = text.split(/(\*\*[^*\n]+?\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold text-[#16213E]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part.replace(/\*\*/g, "");
+  });
+}
+
+const EXTRA_REVIEW_TYPE_LABELS: Record<string, Record<Lang, string>> = {
+  other: {
+    vi: "Loại hợp đồng khác",
+    en: "Other contract type",
+    ja: "その他の契約書",
+    zh: "其他合同类型",
+    ko: "기타 계약서",
+  },
+};
+
+function reviewContractTypeLabel(key: string, backendLabel: string, lang: Lang): string {
+  const fromList = CONTRACT_TYPES.find((t) => t.value === key)?.label[lang];
+  if (fromList) return fromList;
+  const fromExtra = EXTRA_REVIEW_TYPE_LABELS[key]?.[lang];
+  if (fromExtra) return fromExtra;
+  return backendLabel || humanizeFieldKey(key);
+}
+
+const FIELD_LABELS_I18N: Record<string, Partial<Record<Lang, string>>> = {
+  SIGNING_DATE: { en: "Signing date", ja: "契約締結日", zh: "签署日期", ko: "계약 체결일" },
+  SIGNING_LOCATION: { en: "Signing location", ja: "契約締結地", zh: "签署地点", ko: "계약 체결 장소" },
+  PARTY_A_NAME: { en: "Party A Name", ja: "甲（Party A）の名称", zh: "甲方名称", ko: "갑(Party A) 명칭" },
+  PARTY_A_REPRESENTATIVE: { en: "Party A Representative", ja: "甲の代表者", zh: "甲方代表人", ko: "갑 대표자" },
+  PARTY_A_ADDRESS: { en: "Party A Head Office Address", ja: "甲の本店所在地", zh: "甲方住所地", ko: "갑 본점 소재지" },
+  PARTY_A_PHONE: { en: "Party A Phone", ja: "甲の電話番号", zh: "甲方电话", ko: "갑 전화번호" },
+  PARTY_A_POSITION: { en: "Party A Representative Title", ja: "甲代表者の役職", zh: "甲方代表职务", ko: "갑 대표자 직위" },
+  PARTY_A_BUSINESS_REG_NUMBER: { en: "Party A Tax / Enterprise Code", ja: "甲の企業登録番号・税コード", zh: "甲方企业注册号/税号", ko: "갑 사업자등록번호/세무코드" },
+  PARTY_A_DOB: { en: "Party A Date of Birth", ja: "甲の生年月日", zh: "甲方出生日期", ko: "갑 생년월일" },
+  PARTY_A_ID_NUMBER: { en: "Party A ID / Passport Number", ja: "甲の身分証・パスポート番号", zh: "甲方身份证/护照号", ko: "갑 신분증/여권 번호" },
+  PARTY_A_ID_ISSUE_DATE: { en: "Party A ID Issue Date", ja: "甲の身分証発行日", zh: "甲方证件签发日期", ko: "갑 신분증 발급일" },
+  PARTY_A_ID_ISSUE_PLACE: { en: "Party A ID Issue Place", ja: "甲の身分証発行機関", zh: "甲方证件签发机关", ko: "갑 신분증 발급기관" },
+  PARTY_B_NAME: { en: "Party B Name", ja: "乙（Party B）の名称・氏名", zh: "乙方名称/姓名", ko: "을(Party B) 명칭/성명" },
+  PARTY_B_REPRESENTATIVE: { en: "Party B Representative", ja: "乙の代表者", zh: "乙方代表人", ko: "을 대표자" },
+  PARTY_B_ADDRESS: { en: "Party B Address", ja: "乙の住所・所在地", zh: "乙方地址", ko: "을 주소" },
+  PARTY_B_PHONE: { en: "Party B Phone", ja: "乙の電話番号", zh: "乙方电话", ko: "을 전화번호" },
+  PARTY_B_POSITION: { en: "Party B Representative Title", ja: "乙代表者の役職", zh: "乙方代表职务", ko: "을 대표자 직위" },
+  PARTY_B_BUSINESS_REG_NUMBER: { en: "Party B Tax / Enterprise Code", ja: "乙の企業登録番号・税コード", zh: "乙方企业注册号/税号", ko: "을 사업자등록번호/세무코드" },
+  PARTY_B_DOB: { en: "Party B Date of Birth", ja: "乙の生年月日", zh: "乙方出生日期", ko: "을 생년월일" },
+  PARTY_B_ID_NUMBER: { en: "Party B ID / Passport Number", ja: "乙の身分証・パスポート番号", zh: "乙方身份证/护照号", ko: "을 신분증/여권 번호" },
+  PARTY_B_ID_ISSUE_DATE: { en: "Party B ID Issue Date", ja: "乙の身分証発行日", zh: "乙方证件签发日期", ko: "을 신분증 발급일" },
+  PARTY_B_ID_ISSUE_PLACE: { en: "Party B ID Issue Place", ja: "乙の身分証発行機関", zh: "乙方证件签发机关", ko: "을 신분증 발급기관" },
+  PURPOSE: { en: "Purpose", ja: "目的", zh: "目的", ko: "목적" },
+  SERVICE_DESCRIPTION: { en: "Service Description", ja: "業務・サービス内容", zh: "服务内容", ko: "서비스 내용" },
+  CONFIDENTIALITY_PERIOD: { en: "Confidentiality Period", ja: "秘密保持期間", zh: "保密期限", ko: "비밀유지 기간" },
+  EFFECTIVE_PERIOD: { en: "Contract Effective Period", ja: "契約有効期間", zh: "合同有效期限", ko: "계약 유효기간" },
+  PENALTY_RATE: { en: "Penalty Rate (%)", ja: "違約罰則率（%）", zh: "违约金比例（%）", ko: "위약금 비율 (%)" },
+  CONTRACT_VALUE: { en: "Contract Value", ja: "契約金額", zh: "合同金额", ko: "계약 금액" },
+  PAYMENT_METHOD: { en: "Payment Method", ja: "支払方法", zh: "付款方式", ko: "지급 방법" },
+  PAYMENT_TERM: { en: "Payment Term", ja: "支払期限", zh: "付款期限", ko: "지급 기한" },
+  BANK_ACCOUNT: { en: "Bank Account Number", ja: "銀行口座番号", zh: "银行账号", ko: "은행 계좌번호" },
+  NOTICE_DAYS: { en: "Prior Notice Days (Termination)", ja: "解除の事前通知日数", zh: "解除提前通知天数", ko: "해지 사전 통지 일수" },
+  GOODS_NAME: { en: "Goods Name", ja: "商品名", zh: "货物名称", ko: "상품명" },
+  QUANTITY: { en: "Quantity", ja: "数量", zh: "数量", ko: "수량" },
+  SPECIFICATIONS: { en: "Specifications & Quality", ja: "仕様・品質", zh: "规格与质量", ko: "규격 및 품질" },
+  DELIVERY_LOCATION: { en: "Delivery Location", ja: "納品場所", zh: "交货地点", ko: "납품 장소" },
+  DELIVERY_TERM: { en: "Delivery Term", ja: "納期", zh: "交货期限", ko: "납품 기한" },
+  WARRANTY_PERIOD: { en: "Warranty Period", ja: "保証期間", zh: "质保期", ko: "보증 기간" },
+  JOB_TITLE: { en: "Job Title / Position", ja: "職種・役職", zh: "职位名称", ko: "직위 / 직무" },
+  JOB_DESCRIPTION: { en: "Job Description", ja: "職務内容", zh: "工作内容", ko: "직무 내용" },
+  WORK_LOCATION: { en: "Work Location", ja: "勤務地", zh: "工作地点", ko: "근무 장소" },
+  SALARY: { en: "Salary", ja: "給与", zh: "薪资", ko: "급여" },
+  ALLOWANCES: { en: "Allowances", ja: "諸手当", zh: "津贴补助", ko: "수당" },
+  CONTRACT_TERM_TYPE: { en: "Contract Term Type (fixed / indefinite)", ja: "契約期間の種類（有期／無期）", zh: "合同期限类型（固定/无固定）", ko: "계약 기간 유형 (기간제/무기한)" },
+  START_DATE: { en: "Start Date", ja: "開始日", zh: "开始日期", ko: "시작일" },
+  END_DATE: { en: "End Date", ja: "終了日", zh: "结束日期", ko: "종료일" },
+  PROBATION_DAYS: { en: "Probation Days", ja: "試用期間（日数）", zh: "试用期天数", ko: "수습 일수" },
+  PROBATION_SALARY_PERCENT: { en: "Probation Salary (%)", ja: "試用期間給与割合（%）", zh: "试用期薪资比例（%）", ko: "수습 급여 비율 (%)" },
+  FINAL_PAYMENT_DAYS: { en: "Final Payment Days After Termination", ja: "契約終了後の最終支払日数", zh: "终止后结算天数", ko: "종료 후 최종 지급 일수" },
+  WORKING_HOURS_PER_DAY: { en: "Working Hours / Day", ja: "1日の労働時間", zh: "每日工作小时", ko: "1일 근무 시간" },
+  WORKING_HOURS_PER_WEEK: { en: "Working Hours / Week", ja: "1週間の労働時間", zh: "每周工作小时", ko: "주당 근무 시간" },
+  DISPUTE_LOCATION: { en: "Dispute Resolution Forum", ja: "紛争解決地", zh: "争议解决地", ko: "분쟁 해결 장소" },
+  PENALTY_CAP_PERCENT: { en: "Maximum Penalty Cap (%)", ja: "違約罰則上限（%）", zh: "最高违约金比例（%）", ko: "최대 위약금 상한 (%)" },
+  CONTRACT_TERM_MONTHS: { en: "Contract Term", ja: "契約期間", zh: "合同期限", ko: "계약 기간" },
+  MAX_LIABILITY_AMOUNT: { en: "Maximum Liability Amount (VND)", ja: "損害賠償責任上限額（VND）", zh: "最高赔偿责任限额（VND）", ko: "최대 배상 책임 한도 (VND)" },
+  ADVANCE_PAYMENT_AMOUNT: { en: "Advance Payment Amount", ja: "前払金額", zh: "预付款金额", ko: "선급금" },
+};
+
 // Thứ tự ưu tiên nhãn: (1) nhãn riêng theo loại hợp đồng, (2) nhãn tĩnh
 // đã có sẵn, (3) nhãn tiếng Việt backend trả kèm (field_labels) - giúp
 // mọi field của loại hợp đồng mới đều có nhãn, (4) tự sinh từ tên field.
 function labelForField(
   key: string,
   contractType: string,
-  backendLabels?: Record<string, string>
+  backendLabels?: Record<string, string>,
+  lang: Lang = "vi"
 ): string {
+  if (lang !== "vi") {
+    return (
+      FIELD_LABELS_I18N[key]?.[lang] ||
+      FIELD_LABELS_I18N[key]?.en ||
+      humanizeFieldKey(key)
+    );
+  }
   return (
     FIELD_LABEL_OVERRIDES_BY_TYPE[contractType]?.[key] ||
     FIELD_LABELS[key] ||
@@ -1771,6 +1872,7 @@ export default function Home() {
   // ---- contract review state ----
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [loadingSample, setLoadingSample] = useState(false);
   const [reviewing, setReviewing] = useState(false);
   const [reviewError, setReviewError] = useState<string | null>(null);
   const [lastReview, setLastReview] = useState<ContractReviewOut | null>(
@@ -1830,8 +1932,15 @@ export default function Home() {
       const message =
         err instanceof ApiError
           ? err.message
-          : "Không phân loại được loại hợp đồng. Bạn vẫn có thể tiếp tục " +
-            "review, hệ thống sẽ tự phân loại lại khi phân tích.";
+          : lang === "vi"
+          ? "Không phân loại được loại hợp đồng. Bạn vẫn có thể tiếp tục review, hệ thống sẽ tự phân loại lại khi phân tích."
+          : lang === "ja"
+          ? "契約書の種類を自動判定できませんでした。このままレビューを続行でき、分析時に自動で再判定されます。"
+          : lang === "zh"
+          ? "无法自动识别合同类型。您仍可继续审查，系统将在分析时自动重新识别。"
+          : lang === "ko"
+          ? "계약서 유형을 자동 분류하지 못했습니다. 계속 검토를 진행할 수 있으며 분석 시 자동으로 다시 분류됩니다."
+          : "Could not classify the contract type. You can still continue reviewing and the system will re-classify during analysis.";
       setClassifyError(message);
     } finally {
       setClassifying(false);
@@ -2281,6 +2390,35 @@ export default function Home() {
     setCustomParty("");
     if (file) {
       runClassify(file);
+    }
+  };
+
+  const handleTrySampleContract = async () => {
+    setLoadingSample(true);
+    setReviewError(null);
+    setClassifyResult(null);
+    setClassifyError(null);
+    setConfirmedContractType(null);
+    setPartyChoice("");
+    setCustomParty("");
+    try {
+      const sampleFile = await getSampleContractFile();
+      setSelectedFile(sampleFile);
+      runClassify(sampleFile);
+    } catch {
+      setReviewError(
+        lang === "vi"
+          ? "Không thể tải hợp đồng mẫu lúc này."
+          : lang === "ja"
+          ? "サンプル契約書を読み込めませんでした。"
+          : lang === "zh"
+          ? "暂时无法加载示例合同。"
+          : lang === "ko"
+          ? "샘플 계약서를 불러올 수 없습니다."
+          : "Could not load sample contract."
+      );
+    } finally {
+      setLoadingSample(false);
     }
   };
 
@@ -2861,7 +2999,7 @@ export default function Home() {
                       const fieldEl = LONG_TEXT_FIELDS.has(key) ? (
                         <div className="md:col-span-2">
                           <label className="block text-sm font-medium mb-1">
-                            {labelForField(key, contractType, fieldLabelsFromApi)}
+                            {labelForField(key, contractType, fieldLabelsFromApi, lang)}
                           </label>
                           <div className="relative">
                             <Icon
@@ -2881,7 +3019,7 @@ export default function Home() {
                       ) : (
                         <div>
                           <label className="block text-sm font-medium mb-1">
-                            {labelForField(key, contractType, fieldLabelsFromApi)}
+                            {labelForField(key, contractType, fieldLabelsFromApi, lang)}
                           </label>
                           <div className="relative">
                             <Icon
@@ -2991,7 +3129,7 @@ export default function Home() {
                     {ui.justGeneratedTitle(lastContract.file_name)}
                   </h3>
                   <div className="bg-[#FAF8F3] rounded-md border border-[#DCD7C9] p-4 text-sm whitespace-pre-wrap max-h-96 overflow-y-auto">
-                    {lastContract.analysis_result}
+                    {renderBoldText(lastContract.analysis_result)}
                   </div>
                   <div className="flex gap-3 mt-4">
                     <button
@@ -3118,6 +3256,43 @@ export default function Home() {
                   className="block w-full text-sm border rounded-lg px-3 py-2 bg-white disabled:opacity-50"
                 />
 
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={handleTrySampleContract}
+                    disabled={reviewBlockedForFree || reviewLimitReached || loadingSample || classifying || reviewing}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#9C7A3C] bg-[#FAF8F3] px-3 py-1.5 text-xs font-medium text-[#16213E] hover:bg-[#EFECE3] disabled:opacity-50"
+                  >
+                    {loadingSample ? <Loader2 size={14} className="animate-spin" /> : <FileText size={14} />}
+                    {lang === "vi"
+                      ? "Thử với Hợp đồng mẫu (không cần tải file thật)"
+                      : lang === "ja"
+                      ? "サンプル契約書で試す（実ファイルのアップロード不要）"
+                      : lang === "zh"
+                      ? "使用示例合同试用（无需上传真实文件）"
+                      : lang === "ko"
+                      ? "샘플 계약서로 체험하기 (실제 파일 업로드 불필요)"
+                      : "Try with Sample Contract (no real file needed)"}
+                  </button>
+                  {selectedFile && (
+                    <span className="text-xs text-[#5B6472]">
+                      {selectedFile.name}
+                    </span>
+                  )}
+                </div>
+
+                <div className="mt-3 rounded-md border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900 leading-relaxed">
+                  {lang === "vi"
+                    ? "Lưu ý bảo mật dữ liệu: Tính năng tự động ẩn thông tin cá nhân/bí mật kinh doanh (masking) hiện chưa khả dụng. Vui lòng xóa hoặc che các thông tin nhạy cảm (CCCD, số tài khoản, bí mật thương mại) trước khi tải hợp đồng thật lên."
+                    : lang === "ja"
+                    ? "個人情報・機密情報の注意：自動マスキング機能はまだ利用できません。実際の契約書をアップロードする前に、個人情報（身分証番号、口座番号、営業秘密など）を削除または伏せてください。"
+                    : lang === "zh"
+                    ? "数据隐私提示：自动脱敏功能尚未上线。上传真实合同前，请先删除或遮蔽个人身份信息、银行账号及商业机密。"
+                    : lang === "ko"
+                    ? "개인정보 보호 안내: 자동 마스킹 기능이 아직 준비되지 않았습니다. 실제 계약서를 업로드하기 전에 주민등록번호, 계좌번호, 영업비밀 등 민감 정보를 삭제하거나 가려 주세요."
+                    : "Privacy notice: Automatic data masking is not available yet. Please remove or redact personal IDs, bank details, and trade secrets before uploading a real contract."}
+                </div>
+
                 {/* Bước xác nhận loại hợp đồng — chạy TRƯỚC khi review
                     đầy đủ, để tránh áp nhầm khung pháp lý của loại hợp
                     đồng khác (vd hợp đồng mua bán quyền sử dụng đất bị
@@ -3127,7 +3302,15 @@ export default function Home() {
                     {classifying && (
                       <div className="flex items-center gap-2 text-sm text-[#5B6472]">
                         <Loader2 size={16} className="animate-spin" />
-                        Đang nhận diện loại hợp đồng...
+                        {lang === "vi"
+                          ? "Đang nhận diện loại hợp đồng..."
+                          : lang === "ja"
+                          ? "契約書の種類を判定しています..."
+                          : lang === "zh"
+                          ? "正在识别合同类型..."
+                          : lang === "ko"
+                          ? "계약서 유형을 판별하고 있습니다..."
+                          : "Detecting contract type..."}
                       </div>
                     )}
 
@@ -3141,26 +3324,83 @@ export default function Home() {
                       <div>
                         {classifyResult.title_mismatch && (
                           <div className="bg-amber-50 border border-amber-300 text-amber-900 rounded-md p-3 mb-3 text-sm">
-                            <strong>Cảnh báo:</strong> Tên hợp đồng ghi
-                            trong file
-                            {classifyResult.title_in_document
-                              ? ` ("${classifyResult.title_in_document}")`
-                              : ""}{" "}
-                            có thể KHÔNG khớp với bản chất nội dung.{" "}
+                            <strong>
+                              {lang === "vi"
+                                ? "Cảnh báo:"
+                                : lang === "ja"
+                                ? "警告："
+                                : lang === "zh"
+                                ? "警告："
+                                : lang === "ko"
+                                ? "경고:"
+                                : "Warning:"}
+                            </strong>{" "}
+                            {lang === "vi"
+                              ? `Tên hợp đồng ghi trong file${classifyResult.title_in_document ? ` ("${classifyResult.title_in_document}")` : ""} có thể KHÔNG khớp với bản chất nội dung.`
+                              : lang === "ja"
+                              ? `ファイル内の契約書タイトル${classifyResult.title_in_document ? `（「${classifyResult.title_in_document}」）` : ""}は、実際の内容と一致しない可能性があります。`
+                              : lang === "zh"
+                              ? `文件中的合同名称${classifyResult.title_in_document ? `（“${classifyResult.title_in_document}”）` : ""}可能与实质内容不符。`
+                              : lang === "ko"
+                              ? `파일에 기재된 계약서 제목${classifyResult.title_in_document ? `("${classifyResult.title_in_document}")` : ""}이 실제 내용과 일치하지 않을 수 있습니다.`
+                              : `The contract title in the file${classifyResult.title_in_document ? ` ("${classifyResult.title_in_document}")` : ""} may NOT match its actual substance.`}{" "}
                             {classifyResult.reason}
                           </div>
                         )}
 
                         <label className="block text-sm font-medium mb-1 text-[#1C2333]">
-                          Hệ thống nhận diện đây là:{" "}
-                          <span className="font-semibold">
-                            {classifyResult.type_label}
-                          </span>
-                          . Bạn có xác nhận không?
+                          {lang === "vi" ? (
+                            <>
+                              Hệ thống nhận diện đây là:{" "}
+                              <span className="font-semibold">
+                                {reviewContractTypeLabel(classifyResult.contract_type, classifyResult.type_label, lang)}
+                              </span>
+                              . Bạn có xác nhận không?
+                            </>
+                          ) : lang === "ja" ? (
+                            <>
+                              検出された契約書の種類：{" "}
+                              <span className="font-semibold">
+                                {reviewContractTypeLabel(classifyResult.contract_type, classifyResult.type_label, lang)}
+                              </span>
+                              。こちらでよろしいですか？
+                            </>
+                          ) : lang === "zh" ? (
+                            <>
+                              系统识别为：{" "}
+                              <span className="font-semibold">
+                                {reviewContractTypeLabel(classifyResult.contract_type, classifyResult.type_label, lang)}
+                              </span>
+                              。请确认是否正确？
+                            </>
+                          ) : lang === "ko" ? (
+                            <>
+                              시스템이 판별한 계약 유형:{" "}
+                              <span className="font-semibold">
+                                {reviewContractTypeLabel(classifyResult.contract_type, classifyResult.type_label, lang)}
+                              </span>
+                              . 맞는지 확인해 주세요.
+                            </>
+                          ) : (
+                            <>
+                              Detected contract type:{" "}
+                              <span className="font-semibold">
+                                {reviewContractTypeLabel(classifyResult.contract_type, classifyResult.type_label, lang)}
+                              </span>
+                              . Please confirm?
+                            </>
+                          )}
                         </label>
                         <p className="text-xs text-[#5B6472] mb-2">
-                          Nếu không đúng, vui lòng chọn lại loại hợp đồng
-                          chính xác trước khi phân tích.
+                          {lang === "vi"
+                            ? "Nếu không đúng, vui lòng chọn lại loại hợp đồng chính xác trước khi phân tích."
+                            : lang === "ja"
+                            ? "異なる場合は、分析前に正しい契約書の種類を選択してください。"
+                            : lang === "zh"
+                            ? "如果不准确，请在分析前重新选择正确的合同类型。"
+                            : lang === "ko"
+                            ? "정확하지 않은 경우 분석 전에 올바른 계약 유형을 다시 선택해 주세요."
+                            : "If incorrect, please select the right contract type before analyzing."}
                         </p>
 
                         <select
@@ -3173,7 +3413,7 @@ export default function Home() {
                           {Object.entries(classifyResult.valid_types).map(
                             ([key, label]) => (
                               <option key={key} value={key}>
-                                {label}
+                                {reviewContractTypeLabel(key, label, lang)}
                               </option>
                             )
                           )}
@@ -3188,14 +3428,26 @@ export default function Home() {
                 {selectedFile && (
                   <div className="mt-6 pt-6 border-t border-[#DCD7C9]">
                     <label className="block text-sm font-medium mb-1 text-[#1C2333]">
-                      {lang === "en"
-                        ? "Which party do you represent? (required)"
-                        : "Bạn đại diện bên nào? (bắt buộc)"}
+                      {lang === "vi"
+                        ? "Bạn đại diện bên nào? (bắt buộc)"
+                        : lang === "ja"
+                        ? "どちらの当事者を代理しますか？（必須）"
+                        : lang === "zh"
+                        ? "您代表哪一方？（必填）"
+                        : lang === "ko"
+                        ? "어느 당사자를 대리하시나요? (필수)"
+                        : "Which party do you represent? (required)"}
                     </label>
                     <p className="text-xs text-[#5B6472] mb-2">
-                      {lang === "en"
-                        ? "The review and every proposed change will be made from this party's point of view. Choose neutral if you do not represent either side."
-                        : "Đánh giá và mọi đề xuất chỉnh sửa sẽ đứng trên lập trường của bên bạn chọn. Chọn trung lập nếu bạn không đại diện bên nào."}
+                      {lang === "vi"
+                        ? "Đánh giá và mọi đề xuất chỉnh sửa sẽ đứng trên lập trường của bên bạn chọn. Chọn trung lập nếu bạn không đại diện bên nào."
+                        : lang === "ja"
+                        ? "リスク評価および修正提案は選択した当事者の立場で行われます。特定の当事者を代理しない場合は「中立」を選択してください。"
+                        : lang === "zh"
+                        ? "评估和所有修改建议都将站在您所选一方的立场上进行。如不代表任何一方，请选择中立。"
+                        : lang === "ko"
+                        ? "검토 및 모든 수정 제안은 선택한 당사자의 입장에서 작성됩니다. 어느 쪽도 대리하지 않으면 중립을 선택하세요."
+                        : "The review and every proposed change will be made from this party's point of view. Choose neutral if you do not represent either side."}
                     </p>
                     <select
                       value={partyChoice}
@@ -3203,9 +3455,15 @@ export default function Home() {
                       className="w-full sm:w-auto border border-[#DCD7C9] rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#9C7A3C]/30 focus:border-[#9C7A3C]"
                     >
                       <option value="" disabled>
-                        {lang === "en"
-                          ? "— Select a party —"
-                          : "— Chọn bên bạn đại diện —"}
+                        {lang === "vi"
+                          ? "— Chọn bên bạn đại diện —"
+                          : lang === "ja"
+                          ? "— 代理する当事者を選択 —"
+                          : lang === "zh"
+                          ? "— 请选择您代表的一方 —"
+                          : lang === "ko"
+                          ? "— 대리할 당사자 선택 —"
+                          : "— Select a party —"}
                       </option>
                       {(classifyResult?.parties ?? []).map((p) => {
                         const value = `${p.role} – ${p.name}`;
@@ -3216,21 +3474,39 @@ export default function Home() {
                         );
                       })}
                       <option value="__custom__">
-                        {lang === "en"
-                          ? "Other (enter the party name)"
-                          : "Khác (tự nhập tên bên)"}
+                        {lang === "vi"
+                          ? "Khác (tự nhập tên bên)"
+                          : lang === "ja"
+                          ? "その他（当事者名を手入力）"
+                          : lang === "zh"
+                          ? "其他（手动输入名称）"
+                          : lang === "ko"
+                          ? "기타 (당사자 이름 직접 입력)"
+                          : "Other (enter the party name)"}
                       </option>
                       <option value="neutral">
-                        {lang === "en"
-                          ? "Neutral (no party)"
-                          : "Trung lập (không đại diện bên nào)"}
+                        {lang === "vi"
+                          ? "Trung lập (không đại diện bên nào)"
+                          : lang === "ja"
+                          ? "中立（どちらの当事者も代理しない）"
+                          : lang === "zh"
+                          ? "中立（不代表任何一方）"
+                          : lang === "ko"
+                          ? "중립 (어느 쪽도 대리하지 않음)"
+                          : "Neutral (no party)"}
                       </option>
                     </select>
                     {!classifying && (classifyResult?.parties ?? []).length === 0 && (
                       <p className="text-xs text-[#5B6472] mt-2">
-                        {lang === "en"
-                          ? "The system could not detect the parties from the opening of this contract. Type the party you represent below (e.g. \"Party A – ABC Co., Ltd\"), or choose Neutral."
-                          : "Hệ thống chưa nhận diện được các bên từ phần mở đầu hợp đồng. Hãy nhập tên bên bạn đại diện ở ô bên dưới (vd: \"Bên A – Công ty TNHH ABC\"), hoặc chọn Trung lập."}
+                        {lang === "vi"
+                          ? "Hệ thống chưa nhận diện được các bên từ phần mở đầu hợp đồng. Hãy nhập tên bên bạn đại diện ở ô bên dưới (vd: \"Bên A – Công ty TNHH ABC\"), hoặc chọn Trung lập."
+                          : lang === "ja"
+                          ? "契約書冒頭から当事者を自動検出できませんでした。下の欄に代理する当事者名を入力するか（例：「甲 – ABC株式会社」）、中立を選択してください。"
+                          : lang === "zh"
+                          ? "系统未能从合同开头识别出各方。请在下方输入您代表的一方名称（例如：“甲方 – ABC有限公司”），或选择中立。"
+                          : lang === "ko"
+                          ? "계약서 서두에서 당사자를 자동 인식하지 못했습니다. 아래 입력란에 대리할 당사자명을 입력하거나(예: \"갑 – ABC 유한회사\"), 중립을 선택해 주세요."
+                          : "The system could not detect the parties from the opening of this contract. Type the party you represent below (e.g. \"Party A – ABC Co., Ltd\"), or choose Neutral."}
                       </p>
                     )}
                     {partyChoice === "__custom__" && (
@@ -3240,25 +3516,43 @@ export default function Home() {
                         onChange={(e) => setCustomParty(e.target.value)}
                         maxLength={120}
                         placeholder={
-                          lang === "en"
-                            ? "e.g. Party A – ABC Co., Ltd"
-                            : "vd: Bên A – Công ty TNHH ABC"
+                          lang === "vi"
+                            ? "vd: Bên A – Công ty TNHH ABC"
+                            : lang === "ja"
+                            ? "例：甲 – ABC株式会社"
+                            : lang === "zh"
+                            ? "例如：甲方 – ABC有限公司"
+                            : lang === "ko"
+                            ? "예: 갑 – ABC 유한회사"
+                            : "e.g. Party A – ABC Co., Ltd"
                         }
                         className="mt-2 w-full border border-[#DCD7C9] rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#9C7A3C]/30 focus:border-[#9C7A3C]"
                       />
                     )}
                     {!representedPartyValue && (
                       <p className="text-xs text-amber-700 mt-2">
-                        {lang === "en"
-                          ? "Please select the party you represent before analysing."
-                          : "Vui lòng chọn bên bạn đại diện trước khi phân tích."}
+                        {lang === "vi"
+                          ? "Vui lòng chọn bên bạn đại diện trước khi phân tích."
+                          : lang === "ja"
+                          ? "分析前に代理する当事者を選択してください。"
+                          : lang === "zh"
+                          ? "分析前请先选择您代表的一方。"
+                          : lang === "ko"
+                          ? "분석 전에 대리할 당사자를 선택해 주세요."
+                          : "Please select the party you represent before analysing."}
                       </p>
                     )}
 
                     <label className="block text-sm font-medium mt-5 mb-1 text-[#1C2333]">
-                      {lang === "en"
-                        ? "Governing law / dispute forum (cross-border contracts)"
-                        : "Ưu tiên luật áp dụng / nơi giải quyết tranh chấp (hợp đồng có yếu tố nước ngoài)"}
+                      {lang === "vi"
+                        ? "Ưu tiên luật áp dụng / nơi giải quyết tranh chấp (hợp đồng có yếu tố nước ngoài)"
+                        : lang === "ja"
+                        ? "準拠法・紛争解決地の優先設定（国際契約向け）"
+                        : lang === "zh"
+                        ? "适用法律/争议解决地偏好（涉外合同）"
+                        : lang === "ko"
+                        ? "준거법 / 분쟁 해결지 우선순위 (국제 계약)"
+                        : "Governing law / dispute forum (cross-border contracts)"}
                     </label>
                     <select
                       value={lawPreference}
@@ -3268,24 +3562,48 @@ export default function Home() {
                       className="w-full sm:w-auto border border-[#DCD7C9] rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#9C7A3C]/30 focus:border-[#9C7A3C]"
                     >
                       <option value="keep">
-                        {lang === "en"
-                          ? "Keep what the parties chose"
-                          : "Giữ nguyên lựa chọn hiện có trong hợp đồng"}
+                        {lang === "vi"
+                          ? "Giữ nguyên lựa chọn hiện có trong hợp đồng"
+                          : lang === "ja"
+                          ? "契約書内の既存の選択を維持する"
+                          : lang === "zh"
+                          ? "保留合同中的现有约定"
+                          : lang === "ko"
+                          ? "계약서에 기재된 기존 선택 유지"
+                          : "Keep what the parties chose"}
                       </option>
                       <option value="vn">
-                        {lang === "en"
-                          ? "Vietnamese law"
-                          : "Ưu tiên luật Việt Nam"}
+                        {lang === "vi"
+                          ? "Ưu tiên luật Việt Nam"
+                          : lang === "ja"
+                          ? "ベトナム法を優先する"
+                          : lang === "zh"
+                          ? "优先适用越南法律"
+                          : lang === "ko"
+                          ? "베트남 법 우선 적용"
+                          : "Vietnamese law"}
                       </option>
                       <option value="counterparty">
-                        {lang === "en"
-                          ? "Counterparty's law"
-                          : "Chấp nhận luật của bên kia"}
+                        {lang === "vi"
+                          ? "Chấp nhận luật của bên kia"
+                          : lang === "ja"
+                          ? "相手方の準拠法を受け入れる"
+                          : lang === "zh"
+                          ? "接受对方国家的法律"
+                          : lang === "ko"
+                          ? "상대방 국가의 법 수용"
+                          : "Counterparty's law"}
                       </option>
                       <option value="neutral">
-                        {lang === "en"
-                          ? "Neutral law and arbitration"
-                          : "Luật và trọng tài trung lập"}
+                        {lang === "vi"
+                          ? "Luật và trọng tài trung lập"
+                          : lang === "ja"
+                          ? "中立的な準拠法および仲裁"
+                          : lang === "zh"
+                          ? "中立法律与仲裁"
+                          : lang === "ko"
+                          ? "중립적 준거법 및 중재"
+                          : "Neutral law and arbitration"}
                       </option>
                     </select>
                   </div>
@@ -3294,7 +3612,15 @@ export default function Home() {
                 {selectedFile && user && user.plan !== "FREE" && (
                   <div className="mt-6 pt-6 border-t border-[#DCD7C9]">
                     <label className="block text-sm font-medium mb-1 text-[#1C2333]">
-                      {lang === "en" ? "Review depth" : "Mức độ review"}
+                      {lang === "vi"
+                        ? "Mức độ review"
+                        : lang === "ja"
+                        ? "レビュー深度"
+                        : lang === "zh"
+                        ? "审查深度"
+                        : lang === "ko"
+                        ? "검토 깊이"
+                        : "Review depth"}
                     </label>
                     <select
                       value={reviewDepth}
@@ -3304,12 +3630,26 @@ export default function Home() {
                       className="w-full sm:w-auto border border-[#DCD7C9] rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#9C7A3C]/30 focus:border-[#9C7A3C]"
                     >
                       <option value="standard">
-                        {lang === "en" ? "Standard" : "Tiêu chuẩn"}
+                        {lang === "vi"
+                          ? "Tiêu chuẩn"
+                          : lang === "ja"
+                          ? "標準"
+                          : lang === "zh"
+                          ? "标准"
+                          : lang === "ko"
+                          ? "표준"
+                          : "Standard"}
                       </option>
                       <option value="deep">
-                        {lang === "en"
-                          ? "Deep (stronger model, slower)"
-                          : "Review sâu (mô hình mạnh hơn, chậm hơn)"}
+                        {lang === "vi"
+                          ? "Review sâu (mô hình mạnh hơn, chậm hơn)"
+                          : lang === "ja"
+                          ? "詳細レビュー（高精度モデル・処理時間やや長め）"
+                          : lang === "zh"
+                          ? "深度审查（更强模型，耗时稍长）"
+                          : lang === "ko"
+                          ? "심층 검토 (고성능 모델, 시간 다소 소요)"
+                          : "Deep (stronger model, slower)"}
                       </option>
                     </select>
                   </div>
@@ -3407,7 +3747,17 @@ export default function Home() {
 
                   {lastReview.title_mismatch_warning && (
                     <div className="bg-amber-50 border border-amber-300 text-amber-900 rounded-md p-3 mb-4 text-sm">
-                      <strong>Cảnh báo:</strong>{" "}
+                      <strong>
+                        {lang === "vi"
+                          ? "Cảnh báo:"
+                          : lang === "ja"
+                          ? "警告："
+                          : lang === "zh"
+                          ? "警告："
+                          : lang === "ko"
+                          ? "경고:"
+                          : "Warning:"}
+                      </strong>{" "}
                       {lastReview.title_mismatch_warning}
                     </div>
                   )}
@@ -3454,7 +3804,15 @@ export default function Home() {
                       }`}
                     >
                       <Bot size={14} />
-                      Hỏi đáp
+                      {lang === "vi"
+                        ? "Hỏi đáp"
+                        : lang === "ja"
+                        ? "Q&A"
+                        : lang === "zh"
+                        ? "问答"
+                        : lang === "ko"
+                        ? "질의응답"
+                        : "Q&A"}
                     </button>
                   </div>
 
@@ -3498,9 +3856,11 @@ export default function Home() {
                     <ReviewChat reviewId={lastReview.id} />
                   ) : (
                     <div className="bg-[#FAF8F3] rounded-md border border-[#DCD7C9] p-4 text-sm whitespace-pre-wrap max-h-96 overflow-y-auto">
-                      {reviewResultTab === "analysis"
-                        ? lastReview.analysis_result
-                        : lastReview.revised_contract_text}
+                      {renderBoldText(
+                        reviewResultTab === "analysis"
+                          ? lastReview.analysis_result
+                          : lastReview.revised_contract_text
+                      )}
                     </div>
                   )}
 

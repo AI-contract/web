@@ -230,6 +230,10 @@ function DiffSpans({ a, b }: { a: string; b: string }) {
   );
 }
 
+function stripMdBold(s: string): string {
+  return (s || "").replace(/\*\*([^*\n]+?)\*\*/g, "$1").replace(/\*\*/g, "");
+}
+
 export default function DiffView({
   originalText,
   revisedText,
@@ -238,8 +242,8 @@ export default function DiffView({
   const legend = LEGEND_TEXT[lang];
 
   const { orig, rev, rows } = useMemo(() => {
-    const orig = parse(originalText);
-    const rev = parse(revisedText);
+    const orig = parse(stripMdBold(originalText));
+    const rev = parse(stripMdBold(revisedText));
 
     const origMap = new Map(orig.articles.map((a) => [a.key, a]));
     const revKeys = new Set(rev.articles.map((a) => a.key));
@@ -287,7 +291,7 @@ export default function DiffView({
 
       <div className={box}>
         {useFullTextFallback ? (
-          <DiffSpans a={cleanFull(originalText)} b={cleanFull(revisedText)} />
+          <DiffSpans a={cleanFull(stripMdBold(originalText))} b={cleanFull(stripMdBold(revisedText))} />
         ) : (
           <>
             {(orig.header || rev.header) && (

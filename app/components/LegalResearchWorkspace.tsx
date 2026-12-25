@@ -27,6 +27,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  ExternalLink,
   FileDown,
   HelpCircle,
   Loader2,
@@ -323,6 +324,17 @@ function SourceCard({
       <p className="mt-0.5 text-xs font-medium text-[#475569]">
         {art.doc_title} · {art.doc_number}
       </p>
+      {art.source_url && /^https?:\/\//i.test(art.source_url) && (
+        <a
+          href={art.source_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#9C7A3C] hover:text-[#16213E] hover:underline"
+        >
+          <ExternalLink className="h-3 w-3 shrink-0" />
+          {R.openSourceLink}
+        </a>
+      )}
 
       <p className="mt-3 whitespace-pre-wrap border-l-2 border-[#DCD7C9] pl-3 text-[15px] leading-relaxed text-[#111827]">
         {view.head && "… "}

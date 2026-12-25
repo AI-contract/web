@@ -16,7 +16,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
-import { Gauge, History, Loader2, Search, X } from "lucide-react";
+import { CheckCircle2, Circle, Gauge, History, Loader2, Search, X } from "lucide-react";
 import AppSidebar from "@/app/components/AppSidebar";
 import LegalResearchWorkspace from "@/app/components/LegalResearchWorkspace";
 import { RS } from "@/app/components/legal-research-i18n";
@@ -25,7 +25,7 @@ import { useLL } from "./i18n";
 import LegalCatalog from "./catalog";
 import ContributeBox from "./contribute";
 import AdminIngestPanel from "./admin-ingest";
-import { useLang } from "@/lib/lang";
+import { useLang, type Lang } from "@/lib/lang";
 import { ApiError, researchLegal, translateLegalResearch, type LegalResearchData } from "@/lib/api";
 
 const QUERY_MAX = 1500;
@@ -99,6 +99,101 @@ async function fetchResearch(
     return mockResearch(q, signal);
   }
   return researchLegal(q, signal, outputLanguage);
+}
+
+const PROGRESS_STEPS: Record<Lang, [string, string, string, string]> = {
+  vi: [
+    "Phân tích tình huống & từ khóa pháp lý",
+    "Tìm kiếm văn bản quy phạm pháp luật còn hiệu lực",
+    "Đối chiếu hiệu lực & tìm kiếm thực tiễn (Google Search)",
+    "Tổng hợp phân tích IRAC & kiểm tra trích dẫn",
+  ],
+  en: [
+    "Analyzing legal situation & keywords",
+    "Searching in-force statutory provisions",
+    "Checking validity & live legal sources (Google Search)",
+    "Drafting IRAC analysis & verifying citations",
+  ],
+  ja: [
+    "法的状況とキーワードを分析中",
+    "現行有効な法令条文を検索中",
+    "法令の効力照合と最新情報の検索中（Google Search）",
+    "IRAC分析の作成と引用条文を検証中",
+  ],
+  zh: [
+    "正在分析法律情形与关键词",
+    "正在检索现行有效法规条文",
+    "正在核对效力并检索实务信息（Google Search）",
+    "正在撰写 IRAC 分析并核验引用",
+  ],
+  ko: [
+    "법률 상황 및 핵심 키워드 분석 중",
+    "현행 유효 법령 조문 검색 중",
+    "효력 대조 및 최신 실무 정보 검색 중 (Google Search)",
+    "IRAC 분석 작성 및 인용 조문 검증 중",
+  ],
+};
+
+function ResearchProgress({ lang, loadingLabel }: { lang: Lang; loadingLabel: string }) {
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setElapsed((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  const stepIndex = elapsed < 8 ? 0 : elapsed < 22 ? 1 : elapsed < 45 ? 2 : 3;
+  const pct = Math.min(95, Math.round(15 + (elapsed / 75) * 80));
+  const steps = PROGRESS_STEPS[lang];
+  const mins = Math.floor(elapsed / 60);
+  const secs = elapsed % 60;
+  const timerText = mins > 0 ? `${mins}:${String(secs).padStart(2, "0")}` : `${secs}s`;
+
+  return (
+    <div className="mb-5 rounded-lg border border-[#DCD7C9] bg-white p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p className="flex items-center gap-2 text-sm font-medium text-[#16213E]">
+          <Loader2 size={16} className="animate-spin text-[#9C7A3C]" />
+          {loadingLabel}
+        </p>
+        <span className="rounded-full bg-[#FAF8F3] border border-[#DCD7C9] px-2.5 py-0.5 text-xs font-mono text-[#5B6472]">
+          {timerText}
+        </span>
+      </div>
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EAE5D8] mb-4">
+        <div
+          className="h-full rounded-full bg-[#9C7A3C] transition-all duration-700"
+          style={{ width: `${pct}%` }}
+        />
+      </div>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {steps.map((label, idx) => {
+          const done = idx < stepIndex;
+          const active = idx === stepIndex;
+          return (
+            <li
+              key={label}
+              className={`flex items-center gap-2 text-xs ${
+                done
+                  ? "text-emerald-700 font-medium"
+                  : active
+                  ? "text-[#16213E] font-semibold"
+                  : "text-[#8A919C]"
+              }`}
+            >
+              {done ? (
+                <CheckCircle2 size={14} className="shrink-0 text-emerald-600" />
+              ) : active ? (
+                <Loader2 size={14} className="shrink-0 animate-spin text-[#9C7A3C]" />
+              ) : (
+                <Circle size={14} className="shrink-0 text-[#DCD7C9]" />
+              )}
+              <span>{label}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }
 
 function ResearchSkeleton() {
@@ -332,10 +427,7 @@ export default function LegalResearchPage() {
 
           {phase.kind === "loading" && (
             <div aria-live="polite">
-              <p className="mb-4 flex items-center gap-2 text-sm text-[#5B6472]">
-                <Loader2 size={16} className="animate-spin text-[#9C7A3C]" />
-                {R.loading}
-              </p>
+              <ResearchProgress lang={lang} loadingLabel={R.loading} />
               <ResearchSkeleton />
             </div>
           )}

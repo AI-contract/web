@@ -43,6 +43,7 @@ export interface ResearchText {
   close: string;
   expand: string;
   collapse: string;
+  openSourceLink: string;
   mockBanner: string;
 }
 
@@ -86,6 +87,7 @@ export const RS: Record<Lang, ResearchText> = {
     close: "Đóng",
     expand: "Xem toàn bộ Điều",
     collapse: "Thu gọn",
+    openSourceLink: "Xem văn bản gốc",
     mockBanner: "Dữ liệu minh họa (chế độ thử giao diện) — không phải nội dung pháp luật thật.",
   },
   en: {
@@ -127,6 +129,7 @@ export const RS: Record<Lang, ResearchText> = {
     close: "Close",
     expand: "Show full article",
     collapse: "Collapse",
+    openSourceLink: "View official source",
     mockBanner: "Sample data (UI test mode) — not real legal content.",
   },
   zh: {
@@ -167,6 +170,7 @@ export const RS: Record<Lang, ResearchText> = {
     close: "关闭",
     expand: "查看全文",
     collapse: "收起",
+    openSourceLink: "查看原文链接",
     mockBanner: "示例数据（界面测试模式）——并非真实法律内容。",
   },
   ko: {
@@ -208,6 +212,7 @@ export const RS: Record<Lang, ResearchText> = {
     close: "닫기",
     expand: "조문 전체 보기",
     collapse: "접기",
+    openSourceLink: "원문 링크 보기",
     mockBanner: "샘플 데이터(UI 테스트 모드) — 실제 법률 내용이 아닙니다.",
   },
   ja: {
@@ -249,6 +254,7 @@ export const RS: Record<Lang, ResearchText> = {
     close: "閉じる",
     expand: "条文全体を表示",
     collapse: "折りたたむ",
+    openSourceLink: "原文リンクを開く",
     mockBanner: "サンプルデータ（UIテストモード）— 実際の法的内容ではありません。",
   },
 };

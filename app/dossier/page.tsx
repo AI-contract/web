@@ -388,6 +388,17 @@ export default function DossierPage() {
                   className="w-full text-xs text-[#5B6472] file:mr-3 file:rounded-md file:border file:border-[#DCD7C9] file:bg-[#FAF8F3] file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[#1C2333]"
                 />
               </div>
+              <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 leading-relaxed">
+                {lang === "vi"
+                  ? "Lưu ý bảo mật dữ liệu: Tính năng tự động ẩn thông tin cá nhân/bí mật kinh doanh (masking) hiện chưa khả dụng. Vui lòng xóa hoặc che các thông tin nhạy cảm (CMND/CCCD, số tài khoản, bí mật thương mại) trước khi tải hồ sơ lên."
+                  : lang === "ja"
+                  ? "個人情報・機密情報の注意：自動マスキング機能はまだ利用できません。アップロード前に、個人情報（身分証番号、口座番号、営業秘密など）を削除または伏せてからご利用ください。"
+                  : lang === "zh"
+                  ? "数据隐私提示：自动脱敏功能尚未上线。上传前请先删除或遮蔽个人身份信息、银行账号及商业机密。"
+                  : lang === "ko"
+                  ? "개인정보 보호 안내: 자동 마스킹 기능이 아직 준비되지 않았습니다. 업로드 전에 주민등록번호, 계좌번호, 영업비밀 등 민감 정보를 삭제하거나 가려 주세요."
+                  : "Privacy notice: Automatic data masking is not available yet. Please remove or redact personal IDs, bank details, and trade secrets before uploading."}
+              </div>
               {error && <p className="text-xs text-red-600">{error}</p>}
               <button
                 type="submit"
