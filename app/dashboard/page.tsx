@@ -1106,7 +1106,7 @@ const UI_TEXT: Record<Lang, {
 
     reviewTitle: "Review Contract",
     reviewSubtitle:
-      "Upload a contract (PDF or DOCX) for AI to assess legal risks and draft a revised version.",
+      "Upload a contract (PDF or DOCX) for Legal AI to assess legal risks and draft a proposed version.",
     reviewBlockedFree:
       "The contract review feature is available on the PRO plan and above. Upgrade to use it.",
     reviewLimitReached:
@@ -1259,7 +1259,7 @@ const UI_TEXT: Record<Lang, {
     pdfBtn: "PDF",
 
     reviewTitle: "审查合同",
-    reviewSubtitle: "上传合同（PDF 或 DOCX），AI 将评估法律风险并生成修订版本。",
+    reviewSubtitle: "上传合同（PDF 或 DOCX），Legal AI 将评估法律风险并拟定建议版本。",
     reviewBlockedFree: "合同审查功能仅限 PRO 及以上套餐使用，请升级后使用。",
     reviewLimitReached: "您本月的合同审查次数已用完，请下月再试。",
     chooseFileLabel: "选择合同文件（PDF 或 DOCX，最大 10MB）",
@@ -1405,7 +1405,7 @@ const UI_TEXT: Record<Lang, {
 
     reviewTitle: "계약서 검토",
     reviewSubtitle:
-      "계약서(PDF 또는 DOCX)를 업로드하면 AI가 법적 리스크를 평가하고 수정본을 작성합니다.",
+      "계약서(PDF 또는 DOCX)를 업로드하면 Legal AI가 법적 리스크를 평가하고 제안본을 작성합니다.",
     reviewBlockedFree:
       "계약서 검토 기능은 PRO 요금제 이상에서만 이용할 수 있습니다. 업그레이드 후 이용해 주세요.",
     reviewLimitReached:
@@ -1558,7 +1558,7 @@ const UI_TEXT: Record<Lang, {
 
     reviewTitle: "契約書をレビュー",
     reviewSubtitle:
-      "契約書（PDFまたはDOCX）をアップロードすると、AIが法的リスクを評価し修正版を作成します。",
+      "契約書（PDFまたはDOCX）をアップロードすると、Legal AIが法的リスクを評価し、提案版を作成します。",
     reviewBlockedFree:
       "契約書レビュー機能はPROプラン以上でご利用いただけます。アップグレードしてご利用ください。",
     reviewLimitReached:
